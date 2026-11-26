@@ -1909,6 +1909,7 @@ body.rush .hero .avw .cape,.avw.victory .cape,.avw.flap .cape{animation:capeFlap
 .econrow[hidden],.mission[hidden]{display:none}
 .econrow .mode{min-height:66px}
 .econrow .ds{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mission[hidden]{display:none!important}
 .mission{position:relative;display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin:0 0 14px;flex-wrap:wrap}
 .mission .bar{flex:1;min-width:60px;max-width:180px;margin:0}
 /* 1일 퀘스트 = 홈 창 맨 아래 한 줄(사용자 2026-11-24): 받기 버튼이 다음 줄로 넘어가 창 밖으로 잘리지 않게, 아래 여백 없이 */
@@ -4416,7 +4417,8 @@ function settleRun(o={}){
   if(kind==='single')xp=o.clear?XP.single.clear+XP.single.perStage*((o.stage||0)+1)+XP.single.perStar*(o.stars||0):XP.single.fail;
   else if(kind==='duel'||kind==='team'){const ti=(AI_LV[G.opt&&G.opt.level]||{}).tier||0,mul=(AM.ai.tierMul||[1])[ti]||1,xm=(XP.ai.tierMul||[1])[ti]||1;row=[`AI 모드 ${won?'승리':'패배'} · ${AI_TIERS[ti].name} 등급${mul!==1?` ×${mul}`:''}`,Math.round((won?AM.ai.win:AM.ai.lose)*mul)];xp=Math.round((won?XP.ai.win:XP.ai.lose)*xm);}
   else if(kind==='vs'){const rk=!!(G.vs&&G.vs.ranked),om=rk?rkOppMul():1,M=rk?AM.rank:AM.vs,X=rk?XP.rank:XP.vs,w=won&&!draw;row=[`${rk?'랭크':'대결'} 모드 ${draw?'무승부':w?'승리':'패배'}${om!==1?` · 상대 ×${om}`:''}`,Math.round((w?M.win:M.lose)*om)];xp=Math.round((w?X.win:X.lose)*om);}
-  if(row&&row[1]>0)list.push(row);
+  /* 보드 모드(싱글·AI·대결·랭크)는 아다마스 없음 — 아다마스는 스토리 모드에서만(사용자 2026-11-26 '전부 빼기') */
+  list.length=0;
   if(E.maxed)list.length=0; // 별 3개 단계 다시 하기: 아다마스 없음
   if(E.gem>0){const r=EC.gem.refundAdamas||0,v=Math.floor(E.gem*r+1e-9);if(v>0)list.push([r<1?`남은 잼 ${E.gem}개 · ${Math.round(1/r)}개당 1`:`남은 잼 ${E.gem}개 × ${r}`,v]);E.gem=0;} // 잼은 판이 끝나면 사라진다(설정 refundAdamas 0)
   const m=missionTick();if(m)list.push([`일일 미션 · 하루 ${A.daily.plays}판 플레이`,m]);
@@ -4430,7 +4432,7 @@ function settleRun(o={}){
     if(kind==='single')eth=o.clear?EM.single.clear+EM.single.perStar*(o.stars||0):EM.single.fail;else if(kind==='duel'||kind==='team')eth=won?EM.ai.win:EM.ai.lose;else if(kind==='vs'){const rk=!!(G.vs&&G.vs.ranked),M=rk?EM.rank:EM.vs;eth=(won&&!draw)?M.win:M.lose;}
     if(eth>0){eco.ether=(eco.ether||0)+eth;saveEco();}} /* 에테르 포인트는 스토리 모드에서만(사용자 2026-11-26) — 보드 모드(싱글·AI·대결·랭크)는 etherMode 0 */
   let sg=0;if(kind==='single'&&!(E.rules&&E.rules.practice)){const sn=(G.stage||0)+1;sg=o.clear?SSHOP.gemClear+Math.floor(sn*SSHOP.gemPerStage)+SSHOP.gemPerStar*(o.stars||0):SSHOP.gemFail+Math.floor(sn*SSHOP.gemFailPerStage); /* 높은 단계일수록 젬을 더(2026-11-26 조정) */eco.sgem=(eco.sgem||0)+sg;saveEco();} /* 젬: 별 3개 단계를 다시 깨도 받는다 */
-  return{list,total,xp,lv0,lv1,marble:null,maxed:!!E.maxed&&kind!=='single',ether:eth,sgem:sg,noAda:kind==='single'};
+  return{list,total,xp,lv0,lv1,marble:null,maxed:false,ether:eth,sgem:sg,noAda:true};
 }
 // 판을 끝까지 하지 않고 그만두면(다시 시작·모드 고르기) 남은 잼은 사라진다(판이 끝나도 사라진다)
 function abandonRun(){const E=G.eco;if(!E||!E.on||E.settled)return;E.settled=true;if(E.gem>0&&!E.rules.practice&&EC.gem.refundAdamas>0)toast(`판을 그만둬서 남은 잼 ${E.gem}개는 아다마스로 바뀌지 않았습니다`,2600);E.gem=0;openShop(false);}
@@ -5861,6 +5863,7 @@ function renderEconMenu(){
   const D=EC.adamas.daily,d=eco.daily;$('adaShopDs').textContent='장비 · 소모품'; // 칸 글(사용자 2026-11-05). 아다마스 개수는 머리줄에만
   $('mission').classList.toggle('done',d.done);
   const ready=d.done&&!d.cl;$('mission').classList.toggle('ready',ready);
+  if($('mission')){$('mission').hidden=true;return;} /* 1일 퀘스트(아다마스 +100)는 없앰 — 아다마스는 스토리 모드에서만(사용자 2026-11-26) */
   $('mission').innerHTML=`<span class="qtip">매일 자정 00:00에 초기화</span><span>1일 퀘스트 · ${D.plays}판 플레이</span><div class="bar"><i style="width:${Math.min(1,d.plays/D.plays)*100}%"></i></div><b>${d.cl?'완료':Math.min(d.plays,D.plays)+' / '+D.plays}</b>`+(ready?`<button type="button" class="qgem" id="qGem" aria-label="아다마스 ${D.reward} 받기"><span class="adai"></span>${D.reward}<i>받기</i></button>`:`<span class="rw${d.cl?' got':''}"><span class="adai"></span>${D.reward}</span>`);
   const qb=$('qGem');if(qb)qb.onclick=e=>{e.stopPropagation();if(!ACC.user){openLogin('gate','1일 퀘스트 보상',()=>{openMenu();setTimeout(()=>{const b=$('qGem');if(b)questGrab(b);},400);});return;}questGrab(qb);}; /* 게스트는 로그인 먼저 → 로그인하면 홈으로 돌아와 바로 받기(사용자 2026-11-24 'B. 로그인 먼저') */
 }
