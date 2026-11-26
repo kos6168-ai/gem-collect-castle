@@ -4356,9 +4356,9 @@ function settleRun(o={}){
   const total=list.reduce((s,[,v])=>s+v,0);addAdamas(total);
   const lv0=myLevel();if(!E.rules||!E.rules.practice){eco.xp=(eco.xp||0)+xp;}else xp=0;const lv1=myLevel();saveEco(); // 따라 하기 판은 경험치 없음(대리석은 쌓일 때 바로 더해져 있다)
   if(lv1>lv0)setTimeout(()=>toast(lv1===RK.minLevel?`Lv ${lv1} 달성! 랭크 모드가 열렸어요`:`Lv ${lv1} 달성!`,2800),1200);
-  let eth=0;if(!E.rules||!E.rules.practice){const EM=Object.assign({single:{clear:5,perStar:2,fail:1},ai:{win:8,lose:3},vs:{win:8,lose:3},rank:{win:10,lose:4}},EC&&EC.etherMode||{});
+  let eth=0;if(!E.rules||!E.rules.practice){const EM=Object.assign({single:{clear:0,perStar:0,fail:0},ai:{win:0,lose:0},vs:{win:0,lose:0},rank:{win:0,lose:0}},EC&&EC.etherMode||{});
     if(kind==='single')eth=o.clear?EM.single.clear+EM.single.perStar*(o.stars||0):EM.single.fail;else if(kind==='duel'||kind==='team')eth=won?EM.ai.win:EM.ai.lose;else if(kind==='vs'){const rk=!!(G.vs&&G.vs.ranked),M=rk?EM.rank:EM.vs;eth=(won&&!draw)?M.win:M.lose;}
-    if(eth>0){eco.ether=(eco.ether||0)+eth;saveEco();}} /* 어느 모드든 판이 끝나면 에테르 포인트(사용자 2026-11-17) */
+    if(eth>0){eco.ether=(eco.ether||0)+eth;saveEco();}} /* 에테르 포인트는 스토리 모드에서만(사용자 2026-11-26) — 보드 모드(싱글·AI·대결·랭크)는 etherMode 0 */
   return{list,total,xp,lv0,lv1,marble:E.rules&&E.rules.practice?null:(E.marble||0),maxed:!!E.maxed,ether:eth};
 }
 // 판을 끝까지 하지 않고 그만두면(다시 시작·모드 고르기) 남은 잼은 사라진다(판이 끝나도 사라진다)

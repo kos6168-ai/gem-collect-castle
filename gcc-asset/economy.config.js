@@ -214,7 +214,7 @@ window.GTC_ECON = {
   // 옥공 창고에서 디펜스 모드 에테르 성 모습으로 고른다(모습만, 능력 그대로). base = 스킨을 안 고를 때: 'level' 성 레벨에 맞는 궁전 그림 · 'castle' 작은 옛 성 그림
   palaceSkin: { stages: [20, 50, 80, 100, 120], base: 'level', lm: ['cheomseong', 'dabotap', 'geunjeongjeon', 'hwaseong', 'hwangnyongsa'] /* 2026-11-23 사용자: 스킨 Lv1~5 = 첨성대·다보탑·경복궁·수원 화성 장안문·황룡사 9층 목탑 */ },
   // 에테르 포인트(사용자 2026-11-17): 어느 모드든 판이 끝나면 받는다(따라 하기 제외). 캐릭터 레벨(리온·아델·브란·세나)과 마을 발판 숫자를 올리는 데 쓴다. 스토리 성공은 story.reward.ether
-  etherMode: { single: { clear: 5, perStar: 2, fail: 1 }, ai: { win: 8, lose: 3 }, vs: { win: 8, lose: 3 }, rank: { win: 10, lose: 4 } },   // 2026-11-17 바뀜: 스토리 시작 때 +storyStart, 성공하면 별 수별 +storyWin도 따로(싱글·AI·대결·랭크 벽돌과 별개)
+  etherMode: { single: { clear: 0, perStar: 0, fail: 0 }, ai: { win: 0, lose: 0 }, vs: { win: 0, lose: 0 }, rank: { win: 0, lose: 0 } },   // 2026-11-26 사용자: 에테르 포인트는 스토리 모드에서만 — 보드 모드는 모두 0(옛 값 싱글 5+별×2 · AI/대결 8/3 · 랭크 10/4)
   // 캐릭터 레벨(2026-11-13): 에테르 포인트를 경험치로 넣는다. 레벨 n에 필요한 누적 = curve×n×(n−1). 능력치는 레벨마다 더해지는 비율, 장비 칸은 레벨에 열린다
   character: { curve: 10, max: 30, stat: { atk: 0.04, spd: 0.02, dodge: 0.01, def: 0.03 },
                slots: [['투구', 1], ['장갑(좌)', 3], ['장갑(우)', 3], ['상의', 5], ['하의', 9], ['신발', 11]], feed: 10 },
