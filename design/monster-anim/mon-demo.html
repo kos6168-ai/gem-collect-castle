@@ -1,0 +1,134 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>몬스터 동작 시험</title>
+<style>html,body{margin:0;height:100%;background:#0b1020;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id="c"></canvas>
+<script>
+/* 홉고블린 · 오크 · 오우거 동작 시험(사용자 2026-11-26 "이 방식으로"): 주소 ?m=hobgoblin|orc|ogre
+   몸 그림(body)에서 무기 팔·망토·다리를 네모 영역으로 떼어 낸 '조각'(몸 그림과 같은 크기 캔버스) + 따로 있는 조각(팔·창·도끼·몽둥이·머리·두건)을 기준점에서 돌린다. */
+const ROOT='file:///C:/Users/kos61/my-game/%EB%B3%B4%EC%84%9D_%EC%A1%B0%EA%B0%81%EA%B0%80(Gem_Collect_Castle)/gcc-asset/Story/';
+const M=(location.search.match(/m=(\w+)/)||[])[1]||'hobgoblin';const P=ROOT+'Monster/Normal%20monster/'+M+'/'+M+'-';
+const DEF={
+  hobgoblin:{name:'홉고블린',flip:true,h:.56,foot:[190,254],files:['body','arm','spear','head','head-b','hood'],
+    cut:{cape:{r:[[0,40,89,145],[0,145,110,200]],piv:[60,52],off:[122,-30]},legF:{r:[[100,168,180,255]],piv:[138,170]},legB:{r:[[180,168,271,255]],piv:[226,170]}},
+    neck:[160,16],head:{chin:[56,62],s:1.02},hood:{at:[160,-14],s:1.2},
+    arm:{at:[204,36],piv:[32,12],s:.95,hand:[42,118]},spear:{grip:[17,175],s:.82},
+    acts:['창 찌르기','창 휘두르기'],dmg:[9,16]},
+  orc:{name:'오크',flip:false,h:.62,foot:[160,345],files:['body','head','axe'],
+    cut:{arm:{r:[[0,125,96,258],[0,258,78,347]],piv:[74,138]},legF:{r:[[84,258,150,347]],piv:[115,262]},legB:{r:[[150,258,300,347]],piv:[190,262]}},
+    neck:[172,92],head:{at:[172,50],s:1.02,c:[35,46]},
+    acts:['도끼 내려찍기','어깨 돌진'],dmg:[14,18]},
+  ogre:{name:'오우거',flip:false,h:.58,foot:[140,330],files:['body','club'],
+    cut:{arm:{r:[[0,0,80,130]],piv:[84,96]},legF:{r:[[0,255,135,332]],piv:[96,258]},legB:{r:[[135,255,287,332]],piv:[186,258]}},
+    club:{fist:[44,34],grip:[14,22],rot:150,s:.92},
+    acts:['몽둥이 내려치기','발 구르기'],dmg:[20,14]}
+}[M];
+const SRC={lion:ROOT+'Character/lion/lion-full.webp'};DEF.files.forEach(f=>SRC[f]=P+f+'.webp');
+const IM={};let left=0;for(const k in SRC){left++;const i=new Image();i.onload=i.onerror=()=>{left--;};i.src=SRC[k];IM[k]=i;}
+let BODY=null;const PC={};
+function prep(){const b=IM.body,W=b.naturalWidth,H=b.naturalHeight,mk=()=>{const v=document.createElement('canvas');v.width=W;v.height=H;return v;};
+  BODY=mk();const bx=BODY.getContext('2d');bx.drawImage(b,0,0);
+  for(const k in DEF.cut){const d=DEF.cut[k],v=mk(),x=v.getContext('2d'),ov=/^leg/.test(k)?12:0;x.save();x.beginPath();d.r.forEach(r=>x.rect(r[0],r[1]-ov,r[2]-r[0],r[3]-r[1]+ov));x.clip();x.drawImage(b,0,0);x.restore();PC[k]=v;d.r.forEach(r=>bx.clearRect(r[0],r[1],r[2]-r[0],r[3]-r[1]));
+    if(!/^leg/.test(k))keepBiggest(v,bx);}}
+/* 떼어 낸 조각에서 가장 큰 덩어리만 남기고, 나머지 부스러기는 몸 그림으로 돌려놓는다(팔을 휘두를 때 남의 조각이 따라다니지 않게) */
+function keepBiggest(v,bx){const x=v.getContext('2d'),W=v.width,H=v.height,d=x.getImageData(0,0,W,H),a=d.data,lab=new Int32Array(W*H).fill(-1),sizes=[];
+  for(let i=0;i<W*H;i++){if(a[i*4+3]<30||lab[i]>=0)continue;const id=sizes.length;let n=0;const q=[i];lab[i]=id;while(q.length){const j=q.pop();n++;const px=j%W,py=(j/W)|0;
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=px+dx,ny=py+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const k=ny*W+nx;if(lab[k]<0&&a[k*4+3]>=30){lab[k]=id;q.push(k);}}}sizes.push(n);}
+  if(sizes.length<2)return;const big=sizes.indexOf(Math.max(...sizes)),rest=x.createImageData(W,H),r=rest.data;
+  for(let i=0;i<W*H;i++){const l=lab[i];if(a[i*4+3]>0&&l!==big){r.set(a.subarray(i*4,i*4+4),i*4);a[i*4+3]=0;}}
+  x.putImageData(d,0,0);const t=document.createElement('canvas');t.width=W;t.height=H;t.getContext('2d').putImageData(rest,0,0);bx.drawImage(t,0,0);}
+const TL=[['대기',0,1.0],['걷기',1.0,3.0],['A',3.0,4.1],['맞음',4.1,4.6],['B',4.6,5.9],['맞음',5.9,6.4],['쓰러짐',6.4,7.9],['젬',7.9,8.7]];
+const DUR=8.7,ease=t=>1-Math.pow(1-t,3),io=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),R=d=>d*Math.PI/180;
+const cv=document.getElementById('c'),c=cv.getContext('2d');let W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;}addEventListener('resize',size);size();
+function bg(){const hz=H*.44;let g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#7fa6d8');g.addColorStop(1,'#d9e4ef');c.fillStyle=g;c.fillRect(0,0,W,hz);
+  c.fillStyle='#9fb3c9';c.beginPath();c.moveTo(0,hz);for(let x=0;x<=W;x+=W/8)c.lineTo(x,hz-30-Math.sin(x*.013)*18);c.lineTo(W,hz);c.fill();
+  g=c.createLinearGradient(0,hz,0,H);g.addColorStop(0,'#8fb26a');g.addColorStop(1,'#56803e');c.fillStyle=g;c.fillRect(0,hz,W,H-hz);
+  c.strokeStyle='rgba(255,255,255,.06)';for(let k=-10;k<=10;k++){c.beginPath();c.moveTo(W/2+k*40,hz);c.lineTo(W/2+k*260,H);c.stroke();}
+  const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.4,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.35)');c.fillStyle=v;c.fillRect(0,0,W,H);}
+function shadow(x,y,w){c.save();c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(x,y,w*.5,w*.13,0,0,Math.PI*2);c.fill();c.restore();}
+const rot=(piv,a,fn)=>{c.save();c.translate(piv[0],piv[1]);c.rotate(R(a||0));c.translate(-piv[0],-piv[1]);fn();c.restore();};
+const pc=k=>c.drawImage(PC[k],0,0);
+/* 한 마리 그리기(몸 그림 좌표). 화면에서 왼쪽(파티)을 보게: flip이면 좌우 뒤집음 */
+function drawMon(x,y,h,st){const b=IM.body,sc=h/(b.naturalHeight*1.12),[fx,fy]=DEF.foot,f=(st.fall||0)/85,dir=DEF.flip?-1:1;
+  shadow(x+f*h*.38,y,h*(.5+f*.45)*(1+(st.air||0)*-.003));
+  c.save();c.globalAlpha=st.alpha??1;c.translate(x,y-(st.air||0)-f*h*.2);c.rotate(R(st.fall||0));c.scale(dir*sc*(1+(st.sx||0)),sc*(1+(st.sy||0)));
+  if(st.flash)c.filter=`brightness(${1+st.flash*1.2}) saturate(${1-st.flash*.5})`;c.translate(-fx,-fy);
+  rot(DEF.cut.legB.piv,st.legB,()=>pc('legB'));rot(DEF.cut.legF.piv,st.legF,()=>pc('legF'));
+  const hip=[(DEF.cut.legF.piv[0]+DEF.cut.legB.piv[0])/2,DEF.cut.legF.piv[1]];
+  rot(hip,st.lean,()=>{
+    if(M==='hobgoblin'){const cp=DEF.cut.cape;c.save();c.translate(cp.off[0],cp.off[1]);rot(cp.piv,st.cape,()=>pc('cape'));c.restore();
+      const hd=IM.hood,H2=DEF.hood;rot(DEF.neck,(st.head||0)*.6,()=>c.drawImage(hd,H2.at[0]-hd.naturalWidth*H2.s/2,H2.at[1]-hd.naturalHeight*H2.s/2,hd.naturalWidth*H2.s,hd.naturalHeight*H2.s));
+      c.drawImage(BODY,0,0);
+      const hi=st.angry?IM['head-b']:IM.head,Hd=DEF.head;rot(DEF.neck,st.head,()=>c.drawImage(hi,DEF.neck[0]-hi.naturalWidth*Hd.s/2,DEF.neck[1]-(hi.naturalHeight-4)*Hd.s,hi.naturalWidth*Hd.s,hi.naturalHeight*Hd.s));
+      /* 창 팔: 어깨에서 돌리고, 창은 손에서 따로 각도(spearA: 0 = 위로 곧게) */
+      const A=DEF.arm,a=st.arm||0;c.save();c.translate(A.at[0],A.at[1]);c.rotate(R(a));c.scale(A.s,A.s);c.translate(-A.piv[0],-A.piv[1]);
+      c.save();c.translate(A.hand[0],A.hand[1]);c.rotate(R((st.spearA||0)-a));const S=DEF.spear;c.scale(S.s/A.s,S.s/A.s);c.translate(-S.grip[0],-S.grip[1]);c.drawImage(IM.spear,0,0);c.restore();
+      c.drawImage(IM.arm,0,0);c.restore();}
+    else if(M==='orc'){c.drawImage(BODY,0,0);const hi=IM.head,Hd=DEF.head;rot(DEF.neck,st.head,()=>c.drawImage(hi,Hd.at[0]-Hd.c[0]*Hd.s,Hd.at[1]-Hd.c[1]*Hd.s,hi.naturalWidth*Hd.s,hi.naturalHeight*Hd.s));
+      rot(DEF.cut.arm.piv,st.arm,()=>pc('arm'));}
+    else{c.drawImage(BODY,0,0);
+      rot(DEF.cut.arm.piv,st.arm,()=>{const C=DEF.club;c.save();c.translate(C.fist[0],C.fist[1]);c.rotate(R(C.rot+(st.club||0)));c.scale(C.s,C.s);c.translate(-C.grip[0],-C.grip[1]);c.drawImage(IM.club,0,0);c.restore();pc('arm');});}
+  });
+  c.restore();}
+function slashArc(x,y,r,a0,a1,p,col,wd){if(p<=0||p>=1)return;c.save();c.globalAlpha=Math.sin(p*Math.PI);c.strokeStyle=col;c.lineCap='round';
+  for(let k=0;k<3;k++){c.lineWidth=((wd||10)-k*3);c.beginPath();c.arc(x,y,r-k*4,a0,a0+(a1-a0)*ease(p),a1<a0);c.stroke();}c.restore();}
+function spark(x,y,p){if(p<=0||p>=1)return;c.save();c.globalAlpha=1-p;c.fillStyle='#fff3b0';for(let k=0;k<8;k++){const a=k*Math.PI/4,r=6+p*26;c.beginPath();c.arc(x+Math.cos(a)*r,y+Math.sin(a)*r,3*(1-p)+1,0,Math.PI*2);c.fill();}c.restore();}
+function ring(x,y,p,w){if(p<=0||p>=1)return;c.save();c.globalAlpha=(1-p)*.9;c.strokeStyle='#f3e2b8';c.lineWidth=6*(1-p)+1;c.beginPath();c.ellipse(x,y,w*(.2+p),w*(.06+p*.28),0,0,Math.PI*2);c.stroke();
+  c.fillStyle='rgba(140,110,70,.5)';for(let k=0;k<9;k++){const a=k/9*Math.PI*2;c.beginPath();c.arc(x+Math.cos(a)*w*(.2+p*.9),y+Math.sin(a)*w*(.06+p*.25)-p*(1-p)*60,4*(1-p)+1,0,Math.PI*2);c.fill();}c.restore();}
+function num(x,y,v,p,col){if(p<=0||p>=1)return;c.save();c.globalAlpha=p<.7?1:(1-p)/.3;c.font=`900 ${Math.round(22*(p<.15?1+p*3:1.45-p*.4))}px Jua,sans-serif`;c.textAlign='center';c.lineWidth=4;c.strokeStyle='#3a0d0d';c.fillStyle=col;c.strokeText(v,x,y-p*40);c.fillText(v,x,y-p*40);c.restore();}
+function gem(x,y,p){if(p<=0)return;const hop=Math.abs(Math.sin(cl(p,0,1)*Math.PI*2.2))*40*(1-cl(p,0,1)),gx=x+p*30,gy=y-hop;c.save();c.translate(gx,gy-10);c.rotate(p*3);
+  const g=c.createLinearGradient(-8,-10,8,10);g.addColorStop(0,'#fff0c8');g.addColorStop(.5,'#ff8a2a');g.addColorStop(1,'#a83a0a');c.fillStyle=g;c.strokeStyle='#fff';c.lineWidth=1.5;
+  c.beginPath();c.moveTo(0,-11);c.lineTo(9,-3);c.lineTo(5,10);c.lineTo(-5,10);c.lineTo(-9,-3);c.closePath();c.fill();c.stroke();c.restore();}
+/* 동작(u = 그 동작 안의 0~1) → 자세 값 */
+function pose(name,u,st,mh,T){const w=Math.sin(u*Math.PI*6),stepIn=p=>({});
+  if(name==='걷기'){st.legF=w*16;st.legB=-w*16;st.air=Math.abs(Math.cos(u*Math.PI*6))*mh*.02;st.lean=-3;st.head=-2+w*2;st.cape=w*6;st.arm=(M==='hobgoblin'?-w*6:w*8);if(M==='hobgoblin')st.spearA=w*3;}
+  if(M==='hobgoblin'){
+    if(name==='A'){st.angry=1;if(u<.35){const p=ease(u/.35);st.arm=12*p;st.spearA=-88*p;st.lean=6*p;st.legB=10*p;}
+      else if(u<.5){const p=ease((u-.35)/.15);st.arm=12-52*p;st.spearA=-88-2*p;st.lean=6-16*p;st.legF=16*p;st.legB=10-20*p;st.dx=-mh*.2*p;st.cape=-10*p;}
+      else{const p=ease((u-.5)/.5);st.arm=-40+40*p;st.spearA=-90+90*p;st.lean=-10+10*p;st.legF=16-16*p;st.legB=-10+10*p;st.dx=-mh*.2*(1-p);}}
+    if(name==='B'){st.angry=1;if(u<.35){const p=ease(u/.35);st.arm=-40*p;st.spearA=-40-60*p;st.lean=8*p;st.air=0;}
+      else if(u<.55){const p=ease((u-.35)/.2);st.arm=-40-50*p;st.spearA=-100-110*p;st.lean=8-18*p;st.dx=-mh*.12*p;st.legF=14*p;}
+      else{const p=ease((u-.55)/.45);st.arm=-90+90*p;st.spearA=-210+210*p;st.lean=-10+10*p;st.dx=-mh*.12*(1-p);st.legF=14-14*p;}}}
+  if(M==='orc'){
+    if(name==='A'){if(u<.4){const p=ease(u/.4);st.arm=-170*p;st.lean=8*p;st.head=-6*p;st.legB=10*p;}
+      else if(u<.55){const p=ease((u-.4)/.15);st.arm=-170+215*p;st.lean=8-20*p;st.dx=-mh*.14*p;st.legF=16*p;st.legB=10-22*p;st.sy=-.04*p;st.sx=.05*p;}
+      else{const p=ease((u-.55)/.45);st.arm=45-45*p;st.lean=-12+12*p;st.dx=-mh*.14*(1-p);st.legF=16-16*p;st.legB=-12+12*p;}}
+    if(name==='B'){if(u<.3){const p=ease(u/.3);st.lean=12*p;st.dx=mh*.06*p;st.head=8*p;st.legB=14*p;}
+      else if(u<.5){const p=ease((u-.3)/.2);st.lean=12-30*p;st.dx=mh*.06-mh*.34*p;st.legF=22*p;st.legB=14-30*p;st.air=mh*.05*Math.sin(p*Math.PI);st.arm=-20*p;}
+      else{const p=ease((u-.5)/.5);st.lean=-18+18*p;st.dx=-mh*.28*(1-p);st.legF=22-22*p;st.legB=-16+16*p;st.arm=-20+20*p;}}}
+  if(M==='ogre'){
+    if(name==='A'){if(u<.42){const p=ease(u/.42);st.arm=28*p;st.club=55*p;st.lean=10*p;st.head=6*p;st.legB=8*p;}
+      else if(u<.56){const p=ease((u-.42)/.14);st.arm=28-98*p;st.club=55-135*p;st.lean=10-22*p;st.dx=-mh*.1*p;st.legF=14*p;st.sy=-.05*p;st.sx=.06*p;}
+      else{const p=ease((u-.56)/.44);st.arm=-70+70*p;st.club=-80+80*p;st.lean=-12+12*p;st.dx=-mh*.1*(1-p);st.legF=14-14*p;}}
+    if(name==='B'){if(u<.4){const p=ease(u/.4);st.legF=-32*p;st.lean=6*p;st.air=mh*.03*p;st.arm=20*p;}
+      else if(u<.5){const p=ease((u-.4)/.1);st.legF=-32+40*p;st.lean=6-8*p;st.air=mh*.03*(1-p);st.sy=-.06*p;st.sx=.05*p;}
+      else{const p=ease((u-.5)/.5);st.legF=8-8*p;st.lean=-2+2*p;st.arm=20-20*p;st.sy=-.06*(1-p);}}}
+  return st;}
+function render(T){c.setTransform(dpr,0,0,dpr,0,0);bg();const t=((T%DUR)+DUR)%DUR,ph=TL.find(p=>t>=p[1]&&t<p[2])||TL[0],u=(t-ph[1])/(ph[2]-ph[1]);
+  const gy=H*.82,mh=Math.min(H*DEF.h,380),lx=W*.2,lh=Math.min(H*.5,300),meet=lx+lh*.55+mh*.3;
+  let st={},kx=W*.8,lionFlash=0,lionKick=0;
+  const br=Math.sin(T*3);st.sy=br*.01;st.sx=-br*.005;st.head=Math.sin(T*1.5)*3;st.arm=Math.sin(T*2)*3;st.cape=Math.sin(T*2.6)*4;
+  const nm=ph[0];
+  if(nm==='걷기'){kx=W*.8+(meet-W*.8)*io(u);}
+  if(nm==='A'||nm==='B'||nm==='맞음'||nm==='쓰러짐')kx=meet+(nm==='A'?0:mh*.1);
+  pose(nm,u,st,mh,T);kx+=st.dx||0;
+  const hitAt=nm==='A'?(M==='hobgoblin'?.42:M==='orc'?.5:.52):nm==='B'?(M==='hobgoblin'?.48:M==='orc'?.45:.47):9;
+  if(u>hitAt&&u<hitAt+.3){lionFlash=1-(u-hitAt)/.3;lionKick=-(nm==='A'?8:12)*lionFlash;}
+  if(nm==='맞음'){kx=meet+mh*.1+mh*.12*ease(Math.min(1,u*2.5));st.flash=Math.max(0,1-u*2.2);st.lean=8*(1-u);st.head=12*(1-u);st.legF=-10*(1-u);st.legB=8*(1-u);st.angry=1;}
+  if(nm==='쓰러짐'){kx=meet+mh*.22+mh*.12*ease(Math.min(1,u*1.6));st.fall=85*ease(Math.min(1,u*1.4));st.flash=Math.max(0,.8-u*3);st.alpha=u<.6?1:1-(u-.6)/.4;st.head=18;st.legF=-20;st.legB=16;st.angry=1;}
+  if(nm==='젬')st.alpha=0;
+  const L=IM.lion;if(L.complete&&L.naturalWidth){shadow(lx,gy,lh*.45);c.save();if(lionFlash)c.filter=`brightness(${1+lionFlash})`;const lw=lh*L.naturalWidth/L.naturalHeight;c.drawImage(L,lx-lw/2+lionKick,gy-lh*.93,lw,lh);c.restore();}
+  if(st.alpha!==0)drawMon(kx,gy,mh,st);
+  const hp=(u-hitAt)/.4,hx=lx+lh*.2,hy=gy-lh*.5;
+  if(nm==='A'||nm==='B'){spark(hx,hy,hp);num(lx,Math.max(96,gy-lh*.98),DEF.dmg[nm==='A'?0:1],(u-hitAt)/.55,nm==='A'?'#fff':'#ffd24a');
+    if(M==='hobgoblin'&&nm==='B')slashArc(kx-mh*.25,gy-mh*.55,mh*.42,-Math.PI*.2,-Math.PI*1.1,(u-.36)/.3,'rgba(255,255,255,.9)');
+    if(M==='orc'&&nm==='A')slashArc(kx-mh*.3,gy-mh*.6,mh*.38,-Math.PI*.5,-Math.PI*1.2,(u-.4)/.25,'rgba(255,255,255,.95)',12);
+    if(M==='orc'&&nm==='B'){c.save();c.globalAlpha=cl(1-Math.abs(u-.4)*4,0,.5);c.strokeStyle='#fff';c.lineWidth=3;for(let k=0;k<4;k++){const yy=gy-mh*(.3+k*.12);c.beginPath();c.moveTo(kx+mh*.25,yy);c.lineTo(kx+mh*.55,yy);c.stroke();}c.restore();}
+    if(M==='ogre'&&nm==='A')ring(kx-mh*.42,gy-4,(u-.52)/.45,mh*.9);
+    if(M==='ogre'&&nm==='B')ring(kx-mh*.05,gy-4,(u-.47)/.5,mh*1.2);}
+  if(nm==='맞음'){spark(kx-mh*.1,gy-mh*.5,u/.6);num(kx,Math.max(96,gy-mh*.92),t>6?28:18,u,'#ff8a5c');}
+  const gx=meet+mh*.55;if(nm==='쓰러짐'&&u>.55)gem(gx,gy,(u-.55)/.45*.6);if(nm==='젬')gem(gx,gy,.6+u*.4);
+  const lab=DEF.name+' · '+(nm==='A'?DEF.acts[0]:nm==='B'?DEF.acts[1]:nm);
+  c.save();c.font='22px Jua,"Malgun Gothic",sans-serif';const tw=c.measureText(lab).width;c.fillStyle='rgba(14,20,48,.82)';c.beginPath();c.roundRect(W/2-tw/2-16,14,tw+32,40,20);c.fill();c.fillStyle='#fff';c.textAlign='center';c.fillText(lab,W/2,42);c.restore();}
+window.render=render;window.ready=()=>left===0&&!!BODY;
+(function go(){if(left===0&&!BODY)prep();if(BODY&&!/manual/.test(location.search))render(performance.now()/1000);requestAnimationFrame(go);})();
+</script></body></html>

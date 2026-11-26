@@ -1,0 +1,607 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-11-22T21:50:18+09:00",
+ "title": "Design System: 보석 조각가 (Gem Collect Castle)",
+ "extensions": {
+  "colorMeta": {
+   "mist-lavender": {
+    "role": "neutral",
+    "displayName": "Mist Lavender",
+    "canonical": "#e9ebf5",
+    "tonalRamp": [
+     "#1d202f",
+     "#313756",
+     "#414c80",
+     "#4f5fac",
+     "#7a85bc",
+     "#a4abcc",
+     "#cbcfdf",
+     "#f0f1f5"
+    ]
+   },
+   "porcelain": {
+    "role": "neutral",
+    "displayName": "Porcelain",
+    "canonical": "#ffffff",
+    "tonalRamp": [
+     "#262626",
+     "#434343",
+     "#616161",
+     "#7e7e7e",
+     "#9b9b9b",
+     "#b8b8b8",
+     "#d5d5d5",
+     "#f2f2f2"
+    ]
+   },
+   "pale-amethyst": {
+    "role": "neutral",
+    "displayName": "Pale Amethyst",
+    "canonical": "#dfe2f0",
+    "tonalRamp": [
+     "#1e212f",
+     "#313855",
+     "#424d7f",
+     "#5160ab",
+     "#7b86bb",
+     "#a5abcb",
+     "#cccfdf",
+     "#f0f1f5"
+    ]
+   },
+   "night-ink": {
+    "role": "neutral",
+    "displayName": "Night Ink",
+    "canonical": "#1b1a33",
+    "tonalRamp": [
+     "#1f1f2e",
+     "#343354",
+     "#48457c",
+     "#5855a6",
+     "#807eb8",
+     "#a8a7c9",
+     "#cdcdde",
+     "#f0f0f4"
+    ]
+   },
+   "dusk-slate": {
+    "role": "neutral",
+    "displayName": "Dusk Slate",
+    "canonical": "#5d5f7d",
+    "tonalRamp": [
+     "#23232a",
+     "#3c3d4b",
+     "#54566d",
+     "#6b6e90",
+     "#8e8fa8",
+     "#b0b1c0",
+     "#d1d2d9",
+     "#f1f1f3"
+    ]
+   },
+   "forge-gold": {
+    "role": "primary",
+    "displayName": "Forge Gold",
+    "canonical": "#a8741a",
+    "tonalRamp": [
+     "#372b15",
+     "#684d1f",
+     "#9e7123",
+     "#d99622",
+     "#dcac5a",
+     "#dfc291",
+     "#e8dac2",
+     "#f7f4ee"
+    ]
+   },
+   "gold-leaf": {
+    "role": "primary",
+    "displayName": "Gold Leaf",
+    "canonical": "#e8c77a",
+    "tonalRamp": [
+     "#372d16",
+     "#675120",
+     "#9c7826",
+     "#d6a126",
+     "#d9b45d",
+     "#dec792",
+     "#e8ddc2",
+     "#f7f4ee"
+    ]
+   },
+   "gold-ink": {
+    "role": "neutral",
+    "displayName": "gold-ink",
+    "canonical": "#82560c",
+    "tonalRamp": [
+     "#3a2b13",
+     "#6d4e1a",
+     "#a6721b",
+     "#e59816",
+     "#e4ad51",
+     "#e5c38b",
+     "#ebdbbf",
+     "#f8f4ed"
+    ]
+   },
+   "board-abyss": {
+    "role": "neutral",
+    "displayName": "Board Abyss",
+    "canonical": "#17143a",
+    "tonalRamp": [
+     "#1d1b32",
+     "#2f2b5c",
+     "#3e3889",
+     "#4b41ba",
+     "#7770c6",
+     "#a29ed2",
+     "#cac8e2",
+     "#f0eff5"
+    ]
+   },
+   "sky-dawn-top": {
+    "role": "neutral",
+    "displayName": "Sky Dawn Top",
+    "canonical": "#bcd0f0",
+    "tonalRamp": [
+     "#172335",
+     "#243c63",
+     "#2b5496",
+     "#2f6bcd",
+     "#638ed3",
+     "#96b0da",
+     "#c4d1e6",
+     "#eef1f6"
+    ]
+   },
+   "sky-dawn-bottom": {
+    "role": "neutral",
+    "displayName": "Sky Dawn Bottom",
+    "canonical": "#f3e4d4",
+    "tonalRamp": [
+     "#342719",
+     "#604427",
+     "#906231",
+     "#c48037",
+     "#cd9c69",
+     "#d6b99a",
+     "#e4d6c6",
+     "#f6f2ef"
+    ]
+   },
+   "locked-pewter": {
+    "role": "neutral",
+    "displayName": "Locked Pewter",
+    "canonical": "#b9bcd0",
+    "tonalRamp": [
+     "#22232b",
+     "#3a3c4d",
+     "#505471",
+     "#656c96",
+     "#898eac",
+     "#adb0c3",
+     "#d0d1da",
+     "#f1f1f4"
+    ]
+   },
+   "ally-jade": {
+    "role": "status",
+    "displayName": "Ally Jade",
+    "canonical": "#2f9e72",
+    "tonalRamp": [
+     "#1a3329",
+     "#285e49",
+     "#338e6a",
+     "#3ac18c",
+     "#6bcba5",
+     "#9bd5be",
+     "#c7e3d8",
+     "#eff6f3"
+    ]
+   },
+   "foe-rose": {
+    "role": "status",
+    "displayName": "Foe Rose",
+    "canonical": "#c8506a",
+    "tonalRamp": [
+     "#331a1f",
+     "#5d2935",
+     "#8c3548",
+     "#bf3d59",
+     "#c96d81",
+     "#d49ca8",
+     "#e3c7cd",
+     "#f6eff0"
+    ]
+   },
+   "win-sapphire": {
+    "role": "status",
+    "displayName": "Win Sapphire",
+    "canonical": "#2a62d2",
+    "tonalRamp": [
+     "#172136",
+     "#223865",
+     "#294e98",
+     "#2b62d1",
+     "#6087d6",
+     "#94acdc",
+     "#c3cfe7",
+     "#eef1f7"
+    ]
+   },
+   "lose-ruby": {
+    "role": "status",
+    "displayName": "Lose Ruby",
+    "canonical": "#d23a52",
+    "tonalRamp": [
+     "#35171c",
+     "#63242e",
+     "#952c3d",
+     "#cc2f48",
+     "#d26375",
+     "#da96a1",
+     "#e6c5ca",
+     "#f6eeef"
+    ]
+   },
+   "night-velvet": {
+    "role": "neutral",
+    "displayName": "Night Velvet",
+    "canonical": "#0f0d22",
+    "tonalRamp": [
+     "#1e1c31",
+     "#312d5a",
+     "#423b86",
+     "#5146b5",
+     "#7b73c2",
+     "#a5a0d0",
+     "#ccc9e1",
+     "#f0eff5"
+    ]
+   },
+   "night-surface": {
+    "role": "neutral",
+    "displayName": "Night Surface",
+    "canonical": "#1a1736",
+    "tonalRamp": [
+     "#1f1d30",
+     "#332f57",
+     "#453f82",
+     "#554bb0",
+     "#7e77be",
+     "#a7a2ce",
+     "#cdcae0",
+     "#f0f0f5"
+    ]
+   },
+   "night-gold": {
+    "role": "primary",
+    "displayName": "Night Gold",
+    "canonical": "#e2b65a",
+    "tonalRamp": [
+     "#372c16",
+     "#665020",
+     "#9b7526",
+     "#d59d26",
+     "#d9b15d",
+     "#dec592",
+     "#e8dcc3",
+     "#f7f4ee"
+    ]
+   },
+   "hub-midnight": {
+    "role": "tertiary",
+    "displayName": "Hub Midnight",
+    "canonical": "#0b1020",
+    "tonalRamp": [
+     "#1b2032",
+     "#2b375c",
+     "#384b89",
+     "#415ebb",
+     "#7084c6",
+     "#9eaad2",
+     "#c8cee2",
+     "#eff1f5"
+    ]
+   },
+   "hub-honey": {
+    "role": "tertiary",
+    "displayName": "Hub Honey",
+    "canonical": "#ffd34d",
+    "tonalRamp": [
+     "#3e320f",
+     "#755d11",
+     "#b48b0d",
+     "#fabd01",
+     "#f3c842",
+     "#eed382",
+     "#f0e2bb",
+     "#f9f6ec"
+    ]
+   },
+   "garnet-core": {
+    "role": "secondary",
+    "displayName": "Garnet",
+    "canonical": "#9e1b32",
+    "tonalRamp": [
+     "#37161b",
+     "#67202c",
+     "#9c253a",
+     "#d62544",
+     "#d95c72",
+     "#de929f",
+     "#e8c2c9",
+     "#f7eeef"
+    ]
+   },
+   "spinel-core": {
+    "role": "secondary",
+    "displayName": "Spinel",
+    "canonical": "#ff2e88",
+    "tonalRamp": [
+     "#3e0f23",
+     "#75113c",
+     "#b40d55",
+     "#fa016c",
+     "#f3428f",
+     "#ee82b1",
+     "#f0bbd1",
+     "#f9ecf1"
+    ]
+   },
+   "tourmaline-rose": {
+    "role": "secondary",
+    "displayName": "Tourmaline Rose",
+    "canonical": "#c2185b",
+    "tonalRamp": [
+     "#391422",
+     "#6a1c3b",
+     "#a21f53",
+     "#df1c69",
+     "#e0568c",
+     "#e28eaf",
+     "#eac1d1",
+     "#f7edf1"
+    ]
+   },
+   "tourmaline-jade": {
+    "role": "secondary",
+    "displayName": "Tourmaline Jade",
+    "canonical": "#2fbf8f",
+    "tonalRamp": [
+     "#18342b",
+     "#25624d",
+     "#2e9371",
+     "#32c997",
+     "#65d0ad",
+     "#97d8c3",
+     "#c5e5da",
+     "#eef6f4"
+    ]
+   },
+   "diamond-frost": {
+    "role": "secondary",
+    "displayName": "Diamond Frost",
+    "canonical": "#eef6ff",
+    "tonalRamp": [
+     "#0f253e",
+     "#114075",
+     "#0d5cb4",
+     "#0176fa",
+     "#4296f3",
+     "#82b5ee",
+     "#bbd4f0",
+     "#ecf2f9"
+    ]
+   },
+   "defense-violet": {
+    "role": "tertiary",
+    "displayName": "Defense Violet",
+    "canonical": "#7a5be6",
+    "tonalRamp": [
+     "#1d1538",
+     "#2f1f68",
+     "#3e239e",
+     "#4b22d9",
+     "#775adc",
+     "#a290df",
+     "#cac2e9",
+     "#f0eef7"
+    ]
+   },
+   "defense-violet-deep": {
+    "role": "tertiary",
+    "displayName": "Defense Violet Deep",
+    "canonical": "#3a2490",
+    "tonalRamp": [
+     "#1e1834",
+     "#322561",
+     "#432e93",
+     "#5133c8",
+     "#7b66d0",
+     "#a598d8",
+     "#ccc5e5",
+     "#f0eef6"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "영문 로고·탭·STAGE — Cinzel 각인."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "창 제목 — 고운바탕."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "창 부제 — 고운바탕 금빛."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "설명·규칙."
+   },
+   "label": {
+    "displayName": "Label",
+    "purpose": "버튼·칩·숫자."
+   },
+   "hud": {
+    "displayName": "HUD",
+    "purpose": "디펜스 인게임 HUD만 — Jua."
+   }
+  },
+  "shadows": [
+   {
+    "name": "modal-float",
+    "value": "0 30px 80px rgba(0,0,0,.35)",
+    "purpose": "가운데 창."
+   },
+   {
+    "name": "gem-facet",
+    "value": "0 0 0 3px rgba(158,27,50,.28), inset 0 1px 0 rgba(255,210,200,.45), inset 0 -10px 22px rgba(30,0,8,.45)",
+    "purpose": "메뉴 보석 버튼(가넷 예, 링 색은 보석마다)."
+   },
+   {
+    "name": "hub-lift",
+    "value": "0 4px 14px rgba(0,0,0,.4)",
+    "purpose": "월드맵 위 시작 버튼."
+   }
+  ],
+  "motion": [
+   {
+    "name": "gem-sweep",
+    "value": "4.2s linear infinite",
+    "purpose": "보석 버튼 테두리를 도는 빛줄기(움직임 줄이기면 멈춤)."
+   },
+   {
+    "name": "gem-breath",
+    "value": "3.6s ease-in-out infinite",
+    "purpose": "보석 버튼 바깥 광채가 숨 쉬듯."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "phone-portrait",
+    "value": "600px"
+   },
+   {
+    "name": "short-landscape",
+    "value": "max-height 480px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "금빛 세공 주 버튼 — 입장·확인·모험처럼 누를 것.",
+   "html": "<button class=\"ds-btn\">입장</button>",
+   "css": ".ds-btn{font:700 1rem \"Noto Sans KR\",system-ui,sans-serif;padding:12px 22px;border-radius:999px;border:none;background:#a8741a;color:#1b1a33;cursor:pointer;transition:filter .15s,transform .15s}.ds-btn:hover{filter:brightness(1.08)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #e8c77a;outline-offset:3px}"
+  },
+  {
+   "name": "Ghost Button (나가기)",
+   "kind": "button",
+   "refersTo": "button-ghost",
+   "description": "나가기 — 색 없이 테두리만.",
+   "html": "<button class=\"ds-ghost\">나가기</button>",
+   "css": ".ds-ghost{font:500 1rem \"Noto Sans KR\",system-ui,sans-serif;padding:12px 22px;border-radius:999px;background:transparent;color:#1b1a33;border:1px solid rgba(27,26,51,.12);cursor:pointer}.ds-ghost:hover{background:rgba(27,26,51,.04)}.ds-ghost:focus-visible{outline:2px solid #e8c77a;outline-offset:3px}"
+  },
+  {
+   "name": "Tab",
+   "kind": "chip",
+   "refersTo": "tab",
+   "description": "Cinzel 탭 — 고른 탭만 금빛.",
+   "html": "<div class=\"ds-tabs\"><button class=\"ds-tab on\">1 : 1</button><button class=\"ds-tab\">2 : 2</button></div>",
+   "css": ".ds-tabs{display:flex;gap:8px}.ds-tab{font:800 .9rem Cinzel,Georgia,serif;letter-spacing:.08em;color:#5d5f7d;background:#dfe2f0;border:1px solid rgba(27,26,51,.12);border-radius:999px;padding:8px 18px;cursor:pointer}.ds-tab.on{color:#1b1a33;background:#a8741a;border-color:#a8741a}.ds-tab:focus-visible{outline:2px solid #e8c77a;outline-offset:3px}"
+  },
+  {
+   "name": "Garnet Mode Button (스토리)",
+   "kind": "custom",
+   "refersTo": "mode-card",
+   "description": "메뉴 보석 모드 버튼 — 스토리 = 가넷.",
+   "html": "<button class=\"ds-gem\"><b>스토리 모드</b><span>리온·아델·브란·세나의 모험</span></button>",
+   "css": ".ds-gem{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:84px;padding:14px 16px;border-radius:14px;color:#fff;border:2px solid #e3a24a;background:radial-gradient(120% 140% at 85% 50%,#d8344f 0%,#9e1b32 38%,#5c0a1d 72%,#3a0612 100%);box-shadow:0 0 0 3px rgba(158,27,50,.28),inset 0 1px 0 rgba(255,210,200,.45),inset 0 -10px 22px rgba(30,0,8,.45);cursor:pointer}.ds-gem b{font:700 1.05rem \"Gowun Batang\",Georgia,serif}.ds-gem span{font-size:.8rem;opacity:.85}.ds-gem:hover{filter:brightness(1.06)}.ds-gem:focus-visible{outline:2px solid #e8c77a;outline-offset:3px}"
+  },
+  {
+   "name": "Modal",
+   "kind": "card",
+   "refersTo": "modal",
+   "description": "보석함 같은 가운데 창 — 고운바탕 제목, 금빛 부제.",
+   "html": "<div class=\"ds-modal\"><h2>레벨</h2><p class=\"sub\">유저 레벨 · 캐릭터 레벨</p><p>에테르 포인트로 경험치를 올립니다.</p></div>",
+   "css": ".ds-modal{background:#fff;color:#1b1a33;border-radius:16px;border:1px solid rgba(27,26,51,.12);padding:26px;max-width:420px;box-shadow:0 30px 80px rgba(0,0,0,.35);font:400 1rem/1.5 \"Noto Sans KR\",system-ui,sans-serif}.ds-modal h2{font:700 1.7rem \"Gowun Batang\",Georgia,serif;margin:0 0 4px}.ds-modal .sub{font-family:\"Gowun Batang\",Georgia,serif;color:#a8741a;margin:0 0 14px}"
+  },
+  {
+   "name": "Story Start Button",
+   "kind": "button",
+   "refersTo": "story-start",
+   "description": "스토리 허브 오른쪽 아래 꿀빛 시작 버튼.",
+   "html": "<button class=\"ds-start\">모험 · 1장</button>",
+   "css": ".ds-start{font:900 1rem \"Noto Sans KR\",system-ui,sans-serif;padding:12px 22px;border-radius:999px;border:2px solid #fff3c4;background:linear-gradient(#ffd34d,#e39a12);color:#3a2300;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}.ds-start:hover{filter:brightness(1.05)}.ds-start:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+  },
+  {
+   "name": "HUD Chip",
+   "kind": "chip",
+   "refersTo": null,
+   "description": "그림 위에 뜨는 어두운 알약(재화·단계·시간).",
+   "html": "<span class=\"ds-chip\">1장 · 스테이지 1</span>",
+   "css": ".ds-chip{display:inline-block;background:rgba(14,18,40,.72);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font:700 .82rem \"Noto Sans KR\",system-ui,sans-serif;color:#fff}"
+  }
+ ],
+ "narrative": {
+  "northStar": "하늘섬 보석 공방 (The Sky-Isle Gem Atelier)",
+  "overview": "밤하늘 남보라 작업대 위에 금빛 세공 도구와 빛나는 보석이 놓여 있다. 화면의 바탕은 차분한 안개 라벤더(밝은 테마)나 밤 벨벳(어두운 테마)이고, 손이 가는 것(누르는 버튼, 지금 고른 것, 중요한 숫자)만 금빛으로 세공한다. 보석은 이 공방의 주인공이라 언제나 가장 밝고 선명하게 빛난다. 메뉴의 모드 버튼은 그 모드를 상징하는 보석 자체로 깎아, 테두리를 따라 빛줄기가 돌고 숨 쉬듯 광채가 번진다.\n\n세계는 하나지만 방은 여러 개다. 보드·메뉴는 디자인 원본 아티팩트의 남보라·금 공방, 스토리는 월드맵 '에르미온'의 밝은 동화 그림 위에 같은 금빛 부품을 올린 모험 지도, 디펜스는 롤 모델 그림의 보라·흰 테 군단 화면이다. 바탕과 버튼 색은 방마다 달라도 글꼴의 짝, 금빛 포인트, 보석 광채, 둥근 알약 버튼은 어디서나 같다. 이 공통점이 세 방을 한 공방으로 묶는다.\n\n부품은 금빛 세공처럼 단단하고 빛난다. 둥근 금 알약 버튼은 누르는 맛이 있고, 창은 보석함처럼 테두리가 분명하다. 유치해 보이면 틀린 것이고, 궁전이 작게 보이거나 보드가 잘 안 보이거나 무언가가 보드를 가려도 틀린 것이다(사용자 기준).",
+  "keyCharacteristics": [
+   "안개 라벤더·밤 벨벳 바탕 + 금빛 포인트 하나",
+   "보석이 가장 밝다: 보석 그림·보석 버튼은 실사 광택과 광채, 다른 것은 그보다 조용하게",
+   "글꼴 짝: Cinzel(영문 표제·탭) · 고운바탕(한글 제목·부제) · Noto Sans KR(본문·버튼) · Jua(디펜스 HUD)",
+   "둥근 알약 버튼(999px)과 14px 카드, 16px 창",
+   "모드별 변주: 스토리 = 밤 하늘 허브 + 꿀빛 시작 버튼, 디펜스 = 보라 계단 + 흰 테"
+  ],
+  "rules": [
+   {
+    "name": "The One Gold Rule",
+    "body": "금빛은 누를 것과 지금 고른 것에만 쓴다. 장식 테두리와 버튼이 모두 금이면 아무것도 고른 것이 아니다.",
+    "section": "colors"
+   },
+   {
+    "name": "The Gem Is Brightest Rule",
+    "body": "보석(보드 위 보석, 보석 버튼)이 화면에서 가장 밝고 채도가 높다. 다른 부품은 보석을 가리거나 이기지 않는다.",
+    "section": "colors"
+   },
+   {
+    "name": "The Own-Gem Rule",
+    "body": "모드마다 자기 보석색이 있다(싱글 스피넬 · 스토리 가넷 · 디펜스 토르말린 · 대결 다이아). 다른 모드의 보석색을 빌려 쓰지 않는다.",
+    "section": "colors"
+   },
+   {
+    "name": "The Two Scripts Rule",
+    "body": "한글 제목은 고운바탕, 영문 표제는 Cinzel. 같은 자리에 두 글꼴을 섞지 않는다.",
+    "section": "typography"
+   },
+   {
+    "name": "The Light-Not-Shadow Rule",
+    "body": "빛나는 것은 그림자가 아니라 빛(광채·테두리 빛줄기)으로 띄운다. 움직임 줄이기 설정이면 빛은 멈춘다.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "**Do** 금빛은 누를 것과 고른 것에만 쓴다(The One Gold Rule).",
+   "**Do** 보석을 화면에서 가장 밝게 두고, 보석 그림은 실사 광택과 컷 모양으로 그린다.",
+   "**Do** 모드 버튼은 그 모드의 보석(스피넬·가넷·토르말린·다이아·오팔)으로 깎는다.",
+   "**Do** 한글 제목은 고운바탕, 영문 표제는 Cinzel, 본문·버튼은 Noto Sans KR로 쓴다.",
+   "**Do** 움직임 줄이기 설정이면 빛줄기·숨쉬기·회전을 멈춘다.",
+   "**Do** 화면을 보여 줄 때는 휴대폰과 PC 크기를 둘 다 확인한다."
+  ],
+  "donts": [
+   "**Don't** 네모·이모지로 만든 임시 화면을 쓰지 않는다(사용자 기준).",
+   "**Don't** 궁전 벽돌·보석에 아크릴 재질을 쓰지 않는다(사용자 결정 2026-11-13).",
+   "**Don't** '나가기' 버튼에 색을 넣지 않는다.",
+   "**Don't** 보드를 가리는 부품을 두지 않는다. 궁전을 작게 보이게 하지 않는다.",
+   "**Don't** 유치하게 만들지 않는다.",
+   "**Don't** 디펜스 화면을 클래시 오브 클랜 톤(노랑 3단 타일·갈색 나무 판)으로 만들지 않는다.",
+   "**Don't** 가로 화면(스토리·디펜스)에서 주소창이 보이게 두지 않는다."
+  ]
+ }
+}

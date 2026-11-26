@@ -1,0 +1,6 @@
+Using the attached kobold character as the exact style and design reference, create a character parts sheet for 2D game animation.
+Separate every body part as its own complete, unobstructed piece, laid out in a grid with clear space between pieces:
+head (without hood), hood, torso, upper arm left, forearm+hand left, upper arm right, forearm+hand right,
+thigh left, shin+foot left, thigh right, shin+foot right, tail (3 segments), spear (full length, not held).
+Draw hidden areas fully (no missing parts where they overlapped). Same low-poly painted style, same colors,
+front three-quarter view facing right, transparent background, no text, no labels, no stone platform, no shadow.

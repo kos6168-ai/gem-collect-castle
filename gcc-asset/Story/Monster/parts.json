@@ -1,0 +1,44 @@
+{
+ "stage": "first island (1~15)",
+ "monsters": {
+  "goblin": [
+   "goblin-body.webp",
+   "goblin-knife.webp",
+   "goblin-leg-left.webp",
+   "goblin-head.webp",
+   "goblin-arm.webp",
+   "goblin-leg-right.webp",
+   "goblin-hood.webp"
+  ],
+  "hobgoblin": [
+   "hobgoblin-body.webp",
+   "hobgoblin-head.webp",
+   "hobgoblin-pauldron.webp",
+   "hobgoblin-head-b.webp",
+   "hobgoblin-hood.webp",
+   "hobgoblin-arm.webp",
+   "hobgoblin-spear.webp"
+  ],
+  "bugbear": [
+   "bugbear-body.webp"
+  ],
+  "kobold": [
+   "kobold-body.webp",
+   "kobold-head.webp",
+   "kobold-hood.webp",
+   "kobold-arm.webp",
+   "kobold-dagger.webp",
+   "kobold-dagger-b.webp"
+  ],
+  "ogre": [
+   "ogre-club.webp",
+   "ogre-body.webp",
+   "ogre-head.webp"
+  ],
+  "orc": [
+   "orc-body.webp",
+   "orc-head.webp",
+   "orc-axe.webp"
+  ]
+ }
+}

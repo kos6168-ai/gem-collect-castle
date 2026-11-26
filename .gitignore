@@ -1,0 +1,10 @@
+# 검사 결과 화면(수 GB) · 옛 복사본 백업은 기록하지 않는다 (2026-11-26 백업 대신 git)
+_검사 결과 화면 (test-outputs)/
+_백업 (backup)/
+# 비밀 값은 절대 기록하지 않는다
+.env
+.env.*
+*.key
+node_modules/
+.DS_Store
+Thumbs.db

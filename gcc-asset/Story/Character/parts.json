@@ -1,0 +1,35 @@
+{
+ "adel": [
+  "adel-head.webp",
+  "adel-body.webp",
+  "adel-arm-left.webp",
+  "adel-arm-right-gem.webp",
+  "adel-gem.webp",
+  "adel-brush.webp"
+ ],
+ "bran": [
+  "bran-glove.webp",
+  "bran-sleeve.webp",
+  "bran-arm.webp",
+  "bran-body.webp",
+  "bran-head.webp",
+  "bran-cape.webp",
+  "bran-hood.webp",
+  "bran-staff.webp",
+  "bran-gem-book.webp"
+ ],
+ "lion": [
+  "lion-bandana.webp",
+  "lion-body.webp",
+  "lion-hammer.webp"
+ ],
+ "sena": [
+  "sena-arm.webp",
+  "sena-hand.webp",
+  "sena-head.webp",
+  "sena-body.webp",
+  "sena-compass.webp",
+  "sena-telescope.webp",
+  "sena-bag.webp"
+ ]
+}
