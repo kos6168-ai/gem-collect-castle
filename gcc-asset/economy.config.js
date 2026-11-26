@@ -214,8 +214,8 @@ window.GTC_ECON = {
   // 옥공 창고에서 디펜스 모드 에테르 성 모습으로 고른다(모습만, 능력 그대로). base = 스킨을 안 고를 때: 'level' 성 레벨에 맞는 궁전 그림 · 'castle' 작은 옛 성 그림
   palaceSkin: { stages: [20, 50, 80, 100, 120], base: 'level', lm: ['cheomseong', 'dabotap', 'geunjeongjeon', 'hwaseong', 'hwangnyongsa'] /* 2026-11-23 사용자: 스킨 Lv1~5 = 첨성대·다보탑·경복궁·수원 화성 장안문·황룡사 9층 목탑 */ },
   // 에테르 포인트(사용자 2026-11-17): 어느 모드든 판이 끝나면 받는다(따라 하기 제외). 캐릭터 레벨(리온·아델·브란·세나)과 마을 발판 숫자를 올리는 데 쓴다. 스토리 성공은 story.reward.ether
-  // 싱글 젬·상점(사용자 2026-11-26): 젬은 싱글에서만 받고 싱글에서만 쓴다. gemClear + 별 × gemPerStar(별 3개 단계를 다시 깨도), 실패 gemFail. 상점에서 묶음(packs)으로 사고, 쓰면 시작 점수 +score(목표 × maxRatio까지). packs = 상점 묶음
-  singleShop: { gemClear: 10, gemPerStar: 5, gemFail: 2, score: 100, maxRatio: 0.5, packs: [{ n: 10, cost: 10 }, { n: 50, cost: 45, tag: '10% 할인' }, { n: 100, cost: 80, tag: '20% 할인' }] },   // packs: n개를 젬 cost에(대량 할인)
+  // 싱글 젬·상점(사용자 2026-11-26): 젬은 싱글에서만 받고 싱글에서만 쓴다. gemClear + 별 × gemPerStar(별 3개 단계를 다시 깨도), 실패 gemFail. 상점에서 묶음(packs)으로 사고, 쓰면 시작 점수 +score(목표 × maxRatio 구간 몫까지). packs = 상점 묶음
+  singleShop: { gemClear: 10, gemPerStar: 5, gemFail: 2, score: 100, maxRatio: [[30, 0.3], [60, 0.5], [90, 0.7], [120, 0.85]],   /* [이 단계까지, 목표 점수 중 대리석으로 채울 수 있는 몫] (사용자 2026-11-26) */ packs: [{ n: 10, cost: 10 }, { n: 50, cost: 45, tag: '10% 할인' }, { n: 100, cost: 80, tag: '20% 할인' }] },   // packs: n개를 젬 cost에(대량 할인)
   etherMode: { single: { clear: 0, perStar: 0, fail: 0 }, ai: { win: 0, lose: 0 }, vs: { win: 0, lose: 0 }, rank: { win: 0, lose: 0 } },   // 2026-11-26 사용자: 에테르 포인트는 스토리 모드에서만 — 보드 모드는 모두 0(옛 값 싱글 5+별×2 · AI/대결 8/3 · 랭크 10/4)
   // 캐릭터 레벨(2026-11-13): 에테르 포인트를 경험치로 넣는다. 레벨 n에 필요한 누적 = curve×n×(n−1). 능력치는 레벨마다 더해지는 비율, 장비 칸은 레벨에 열린다
   character: { curve: 10, max: 30, stat: { atk: 0.04, spd: 0.02, dodge: 0.01, def: 0.03 },
