@@ -2373,7 +2373,7 @@ body.rush .hero .avw .cape,.avw.victory .cape,.avw.flap .cape{animation:capeFlap
 
 <!-- G-1. 스테이지 선택 -->
 <div class="overlay" id="ovStages"><div class="sgBook" role="dialog" aria-labelledby="sgmTitle">
-  <div class="sgbHead"><h2 id="sgmTitle">싱글 모드</h2><span class="sgmStars" id="sgmStars"></span><span class="sgbBag"><span class="sgbCur" id="sgbGem" title="젬"></span><span class="sgbCur" id="sgbMb" title="보석 대리석"></span><button class="sgbShopBtn" id="sgbShopBtn" type="button">상점</button></span></div>
+  <div class="sgbHead"><h2 id="sgmTitle">싱글 모드</h2><span class="sgmStars" id="sgmStars"></span><span class="sgbBag"><span class="sgbCur" id="sgbGem" title="젬"></span><span class="sgbCur" id="sgbMb" title="보석 대리석"></span><button class="sgbShopBtn" id="sgbShopBtn" type="button">젬 상점</button></span></div>
   <div class="sgbCover"><div class="sgbPages" id="stages" tabindex="-1"></div><button class="sgbArr prev" id="sgbPrev" type="button" aria-label="앞 장"></button><button class="sgbArr next" id="sgbNext" type="button" aria-label="다음 장"></button><div class="sgbTabs" id="sgbTabs"></div></div>
   <div class="sgbFoot"><button class="cta ghost" id="stagesBack">나가기</button><span class="sgbNo" id="sgbNo"></span></div>
   <div class="sgmCard" id="sgmCard" hidden></div>
@@ -2492,7 +2492,7 @@ body.rush .hero .avw .cape,.avw.victory .cape,.avw.flap .cape{animation:capeFlap
 <!-- 아다마스 상점: 장비(꾸미기 전용) · 성장(일꾼 해금 · 싱글 전용 강화) -->
 <div class="overlay" id="ovShop"><div class="modal wide">
   <h2>아다마스 상점</h2>
-  <p class="sub" id="shSub">꾸미기 장비는 모습과 연출만 바꿉니다. 무기·방어구·포션은 스토리 모드 효과입니다.</p>
+  <p class="sub" id="shSub">스토리 모드 상점 · 모험에서 얻은 아다마스로 무기·방어구·포션(스토리 모드 효과)과 꾸미기 장비를 삽니다.</p>
   <div class="wallet"><span class="ada big"><span class="adai"></span><b id="shAda">0</b> 아다마스</span><span class="ada big gold"><span class="goldi"></span><b id="shGold">0</b> 금화</span><span class="crys"><span class="crysi"></span>별빛 결정 · 준비 중</span></div>
   <div class="seg shtabs wrap" id="shTabs"><button data-t="potion">소모품</button><button data-t="weapon">무기</button><button data-t="armor">방어구</button><button data-t="enh">강화</button><button data-t="cut">세공소</button><button data-t="ship">재퍼</button><button data-t="star">별빛</button><button data-t="gear">꾸미기</button></div>
   <div id="shItems" hidden></div>
@@ -4440,7 +4440,7 @@ function adaHTML(r){
   if(!r)return '';
   // 아다마스 상자 아래에 보석 대리석 상자(사용자 2026-11-17): 이번 판에 쌓은 벽돌 수 · 보유(스토리 모드 옥공 창고에서 확인)
   const mb=r.maxed?`<p class="note maxed">이 단계는 이미 <b>별 3개</b>를 받아 아다마스를 더 얻지 않습니다</p>`:''; // 보석 대리석 칸은 뺌(사용자 2026-11-23 "일단 없애줘" — 값은 기기에 계속 쌓여 디펜스가 쓴다)
-  const xp=(r.xp?`<div class="xpline">경험치 +${r.xp} · Lv ${r.lv1} · ${fmtN(eco.xp||0)} / ${fmtN(xpNeed(r.lv1+1))}${r.lv1>r.lv0?' · <b>레벨 업!</b>':''}</div>`:'')+(r.sgem?`<div class="xpline sgline">${sgemSvg()}젬 +${r.sgem} · 보유 ${fmtN(eco.sgem||0)} <small>(스테이지 창 상점에서 보석 대리석)</small></div>`:'')+(r.ether?`<div class="xpline">에테르 포인트 +${r.ether} · 보유 ${fmtN(eco.ether||0)} <small>(캐릭터 레벨 · 마을 발판)</small></div>`:'');
+  const xp=(r.xp?`<div class="xpline">경험치 +${r.xp} · Lv ${r.lv1} · ${fmtN(eco.xp||0)} / ${fmtN(xpNeed(r.lv1+1))}${r.lv1>r.lv0?' · <b>레벨 업!</b>':''}</div>`:'')+(r.sgem?`<div class="xpline sgline">${sgemSvg()}젬 +${r.sgem} · 보유 ${fmtN(eco.sgem||0)} <small>(스테이지 창 젬 상점에서 보석 대리석)</small></div>`:'')+(r.ether?`<div class="xpline">에테르 포인트 +${r.ether} · 보유 ${fmtN(eco.ether||0)} <small>(캐릭터 레벨 · 마을 발판)</small></div>`:'');
   if(r.noAda)return xp; /* 싱글: 아다마스 칸 없이 경험치·젬 줄만 */
   if(!r.list.length)return `<div class="adalist slim"><div class="tot"><span><span class="adai"></span>아다마스 · 보유 ${fmtN(eco.adamas)}</span><b>+0</b></div></div>`+mb+xp; // 얻은 게 없으면 한 줄(사용자 2026-11-04 "글자가 너무 많다")
   const rows=r.list.map(([k,v])=>`<div><span>${k}</span><b>+${fmtN(v)}</b></div>`).join('');
@@ -5880,8 +5880,10 @@ function questTip(){const m=$('mission');m.classList.add('tipon');clearTimeout(q
 $('mission').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')questTip();});
 $('mission').addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')questTip();});
 $('goAdaShop').onclick=()=>openAdaShop('gear');$('goEquip').onclick=openEquip;
-$('shBack').onclick=()=>{pvShop&&pvShop.stop();openMenu();};$('shToEquip').onclick=()=>{pvShop&&pvShop.stop();openEquip();};
-$('eqBack').onclick=()=>{pvEq&&pvEq.stop();openMenu();};$('eqToShop').onclick=()=>{pvEq&&pvEq.stop();openAdaShop('gear');};
+/* 아다마스는 스토리 모드에서 얻고 스토리 모드에서 쓴다(사용자 2026-11-26) — 아다마스 상점·장비에서 나가면 스토리 허브로 */
+const backToHub=()=>{fromDefense=false;document.body.classList.remove('hubshop');goFull();setTimeout(lockLand,250);openHub();};
+$('shBack').onclick=()=>{pvShop&&pvShop.stop();backToHub();};$('shToEquip').onclick=()=>{pvShop&&pvShop.stop();openEquip();};
+$('eqBack').onclick=()=>{pvEq&&pvEq.stop();backToHub();};$('eqToShop').onclick=()=>{pvEq&&pvEq.stop();openAdaShop('gear');};
 
 // B. 스토리
 function openStory(){$('storyNext').textContent=save.storySeen?'닫기':'시작'; // 처음엔 '시작'(캐릭터 선택으로), 메뉴의 '스토리'로 다시 열면 '닫기'
@@ -5926,7 +5928,7 @@ $('charOk').onclick=()=>{save.char=selChar;persist();renderHero();openMenu();};
 
 // E. 모드 고르기
 // 규칙과 조작키(사용자 2026-11-05, 옛 '1분 규칙'): 규칙 다섯 줄 + 조작키는 글 대신 그림 칸(휴대폰은 터치, PC는 키보드·마우스)
-const RULES_SINGLE=`<ol><li><b>같은 보석 4개 이상</b>을 이으면 깨집니다.</li><li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li><li>보석을 연속해서 깨면 <b>연쇄</b>, 점수가 배로 뜁니다.</li><li>천장에 닿으면 실패</li><li><b>목표 점수</b>에 도달하면 성공(다음 단계로)</li><li>판을 깨면 <b>젬</b>을 받아요. 상점에서 젬으로 <b>보석 대리석</b>을 사서 쓰면 높은 점수에서 시작합니다</li><li>구간 마지막 단계(<b>20 · 50 · 80 · 100 · 120</b>)를 처음 깨면 <b>보석 궁전 스킨 Lv1~5</b>를 하나씩 얻습니다. 디펜스 모드 <b>궁전 스킨(Castle Storage)</b>에서 고를 수 있어요.</li></ol>`; // 싱글 모드 규칙 5줄(사용자 2026-11-10 밤 · 2026-11-17 별 3개 규칙) · 궁전 모드는 아래 RULES_LIST
+const RULES_SINGLE=`<ol><li><b>같은 보석 4개 이상</b>을 이으면 깨집니다.</li><li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li><li>보석을 연속해서 깨면 <b>연쇄</b>, 점수가 배로 뜁니다.</li><li>천장에 닿으면 실패</li><li><b>목표 점수</b>에 도달하면 성공(다음 단계로)</li><li>판을 깨면 <b>젬</b>을 받아요. 젬 상점에서 <b>보석 대리석</b>을 사서 쓰면 높은 점수에서 시작합니다</li><li>구간 마지막 단계(<b>20 · 50 · 80 · 100 · 120</b>)를 처음 깨면 <b>보석 궁전 스킨 Lv1~5</b>를 하나씩 얻습니다. 디펜스 모드 <b>궁전 스킨(Castle Storage)</b>에서 고를 수 있어요.</li></ol>`; // 싱글 모드 규칙 5줄(사용자 2026-11-10 밤 · 2026-11-17 별 3개 규칙) · 궁전 모드는 아래 RULES_LIST
 const RULES_LIST=`<ol>
 <li><b>같은 보석 4개 이상</b>을 상하좌우로 이으면 깨집니다.</li>
 <li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li>
@@ -5982,7 +5984,7 @@ function backFromRules(){if(G.state==='paused')pauseMenu();else openMenu();}
 function renderMeCard(){const c=CHARS[save.char];
   $('meCard').innerHTML=`${avwHTML(save.char)}<div class="tx"><b>${c.name}</b><i class="lvb">Lv ${myLevel()}</i></div><button class="cta ghost small" id="meChange">바꾸기</button>`;
   $('meChange').onclick=openChars;}
-function openMenu(){
+function openMenu(){document.body.classList.remove('hubshop');
   if(!save.char)return openChars();
   {const h=$('hAcct');if(h)h.hidden=false;}
   renderMeCard();renderEconMenu();openShop(false);vsIdle();
@@ -6772,7 +6774,8 @@ function startAdventure(i){lifeNow();if(eco.life<=0){toast(`생명이 없어요 
   if(window.ADV){ADV.start(i);return;} /* 전투 코드는 처음 누를 때만 받는다(첫 화면 속도 그대로) */
   if(!advLoad)advLoad=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='gcc-asset/story-adventure.js';sc.onload=res;sc.onerror=()=>{advLoad=null;rej();};document.head.appendChild(sc);});
   advLoad.then(()=>{if(window.ADV)ADV.start(i);}).catch(()=>toast('모험을 불러오지 못했어요 · 다시 눌러 주세요',1800));} // 스토리 = RPG 모험(준비 중), 옛 영지·원정은 디펜스 모드(사용자 2026-11-21)
-$('hubStart').onclick=()=>openAdvLoad(hubSel); /* 2026-11-26 '모험' → 로딩창 → 전투(예전 안내 창 hubStartStage는 안 씀) */const hubLeave=()=>{$('ovHub').classList.remove('show');document.body.classList.remove('hubon','hubport');lockPortrait();setTimeout(rotFix,0);};$('hubBack').onclick=()=>{hubLeave();openMenu();};$('hubHome').onclick=()=>{hubLeave();openMenu();};
+$('hubStart').onclick=()=>openAdvLoad(hubSel); /* 2026-11-26 '모험' → 로딩창 → 전투(예전 안내 창 hubStartStage는 안 씀) */const hubToShop=()=>{$('ovHub').classList.remove('show');document.body.classList.remove('hubon','hubport');document.body.classList.add('hubshop');setTimeout(rotFix,0);}; /* 아다마스 상점은 스토리 모드 화면(2026-11-26) — 세로 잠금 없이 */
+const hubLeave=()=>{document.body.classList.remove('hubshop');$('ovHub').classList.remove('show');document.body.classList.remove('hubon','hubport');lockPortrait();setTimeout(rotFix,0);};$('hubBack').onclick=()=>{hubLeave();openMenu();};$('hubHome').onclick=()=>{hubLeave();openMenu();};
 /* ───────── 모험 로딩창(사용자 2026-11-26: 허브 오른쪽 아래 '모험'을 누르면 먼저 로딩창, 그다음 본 게임) ─────────
    뒤 = 밤하늘 그림(Story/Loading, 열 때마다 바뀜) + 발밑 에테르 빛, 앞 = 리온·아델·브란·세나 전신, 아래 = 실제로 받은 만큼 차는 진행 막대 + 팁.
    전투 파일(story-adventure.js)과 그 스테이지에 쓰는 그림(캐릭터 파츠·몬스터·배경)을 여기서 미리 받아 두고, 다 받으면 전투를 연다. 너무 빨리 끝나도 최소 1.2초는 보여 준다 */
@@ -6805,7 +6808,7 @@ function closeAdvLoad(){ldRun++;cancelAnimationFrame(ldRaf);clearInterval(ldTipT
 $('ldRetry').onclick=()=>openAdvLoad(hubSel);$('ldBack').onclick=closeAdvLoad;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ovLoad').classList.contains('show')){e.preventDefault();e.stopImmediatePropagation();closeAdvLoad();}},true);
 $('hubCodex').onclick=()=>{cxMonGroup=null;openCodex('hub','monster','story');}; /* 스토리 몬스터 도감(2026-11-22) */
-$('hubVillage').onclick=openVillage; /* 2026-11-26 새 마을 지도(보석의 성채) — 옛 지도 창 대신 전체 화면 */$('hubShop').onclick=()=>{hubLeave();openAdaShop('potion');};$('hubQuest').onclick=()=>openQuests(()=>{hideOverlays();hubRender();});$('hubEquip').onclick=()=>{hubLeave();openEquip();};$('hubStore').onclick=()=>openGemStore(()=>{hideOverlays();hubRender();});
+$('hubVillage').onclick=openVillage; /* 2026-11-26 새 마을 지도(보석의 성채) — 옛 지도 창 대신 전체 화면 */$('hubShop').onclick=()=>{hubToShop();openAdaShop('potion');};$('hubQuest').onclick=()=>openQuests(()=>{hideOverlays();hubRender();});$('hubEquip').onclick=()=>{hubToShop();openEquip();};$('hubStore').onclick=()=>openGemStore(()=>{hideOverlays();hubRender();});
 /* 옥공 창고(스토리 모드, 사용자 2026-11-17): 보석 대리석 총합을 보는 곳. 대리석은 싱글·AI·대결·랭크에서 내 궁전에 쌓은 벽돌로만 모인다 */
 /* 젬 창고(스토리 모드, 사용자 2026-11-22: 옥공 창고 → 젬 창고, 디펜스 비용표는 디펜스 쪽 옥공 창고로). 무엇을 담을지는 모험 1장 설계 때 정한다 */
 function openGemStore(back){msg('젬 창고','스토리 모드',`<p class="note">모험에서 얻은 젬을 보관하는 곳이에요. 무엇을 담을지는 모험 1장을 설계하면서 정해요.</p>`,[{label:'닫기',fn:back}]);}
@@ -7913,7 +7916,7 @@ function openSgmCard(i){const s=STAGES[i],c=$('sgmCard'),open=sgmOpen(i),gl=open
   im.alt=s.palName;im.onerror=thumb;im.src=`gcc-asset/landmark/${id}.webp`;
   sgmCredits().then(C=>{const k=C&&C[id];if(k&&!im.classList.contains('d3'))cr.textContent=`사진 ${k.artist} · ${k.license}`;});
   let use=0;const cap=()=>Math.min(eco.smarble||0,smbMax(i)),draw=()=>{const n=c.querySelector('#smbN');if(!n)return;use=Math.max(0,Math.min(use,cap()));n.textContent=use;
-    c.querySelector('#smbR').innerHTML=(eco.smarble||0)<=0?'<button type="button" class="lk" id="smbShop">상점에서 사기</button>':use?`${(use*SSHOP.score).toLocaleString('ko-KR')}점에서 시작 · 남음 ${eco.smarble-use}`:`보유 ${eco.smarble} · 이 단계는 목표의 ${Math.round(smbRatio(i)*100)}%(${smbMax(i)}개)까지`;
+    c.querySelector('#smbR').innerHTML=(eco.smarble||0)<=0?'<button type="button" class="lk" id="smbShop">젬 상점에서 사기</button>':use?`${(use*SSHOP.score).toLocaleString('ko-KR')}점에서 시작 · 남음 ${eco.smarble-use}`:`보유 ${eco.smarble} · 이 단계는 목표의 ${Math.round(smbRatio(i)*100)}%(${smbMax(i)}개)까지`;
     c.querySelector('#smbM').disabled=use<=0;c.querySelector('#smbP').disabled=use>=cap();c.querySelector('#smbX').disabled=use>=cap();const sh=c.querySelector('#smbShop');if(sh)sh.onclick=e=>{e.stopPropagation();openSgmShop(i);};};
   if(c.querySelector('#smbN')){c.querySelector('#smbM').onclick=()=>{use--;draw();};c.querySelector('#smbP').onclick=()=>{use++;draw();};c.querySelector('#smbX').onclick=()=>{use=cap();draw();};draw();}
   c.querySelector('#sgmGo').onclick=()=>{const m=Math.max(0,Math.min(use,cap()));if(m){eco.smarble-=m;saveEco();}closeSgmCard();startGame('single',{stage:i,marble:m});};c.querySelector('#sgmX').onclick=closeSgmCard;
@@ -7924,7 +7927,7 @@ function openSgmShop(back){const c=$('sgmShop');closeSgmCard();const G0=eco.sgem
      ${pk.tag?`<span class="tg">${pk.tag}</span>`:''}<span class="pi">${Array.from({length:stack},(_,q)=>`<i style="--q:${q}">${smbSvg('sgi big')}</i>`).join('')}</span>
      <span class="pn">보석 대리석 <b>${pk.n}</b>개</span><span class="pd">시작 점수 +${(pk.n*SSHOP.score).toLocaleString('ko-KR')}</span>
      <span class="pc">${sgemSvg()}<b>${fmtN(pk.cost)}</b></span></button>`;};
-  c.innerHTML=`<div class="hd"><span class="crest">${smbSvg('sgi crestI')}</span><div class="tt"><h3 id="sgmShopT">보석 상점</h3><p>보석 대리석으로 높은 점수에서 시작해요</p></div><button type="button" class="x" id="sgmShopX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  c.innerHTML=`<div class="hd"><span class="crest">${smbSvg('sgi crestI')}</span><div class="tt"><h3 id="sgmShopT">젬 상점</h3><p>싱글 모드 상점 · 젬으로 보석 대리석을 사요</p></div><button type="button" class="x" id="sgmShopX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    <div class="wal"><span class="sgbCur big">${sgemSvg()}<span>${fmtN(G0)}</span></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="sgbCur big">${smbSvg()}<span>${fmtN(eco.smarble||0)}</span></span></div>
    <div class="packs">${SSHOP.packs.map(row).join('')}</div>
    <p class="ds">대리석 1개 = 시작 점수 +${SSHOP.score} · 단계 카드에서 쓸 개수를 골라요<br>목표 점수의 1~30단계 30% · 31~60단계 50% · 61~90단계 70% · 91~120단계 85%까지<br>젬은 싱글 판을 깨면 받아요 · 클리어 ${SSHOP.gemClear} + 단계 번호 ÷ ${Math.round(1/SSHOP.gemPerStage)} + 별 1개당 ${SSHOP.gemPerStar}</p>
@@ -8668,7 +8671,7 @@ function lockPortrait(){try{if(screen.orientation&&screen.orientation.lock)scree
 const RX=e=>ROT()?innerHeight-e.clientY:e.clientX,RY=e=>ROT()?e.clientX:e.clientY; // 돌린 화면: 화면 (x,y) → 세로 모양 (H-y, x)
 function rotFix(){const defense=(typeof DF!=='undefined'&&DF.on)||(typeof DR!=='undefined'&&DR.on),land=coarse.matches&&innerWidth>innerHeight&&Math.max(innerWidth,innerHeight)<1100;
   document.documentElement.classList.remove('rot'); /* 옛 '돌려 그리기'는 쓰지 않는다 */
-  const landOK=defense||document.body.classList.contains('hubon')||!!document.querySelector('#ovAdv.show');
+  const landOK=defense||document.body.classList.contains('hubon')||document.body.classList.contains('hubshop')||!!document.querySelector('#ovAdv.show'); /* hubshop = 스토리 허브에서 연 아다마스 상점·장비(가로 그대로) */
   const block=land&&!landOK; /* 가로 전용(스토리 허브·모험·디펜스) 밖은 모두 세로 전용 — 홈 화면도(사용자 2026-11-24 '모바일 홈은 무조건 세로, 가로 막기'; 예전엔 홈(lobby)이 빠져 있었음) */
   const el=$('rotBlock');if(el){el.classList.toggle('show',block);}
   if(block&&G.state==='play'&&G.kind!=='vs'){G.state='paused';stopAim();cancelAim(true);openShop(false);} /* 가로로 들면 멈춤(대결은 서버 판이라 안 멈춤) */
