@@ -4409,8 +4409,8 @@ function builderBrick(b){const p=b.palace;if(p.placed+p.queue.length>=p.total)re
 function settleRun(o={}){
   const E=G.eco;if(!E||!E.on||E.settled)return null;E.settled=true;openShop(false);
   const A=EC.adamas,list=[],AM=Object.assign({vs:{win:80,lose:30},ai:{win:100,lose:40,tierMul:[1,1.15,1.3,1.5,1.8]},rank:{win:120,lose:40}},A.mode||{}),won=!!o.won,draw=!!o.draw,kind=G.kind;
-  if(o.clear)list.push([`스테이지 ${o.stage+1} 클리어`,Math.min(A.clearMax,A.clearBase+(o.stage+1)*A.clearPerStage)]);
-  if(o.stars){const per=kind==='single'?A.perStar:A.perStarAiMode;if(per)list.push([`별 ${o.stars}개 × ${per}`,o.stars*per]);}
+  if(o.clear&&kind!=='single')list.push([`스테이지 ${o.stage+1} 클리어`,Math.min(A.clearMax,A.clearBase+(o.stage+1)*A.clearPerStage)]);
+  if(o.stars&&kind!=='single'){const per=A.perStarAiMode; /* 싱글은 아다마스 없음(사용자 2026-11-26: 아다마스는 스토리 모드에서) */if(per)list.push([`별 ${o.stars}개 × ${per}`,o.stars*per]);}
   // 모드별 한 판 보상(사용자 2026-11-10, 처음 시작 기준 싱글 < 대결 < AI < 랭크): AI는 등급 배수, 랭크는 상대 티어·점수 배수
   let xp=0,row=null;
   if(kind==='single')xp=o.clear?XP.single.clear+XP.single.perStage*((o.stage||0)+1)+XP.single.perStar*(o.stars||0):XP.single.fail;
@@ -4430,7 +4430,7 @@ function settleRun(o={}){
     if(kind==='single')eth=o.clear?EM.single.clear+EM.single.perStar*(o.stars||0):EM.single.fail;else if(kind==='duel'||kind==='team')eth=won?EM.ai.win:EM.ai.lose;else if(kind==='vs'){const rk=!!(G.vs&&G.vs.ranked),M=rk?EM.rank:EM.vs;eth=(won&&!draw)?M.win:M.lose;}
     if(eth>0){eco.ether=(eco.ether||0)+eth;saveEco();}} /* 에테르 포인트는 스토리 모드에서만(사용자 2026-11-26) — 보드 모드(싱글·AI·대결·랭크)는 etherMode 0 */
   let sg=0;if(kind==='single'&&!(E.rules&&E.rules.practice)){const sn=(G.stage||0)+1;sg=o.clear?SSHOP.gemClear+Math.floor(sn*SSHOP.gemPerStage)+SSHOP.gemPerStar*(o.stars||0):SSHOP.gemFail+Math.floor(sn*SSHOP.gemFailPerStage); /* 높은 단계일수록 젬을 더(2026-11-26 조정) */eco.sgem=(eco.sgem||0)+sg;saveEco();} /* 젬: 별 3개 단계를 다시 깨도 받는다 */
-  return{list,total,xp,lv0,lv1,marble:null,maxed:!!E.maxed,ether:eth,sgem:sg};
+  return{list,total,xp,lv0,lv1,marble:null,maxed:!!E.maxed&&kind!=='single',ether:eth,sgem:sg,noAda:kind==='single'};
 }
 // 판을 끝까지 하지 않고 그만두면(다시 시작·모드 고르기) 남은 잼은 사라진다(판이 끝나도 사라진다)
 function abandonRun(){const E=G.eco;if(!E||!E.on||E.settled)return;E.settled=true;if(E.gem>0&&!E.rules.practice&&EC.gem.refundAdamas>0)toast(`판을 그만둬서 남은 잼 ${E.gem}개는 아다마스로 바뀌지 않았습니다`,2600);E.gem=0;openShop(false);}
@@ -4439,6 +4439,7 @@ function adaHTML(r){
   // 아다마스 상자 아래에 보석 대리석 상자(사용자 2026-11-17): 이번 판에 쌓은 벽돌 수 · 보유(스토리 모드 옥공 창고에서 확인)
   const mb=r.maxed?`<p class="note maxed">이 단계는 이미 <b>별 3개</b>를 받아 아다마스를 더 얻지 않습니다</p>`:''; // 보석 대리석 칸은 뺌(사용자 2026-11-23 "일단 없애줘" — 값은 기기에 계속 쌓여 디펜스가 쓴다)
   const xp=(r.xp?`<div class="xpline">경험치 +${r.xp} · Lv ${r.lv1} · ${fmtN(eco.xp||0)} / ${fmtN(xpNeed(r.lv1+1))}${r.lv1>r.lv0?' · <b>레벨 업!</b>':''}</div>`:'')+(r.sgem?`<div class="xpline sgline">${sgemSvg()}젬 +${r.sgem} · 보유 ${fmtN(eco.sgem||0)} <small>(스테이지 창 상점에서 보석 대리석)</small></div>`:'')+(r.ether?`<div class="xpline">에테르 포인트 +${r.ether} · 보유 ${fmtN(eco.ether||0)} <small>(캐릭터 레벨 · 마을 발판)</small></div>`:'');
+  if(r.noAda)return xp; /* 싱글: 아다마스 칸 없이 경험치·젬 줄만 */
   if(!r.list.length)return `<div class="adalist slim"><div class="tot"><span><span class="adai"></span>아다마스 · 보유 ${fmtN(eco.adamas)}</span><b>+0</b></div></div>`+mb+xp; // 얻은 게 없으면 한 줄(사용자 2026-11-04 "글자가 너무 많다")
   const rows=r.list.map(([k,v])=>`<div><span>${k}</span><b>+${fmtN(v)}</b></div>`).join('');
   return `<div class="adalist"><h4><span class="adai"></span>아다마스</h4>${rows}<div class="tot"><span>합계 · 보유 ${fmtN(eco.adamas)}</span><b>+${fmtN(r.total)}</b></div></div>`+mb+xp;
@@ -5922,7 +5923,7 @@ $('charOk').onclick=()=>{save.char=selChar;persist();renderHero();openMenu();};
 
 // E. 모드 고르기
 // 규칙과 조작키(사용자 2026-11-05, 옛 '1분 규칙'): 규칙 다섯 줄 + 조작키는 글 대신 그림 칸(휴대폰은 터치, PC는 키보드·마우스)
-const RULES_SINGLE=`<ol><li><b>같은 보석 4개 이상</b>을 이으면 깨집니다.</li><li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li><li>보석을 연속해서 깨면 <b>연쇄</b>, 점수가 배로 뜁니다.</li><li>천장에 닿으면 실패</li><li><b>목표 점수</b>에 도달하면 성공(다음 단계로)</li><li>한 단계에서 <b>별 3개</b>를 받으면 그 단계를 다시 해도 <b>아다마스는 받지 않습니다</b>(별 1~2개면 다시 받을 수 있어요)</li><li>구간 마지막 단계(<b>10 · 25 · 40 · 50 · 60</b>)를 처음 깨면 <b>보석 궁전 스킨 Lv1~5</b>를 하나씩 얻습니다. 디펜스 모드 <b>궁전 스킨(Castle Storage)</b>에서 고를 수 있어요.</li></ol>`; // 싱글 모드 규칙 5줄(사용자 2026-11-10 밤 · 2026-11-17 별 3개 규칙) · 궁전 모드는 아래 RULES_LIST
+const RULES_SINGLE=`<ol><li><b>같은 보석 4개 이상</b>을 이으면 깨집니다.</li><li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li><li>보석을 연속해서 깨면 <b>연쇄</b>, 점수가 배로 뜁니다.</li><li>천장에 닿으면 실패</li><li><b>목표 점수</b>에 도달하면 성공(다음 단계로)</li><li>판을 깨면 <b>젬</b>을 받아요. 상점에서 젬으로 <b>보석 대리석</b>을 사서 쓰면 높은 점수에서 시작합니다</li><li>구간 마지막 단계(<b>20 · 50 · 80 · 100 · 120</b>)를 처음 깨면 <b>보석 궁전 스킨 Lv1~5</b>를 하나씩 얻습니다. 디펜스 모드 <b>궁전 스킨(Castle Storage)</b>에서 고를 수 있어요.</li></ol>`; // 싱글 모드 규칙 5줄(사용자 2026-11-10 밤 · 2026-11-17 별 3개 규칙) · 궁전 모드는 아래 RULES_LIST
 const RULES_LIST=`<ol>
 <li><b>같은 보석 4개 이상</b>을 상하좌우로 이으면 깨집니다.</li>
 <li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li>
