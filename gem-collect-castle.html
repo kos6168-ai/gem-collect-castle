@@ -674,6 +674,7 @@ body.single60 #gShop,body.single60 #gStore,body.single60 #gStoreBox,body.single6
 .sgmCard .k{font-family:"Cinzel",Georgia,serif;font-size:.74rem;letter-spacing:.12em;color:#e2b65a}
 .sgmCard .t{font-size:1.08rem;font-weight:700;color:#fff6dc;line-height:1.3}
 .sgmCard .r{font-size:.82rem;color:#cdbb92}
+.sgmCard .ob{font-size:.8rem;color:#f0b38a}
 .sgmCard .gl{font-size:.86rem;color:#f4e7c4;font-variant-numeric:tabular-nums}
 .sgmCard .rs{display:flex;align-items:center;gap:3px}
 .sgmCard .rs svg{width:16px;height:16px}
@@ -3591,8 +3592,18 @@ const DUEL_CFG=SINGLE_STAGES[2].cfg;STAGES.forEach((s,i)=>{const D=LANDMARK_ORDE
 const TEAM_CFG={f:7,body:'pillars',ph:3,parapet:true,towers:2,top:'dome'};      // 2:2 돔 성채, 벽돌 201개
 const specialsFor=i=>[i>=2&&'opal',i>=4&&'moonstone',i>=6&&'lapis',i>=8&&'sunstone'].filter(Boolean); /* 2026-11-26 사용자: 보석은 예전처럼 나오되 특수 효과는 없음(그냥 그 색 보석) */ // 선스톤은 9스테이지부터 · 싱글만(대결은 두 기기가 같은 블록 순서여야 해서 그대로)
 // 싱글: 시작할 때 바닥에 보석 줄을 미리 쌓는다(이웃끼리 다른 보석이라 바로 깨지지 않음, 줄마다 빈칸 2~3개)
+/* 싱글 방해 요소(사용자 2026-11-26: 색 상관없이 가로줄만 맞추면 너무 쉽다): 단계마다 차례로 — 1~10 없음 · 11단계부터 원석(바닥에서 올라오는 줄·미리 쌓인 줄에 섞임, 원석이 낀 줄은 안 깨짐, 옆에서 같은 보석 4개가 깨지면 부서짐) · 21단계부터 가로줄로만 깬 보석은 점수를 덜 */
+const sgoPick=(T,no,d)=>{const h=T.find(([to])=>no<=to);return h?h[1]:d;};
+const SGO=Object.assign({stoneFrom:11,stones:[[20,1],[50,1.5],[80,2],[100,2.5],[120,3]],kinds:[[20,1],[50,2],[80,3],[120,4]],pieceRate:[[20,.15],[50,.2],[80,.25],[120,.3]],rowFrom:21,rowMul:[[50,.6],[80,.5],[120,.4]]},EC&&EC.singleObstacle||{});
+/* 2026-11-26 사용자: 싱글 방해는 원석 하나가 아니라 스킬 조각 4종(원석·빛을 잃은 보석·에테르 에너지·반짝이는 별). 조각이 낀 가로줄은 안 깨지고, 조각은 같은 종류 4개가 이어져야 깨짐(옆 보석이 깨져도 안 부서짐). 떨어지는 블록에도 조각이 섞여 이어 붙일 수 있다 */
+const SGO_KINDS=['lion','adel','bran','sena'],sgoKinds=i=>i+1<SGO.stoneFrom?[]:SGO_KINDS.slice(0,sgoPick(SGO.kinds,i+1,4)),sgoJunkId=k=>'jk_'+k+'0';
+const sgoStones=i=>i+1<SGO.stoneFrom?0:sgoPick(SGO.stones,i+1,0); /* 줄 하나에 평균 원석 수 */
+const sgoRowMul=i=>i+1<SGO.rowFrom?1:sgoPick(SGO.rowMul,i+1,1); /* 가로줄로만 깬 보석의 점수 배수 */
+function sgoStoneRow(b,row,avg){if(!(avg>0))return row;const g=b.grng;let k=Math.floor(avg)+(g()<avg%1?1:0);const idx=row.map((v,x)=>v?x:-1).filter(x=>x>=0);
+  const K=sgoKinds(G.stage||0);if(!K.length)return row;while(k-->0&&idx.length>2){const j=Math.floor(g()*idx.length);row[idx[j]]=sgoJunkId(K[Math.floor(g()*K.length)]);idx.splice(j,1);}return row;}
 function prefillRows(b,rows,pool){const n=pool.length,g=b.grng;for(let k=0;k<rows;k++){const r=ROWS-1-k,off=Math.floor(g()*n),gaps=new Set();while(gaps.size<(k===0?1:2+Math.floor(g()*2)))gaps.add(Math.floor(g()*COLS));
-  for(let x=0;x<COLS;x++)b.grid[r][x]=gaps.has(x)?null:pool[(x+off+k*(n-1))%n];}}
+  for(let x=0;x<COLS;x++)b.grid[r][x]=gaps.has(x)?null:pool[(x+off+k*(n-1))%n];
+  if(G.kind==='single'&&k%2===0)sgoStoneRow(b,b.grid[r],sgoStones(G.stage||0));}} /* 미리 쌓인 줄은 한 줄 건너 원석 */
 // 싱글: 바닥에서 올라오는 보석 줄(원석이 아니라 보석, 빈칸 1개, 이웃끼리 다른 보석)
 function gemRow(b,pool){const n=pool.length,g=b.grng,off=Math.floor(g()*n),gap=Math.floor(g()*COLS);return Array.from({length:COLS},(_,x)=>x===gap?null:pool[(x+off)%n]);}
 const BATTLE_GEMS={gems:['ruby','sapphire','emerald','citrine'],specials:['opal','moonstone','lapis'],spRate:.06} /* 2026-11-23: 다이아몬드 → 라피스 라줄리(같은 자리라 블록 순서는 그대로) */;
@@ -3911,6 +3922,7 @@ class Board{
     if(sp.length&&r()<(cfg.spRate||.08))cells[Math.floor(r()*4)].gem=pick(r,sp);
     else if(cfg.obsidian&&this.palace.placed>this.palace.total/2&&r()<.14)cells[Math.floor(r()*4)].gem='obsidian';
     else if(cfg.rough&&r()<cfg.rough)cells[Math.floor(r()*4)].gem='rough';
+    else if(cfg.sgJunk&&cfg.sgJunk.kinds.length&&r()<cfg.sgJunk.rate){const id=sgoJunkId(pick(r,cfg.sgJunk.kinds)),n=r()<.35?2:1;for(let q=0;q<n;q++)cells[(Math.floor(r()*4)+q)%4].gem=id;} /* 싱글 방해 조각(2026-11-26) */
     return {type,cells,px:Math.floor((COLS-bbox(cells).w)/2),py:0,ground:0,resets:0};
   }
   // 옥공 상점 '블록 바꾸기': 지금 블록을 다른 모양의 블록으로(아이템 난수만 쓴다 → 대전의 블록 순서는 그대로)
@@ -3941,7 +3953,7 @@ class Board{
   // 바닥에서 원석 1줄(대전에서 받은 원석, 8스테이지의 솟는 줄)
   riseRow(){
     if(this.grid[0].some(v=>v)){this.topout();return false;}
-    this.grid.shift();if(G.kind==='single'&&this===G.me)this.grid.push(gemRow(this,this.cfg.gems));else{const gap=Math.floor(this.grng()*COLS);this.grid.push(Array.from({length:COLS},(_,i)=>i===gap?null:'rough'));}
+    this.grid.shift();if(G.kind==='single'&&this===G.me)this.grid.push(sgoStoneRow(this,gemRow(this,this.cfg.gems),sgoStones(G.stage||0)));else{const gap=Math.floor(this.grng()*COLS);this.grid.push(Array.from({length:COLS},(_,i)=>i===gap?null:'rough'));}
     const p=this.piece;
     if(p&&this.collides(p.cells,p.px,p.py)){if(!this.collides(p.cells,p.px,p.py-1))p.py--;else{this.piece=null;this.topout();return false;}}
     return true;
@@ -4020,14 +4032,17 @@ class Board{
       const q=[[r,c]],reg=[[r,c]];seen.add(r*COLS+c);
       while(q.length){const [y,x]=q.pop();for(const [dy,dx] of DIRS){const ny=y+dy,nx=x+dx;if(ny<0||ny>=ROWS||nx<0||nx>=COLS||seen.has(ny*COLS+nx)||mk(g[ny][nx])!==k0)continue;seen.add(ny*COLS+nx);q.push([ny,nx]);reg.push([ny,nx]);}}
       if(reg.length>=4)reg.forEach(([y,x])=>marks.add(y+','+x));}
-    for(let r=0;r<ROWS;r++)if(g[r].every(v=>v&&!isStone(v)))for(let c=0;c<COLS;c++)marks.add(r+','+c);
+    const mOnly=new Set(marks);this._rowOnly=new Set();
+    const jb=G.kind==='single'&&this===G.me; /* 싱글: 방해 조각이 낀 줄도 안 깨짐 */
+    for(let r=0;r<ROWS;r++)if(g[r].every(v=>v&&!isStone(v)&&!(jb&&isJunk(v))))for(let c=0;c<COLS;c++){const k=r+','+c;marks.add(k);if(!mOnly.has(k))this._rowOnly.add(k);}
     return marks;
   }
   clearMarks(marks,mult,isMatch){const types=new Set();
     const g=this.grid,crack=new Map(),ids=[];let n=0,sx=0,sy=0,rough=0; // ids: 깬 보석 {id, 보드 위 자리} — 잼이 되어 옥공 상점으로
+    const rmul=(G.kind==='single'&&this===G.me)?sgoRowMul(G.stage||0):1,RO=this._rowOnly||new Set();let w=0;
     marks.forEach(k=>{const [y,x]=k.split(',').map(Number),id=g[y][x];if(!id)return;
-      if(isJunk(id)){g[y][x]=null;return;}
-      if(!isStone(id)){n++;sx+=x;sy+=y;ids.push({id,x,y});types.add(id);
+      if(isJunk(id)){g[y][x]=null;if(G.kind==='single'&&this===G.me)w+=1;return;}
+      if(!isStone(id)){n++;w+=RO.has(k)?rmul:1;sx+=x;sy+=y;ids.push({id,x,y});types.add(id);
         for(const [dy,dx] of DIRS){const ny=y+dy,nx=x+dx;if(ny<0||ny>=ROWS||nx<0||nx>=COLS)continue;const v=g[ny][nx],nk=ny+','+nx;if(isStone(v)&&!marks.has(nk))crack.set(nk,v);}}
       else if(id==='rough')rough++;
       g[y][x]=null;});
@@ -4037,7 +4052,7 @@ class Board{
       else{g[y][x]=null;if(v==='rough')rough++;}});
     // 깬 보석은 궁전 벽돌이 되지 않고 잼이 되어 옥공 상점에 쌓인다(사용자 2026-11-04). 리온은 부서진 원석마다, 아델은 2연쇄 이상이면 연쇄마다 잼 +1
     const auto=!!(G.eco&&G.eco.rules&&G.eco.rules.auto),gain=auto?0:n*(EC?EC.gem.perGem:1),got=earnGem(this,gain);
-    const gained=n*10*mult+(mult>1?mult*40:0);this.score+=gained;this.gems+=n;
+    const gained=Math.round(w*10*mult+(mult>1?mult*40:0));this.score+=gained;this.gems+=n;
     if(n){const now=performance.now();this.popups.push({x:sx/n+.5,y:sy/n+.5,text:mult>1?`${mult} 연쇄  +${gained}`:`+${gained}`,t:now});if(got)this.popups.push({x:sx/n+.5,y:sy/n+1.4,text:`잼 +${got}`,t:now});}
     if(auto){if(G.kind==='single'&&this===G.me)singlePalSync(this,ids);else if(ids.length)toBricks(this,ids);} // 대결·AI·랭크: 깬 보석이 바로 궁전 벽돌(사용자 2026-11-11) · 싱글은 점수만큼(2026-11-22)
     else{{const c=crewOf(this);if(c&&ids.length){for(const o of ids)c.store.push(o.id);c.stv++;}} // 깬 보석은 옥공 창고로(캐는 일꾼이 여기서 캐 간다)
@@ -4271,7 +4286,7 @@ function startGame(kind,opt={}){
     G.me=mk({name:'나',char:myChar,team:0,palace:pal,cfg:{gems:['garnet','citrine','aquamarine']}});G.boards=[G.me];
   }else if(kind==='single'){
     const st=STAGES[opt.stage];G.stage=opt.stage;const pal=makePal3D(st.cfg,st.palName||st.name);G.pals=[pal];G.limit=st.limit*1000;G.target=st.target;G.riseWarn=false; // 싱글 60(2026-11-10): 궁전은 안 짓는다, 목표 점수·5분
-    G.me=mk({name:'나',char:myChar,team:0,palace:pal,cfg:{gems:st.gems,specials:specialsFor(opt.stage),distinct:st.distinct}});G.boards=[G.me];prefillRows(G.me,st.rows,st.gems);
+    G.me=mk({name:'나',char:myChar,team:0,palace:pal,cfg:{gems:st.gems,specials:specialsFor(opt.stage),distinct:st.distinct,sgJunk:{kinds:sgoKinds(opt.stage),rate:opt.stage+1<SGO.stoneFrom?0:sgoPick(SGO.pieceRate,opt.stage+1,.2)}}});G.boards=[G.me];prefillRows(G.me,st.rows,st.gems);
     G.smb=Math.max(0,Math.floor(opt.marble||0));if(G.smb)G.me.score=G.smb*SSHOP.score; /* 싱글 보석 대리석: 1개 = 시작 점수 +100 */
   }else if(kind==='vs'){vsBuild(opt.vs,mk);
   }else{
@@ -4288,7 +4303,7 @@ function startGame(kind,opt={}){
   G.boards.forEach(b=>{if(!b.remote)b.spawn();});
   hideOverlays();setLobby(false);setupScene(G.pals[0]);setupGameUI();layout();syncWorkers3D();
   if(kind==='single'&&G.smb){singlePalSync(G.me,STAGES[G.stage].gems);(G.pals[0].queue||[]).forEach(q=>q.paid=1);} /* 대리석만큼 궁전이 먼저 올라간다(디펜스 대리석으로는 안 셈) */
-  if(kind==='single'){const st=STAGES[G.stage];banner(`STAGE ${G.stage+1} · ${st.band}`,`${st.palName}(${st.nation}) · 목표 ${st.target.toLocaleString('ko-KR')}점${G.smb?` · 보석 대리석 ${G.smb}개로 ${(G.smb*SSHOP.score).toLocaleString('ko-KR')}점에서 시작`:''} · ${Math.round(st.rise)}초마다 바닥에서 보석이 올라옵니다`,2600);}
+  if(kind==='single'){const st=STAGES[G.stage];banner(`STAGE ${G.stage+1} · ${st.band}`,`${st.palName}(${st.nation}) · 목표 ${st.target.toLocaleString('ko-KR')}점${sgoStones(G.stage)?` · 방해 조각이 낀 줄은 안 깨져요(같은 조각 4개를 이으면 깨짐)${sgoRowMul(G.stage)<1?` · 가로줄 점수 ${Math.round(sgoRowMul(G.stage)*100)}%`:''}`:''}${G.smb?` · 보석 대리석 ${G.smb}개로 ${(G.smb*SSHOP.score).toLocaleString('ko-KR')}점에서 시작`:''} · ${Math.round(st.rise)}초마다 바닥에서 보석이 올라옵니다`,2600);}
   else if(kind==='practice'){} // 따라 하기: 보드 위 카드가 안내한다
   else if(kind==='vs')banner(`대결 모드 · ${VS_MODES[opt.vs.mode].name}`,'같은 블록 순서 · 궁전을 먼저 완공하세요',2600);
   else banner(kind==='team'?'2 : 2 팀전':'1 : 1 듀얼',`AI ${lvLabel(opt.level)} · 궁전을 먼저 완공하세요`,2400);
@@ -5962,7 +5977,7 @@ $('charOk').onclick=()=>{save.char=selChar;persist();renderHero();openMenu();};
 
 // E. 모드 고르기
 // 규칙과 조작키(사용자 2026-11-05, 옛 '1분 규칙'): 규칙 다섯 줄 + 조작키는 글 대신 그림 칸(휴대폰은 터치, PC는 키보드·마우스)
-const RULES_SINGLE=`<ol><li><b>같은 보석 4개 이상</b>을 이으면 깨집니다.</li><li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li><li>보석을 연속해서 깨면 <b>연쇄</b>, 점수가 배로 뜁니다.</li><li>천장에 닿으면 실패</li><li><b>목표 점수</b>에 도달하면 성공(다음 단계로)</li><li>판을 깨면 <b>젬</b>을 받아요. 젬 상점에서 <b>보석 대리석</b>을 사서 쓰면 높은 점수에서 시작합니다</li><li>구간 마지막 단계(<b>20 · 50 · 80 · 100 · 120</b>)를 처음 깨면 <b>보석 궁전 스킨 Lv1~5</b>를 하나씩 얻습니다. 디펜스 모드 <b>궁전 스킨(Castle Storage)</b>에서 고를 수 있어요.</li></ol>`; // 싱글 모드 규칙 5줄(사용자 2026-11-10 밤 · 2026-11-17 별 3개 규칙) · 궁전 모드는 아래 RULES_LIST
+const RULES_SINGLE=`<ol><li><b>같은 보석 4개 이상</b>을 이으면 깨집니다.</li><li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li><li>보석을 연속해서 깨면 <b>연쇄</b>, 점수가 배로 뜁니다.</li><li>천장에 닿으면 실패</li><li><b>목표 점수</b>에 도달하면 성공(다음 단계로)</li><li><b>11단계부터 방해 조각</b>(원석 · 빛을 잃은 보석 · 에테르 에너지 · 반짝이는 별)이 섞여요. 조각이 낀 가로줄은 안 깨지고, <b>같은 조각 4개</b>를 이어야 깨집니다. <b>21단계부터</b> 가로줄로만 깬 보석은 점수가 줄어요</li><li>판을 깨면 <b>젬</b>을 받아요. 젬 상점에서 <b>보석 대리석</b>을 사서 쓰면 높은 점수에서 시작합니다</li><li>구간 마지막 단계(<b>20 · 50 · 80 · 100 · 120</b>)를 처음 깨면 <b>보석 궁전 스킨 Lv1~5</b>를 하나씩 얻습니다. 디펜스 모드 <b>궁전 스킨(Castle Storage)</b>에서 고를 수 있어요.</li></ol>`; // 싱글 모드 규칙 5줄(사용자 2026-11-10 밤 · 2026-11-17 별 3개 규칙) · 궁전 모드는 아래 RULES_LIST
 const RULES_LIST=`<ol>
 <li><b>같은 보석 4개 이상</b>을 상하좌우로 이으면 깨집니다.</li>
 <li><b>가로줄을 꽉 채우면</b> 보석 색이 달라도 그 줄이 깨집니다.</li>
@@ -7940,7 +7955,7 @@ function openStages(){const N=STAGES.length;closeSgmCard();
   addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.4)sgbTurn(dx<0?1:-1);},true);
   addEventListener('keydown',e=>{if(!$('ovStages').classList.contains('show')||!$('sgmCard').hidden||!$('sgmShop').hidden)return;if(e.key==='ArrowRight'){sgbTurn(1);e.preventDefault();}else if(e.key==='ArrowLeft'){sgbTurn(-1);e.preventDefault();}});}
 function openSgmCard(i){const s=STAGES[i],c=$('sgmCard'),open=sgmOpen(i),gl=open&&!ACC.user&&i>=GUEST.singleStages,st=(save.stars||[])[i]||0;
-  c.innerHTML=`<div class="sgmPh"><img class="im" alt=""><small class="cr"></small></div><div class="k">STAGE ${i+1} · ${s.band}</div><div class="t"></div><div class="r"></div><div class="gl">목표 ${s.target.toLocaleString('ko-KR')}점 · 보석 ${s.gems.length}종</div>${open?`<div class="rs">${[0,1,2].map(k=>SGM_STAR(k<st,k<st?'':'dk')).join('')}</div>`:''}
+  c.innerHTML=`<div class="sgmPh"><img class="im" alt=""><small class="cr"></small></div><div class="k">STAGE ${i+1} · ${s.band}</div><div class="t"></div><div class="r"></div><div class="gl">목표 ${s.target.toLocaleString('ko-KR')}점 · 보석 ${s.gems.length}종</div>${sgoStones(i)?`<div class="ob">방해 조각 ${sgoKinds(i).length}종 · 줄마다 ${sgoStones(i)}개${sgoRowMul(i)<1?` · 가로줄 점수 ${Math.round(sgoRowMul(i)*100)}%`:''}</div>`:''}${open?`<div class="rs">${[0,1,2].map(k=>SGM_STAR(k<st,k<st?'':'dk')).join('')}</div>`:''}
    ${!open?'<div class="msg">앞 단계를 깨면 열려요</div>':gl?'<div class="msg">가입하면 이어서 할 수 있어요</div>':''}
    ${open&&!gl?`<div class="smb"><span class="lb">${smbSvg()}보석 대리석</span><button type="button" class="st" id="smbM" aria-label="하나 덜">−</button><b id="smbN">0</b><button type="button" class="st" id="smbP" aria-label="하나 더">+</button><button type="button" class="mx" id="smbX">최대</button><span class="res" id="smbR"></span></div>`:''}
    <div class="bt"><button class="cta" type="button" id="sgmGo"${open?'':' disabled'}>${gl?'가입하고 시작':'시작'}</button><button class="cta ghost" type="button" id="sgmX">닫기</button></div>`;
