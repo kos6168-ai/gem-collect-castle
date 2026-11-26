@@ -1938,6 +1938,8 @@ body.rush .hero .avw .cape,.avw.victory .cape,.avw.flap .cape{animation:capeFlap
 @media (prefers-reduced-motion:reduce){.mission .qtip{transition:none}}
 @media (max-width:520px){.econrow{grid-template-columns:1fr 1fr}.econrow .mode{min-height:0}}
 /* 아다마스 상점·장비 화면 */
+#ovShop .modal{zoom:.8} /* 글자·칸 20% 작게(사용자 2026-11-26) */
+#shSub[hidden],#shToEquip[hidden]{display:none}
 .wallet{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .wallet .crys{display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--muted);padding:7px 12px;border-radius:999px;border:1px dashed var(--line)}
 .shtabs{display:inline-flex;margin:0 0 12px}.shtabs.wrap{display:flex;flex-wrap:wrap;border-radius:14px}
@@ -2494,16 +2496,16 @@ body.rush .hero .avw .cape,.avw.victory .cape,.avw.flap .cape{animation:capeFlap
 <!-- 아다마스 상점: 장비(꾸미기 전용) · 성장(일꾼 해금 · 싱글 전용 강화) -->
 <div class="overlay" id="ovShop"><div class="modal wide">
   <h2>아다마스 상점</h2>
-  <p class="sub" id="shSub">스토리 모드 상점 · 모험에서 얻은 아다마스로 무기·방어구·포션(스토리 모드 효과)과 꾸미기 장비를 삽니다.</p>
+  <p class="sub" id="shSub" hidden></p>
   <div class="wallet"><span class="ada big"><span class="adai"></span><b id="shAda">0</b> 아다마스</span><span class="ada big gold"><span class="goldi"></span><b id="shGold">0</b> 금화</span><span class="crys"><span class="crysi"></span>별빛 결정 · 준비 중</span></div>
-  <div class="seg shtabs wrap" id="shTabs"><button data-t="potion">소모품</button><button data-t="weapon">무기</button><button data-t="armor">방어구</button><button data-t="enh">강화</button><button data-t="cut">세공소</button><button data-t="ship">재퍼</button><button data-t="star">별빛</button><button data-t="gear">꾸미기</button></div>
+  <div class="seg shtabs wrap" id="shTabs"><button data-t="potion">소모품</button><button data-t="weapon">무기</button><button data-t="armor">방어구</button><button data-t="enh">강화</button><button data-t="cut">세공소</button><button data-t="star">별빛</button></div>
   <div id="shItems" hidden></div>
   <div id="shGear">
     <div class="slots" id="shSlots"></div>
     <div class="gearwrap"><div class="glist" id="shList"></div><div class="pv" id="shPv"></div></div>
   </div>
   <div id="shGrow" hidden></div>
-  <div class="row stick"><button class="cta" id="shToEquip">장비 화면</button><button class="cta ghost" id="shBack">나가기</button></div>
+  <div class="row stick"><button class="cta" id="shToEquip" hidden>장비 화면</button><button class="cta ghost" id="shBack">나가기</button></div>
 </div></div>
 
 <!-- 장비: 6칸에 하나씩 장착 -->
@@ -5728,7 +5730,7 @@ class GearPreview{
 }
 /* ───────── 아이템 경제(사용자 2026-11-13): 소모품 · 무기 · 방어구 · 강화 · 세공소 · 재퍼(금화) · 별빛 결정(유료) · NPC 퀘스트 ─────────
    꾸미기 장비(GEAR)와는 별개. 숫자는 economy.config.js items. 효과는 스토리 모드 몫(2026-11-22 디펜스와 뗌 — 스토리 전투가 생기면 사용자가 정함). 저장은 eco.rpg */
-const IT=Object.assign({potion:{sizes:['소','중소','중','중대','대'],lv:[1,5,9,13,15],price:[30,60,120,220,400],red:[.15,.25,.4,.6,1],blue:[5,8,12,18,30]},rough:{price:150},cut:{chance:.6,pity:10},
+const IT=Object.assign({potion:{sizes:['소','중소','중','중대','대'],lv:[1,5,9,13,15],price:[30,60,120,220,400],red:[.15,.25,.4,.6,1],blue:[5,8,12,18,30]},rough:{price:150},cut:{chance:.6,pity:10,gold:30}, /* 2026-11-26 사용자: 금화 = 포션 · 원석 · 세공소 가공, 아다마스 = 무기 · 방어구 · 강화 */
   weapon:{lv:[1,5,9,13,15],price:[200,500,1100,2200,4000],atk:[.05,.1,.16,.24,.35]},armor:{def:{helm:.04,gloveL:.03,gloveR:.03,top:.06,bottom:.05,boots:.04},price:{helm:180,gloveL:160,gloveR:160,top:420,bottom:700,boots:900}},
   enh:{max:5,cut:1,adamas:[100,200,350,550,800],bonus:.04},ship:{items:[['feather','구름 깃털','생명 +1 (바로)',500],['dew','별빛 이슬','에테르 포인트 +30',800],['skyore','하늘 광석','보석 가공석 +1',1200]],paidEvery:3},
   star:{items:[['andromeda','안드로메다 망원경','안드로메다까지 보이는 다이아몬드 망원경 · 세나 무기(전설) · 힘 +60%',120,'sena'],['dragonhammer','황룡의 대망치','황룡의 숨결로 벼린 망치 · 리온 무기(전설) · 힘 +60%',120,'lion'],['auroraglove','오로라 세공 장갑','북극광을 꿰어 만든 장갑 · 아델 무기(전설) · 힘 +60%',120,'adel']],packs:[[100,'₩1,200'],[550,'₩5,900'],[1200,'₩12,000']]},
@@ -5752,10 +5754,11 @@ function rpgEquip(id){const it=itemInfo(id),r=rpg();if(!it||!r.owned.includes(id
 function rpgEnhance(id){const r=rpg(),it=itemInfo(id),lv=enhOf(id);if(!it||!r.owned.includes(id))return false;if(lv>=IT.enh.max){toast('최고 강화입니다');return false;}
   if(r.cut<IT.enh.cut){toast(`보석 가공석이 모자라요 (${IT.enh.cut}개 필요) · 세공소에서 원석을 깎으세요`,2000);return false;}if(!spendAdamas(IT.enh.adamas[lv])){toast(`아다마스가 모자랍니다 · 필요 ${fmtN(IT.enh.adamas[lv])}`);return false;}
   r.cut-=IT.enh.cut;r.enh[id]=lv+1;saveEco();Sound.buy();toast(`${it.name} +${lv+1} · 효과 +${Math.round(itemBonus(id)*100)}%`,1800);return true;}
-function rpgBuyRough(n){const r=rpg(),c=IT.rough.price*n;if(!spendAdamas(c)){toast(`아다마스가 모자랍니다 · 필요 ${fmtN(c)}`);return false;}r.rough+=n;saveEco();Sound.buy();toast(`보석 원석 +${n}`);return true;}
-function rpgCut(){const r=rpg();if(r.rough<=0){toast('보석 원석이 없어요 · 소모품에서 사 오세요');return null;}r.rough--;const pity=r.fails>=IT.cut.pity,ok=pity||Math.random()<IT.cut.chance;
+const spendGold=n=>{n=Math.round(n);if((eco.gold||0)<n)return false;eco.gold-=n;saveEco();return true;};
+function rpgBuyRough(n){const r=rpg(),c=IT.rough.price*n;if(!spendGold(c)){toast(`금화가 모자랍니다 · 필요 ${fmtN(c)}`);return false;}r.rough+=n;saveEco();Sound.buy();toast(`보석 원석 +${n}`);return true;}
+function rpgCut(){const r=rpg();if(r.rough<=0){toast('보석 원석이 없어요 · 소모품에서 사 오세요');return null;}if(!spendGold(IT.cut.gold||0)){toast(`금화가 모자랍니다 · 깎기 한 번에 ${fmtN(IT.cut.gold)}`);return null;}r.rough--;const pity=r.fails>=IT.cut.pity,ok=pity||Math.random()<IT.cut.chance;
   if(ok){r.cut++;r.fails=0;}else r.fails++;saveEco();return{ok,pity};}
-function rpgBuyPotion(col,i){const r=rpg(),p=IT.potion.price[i];if(chLv(save.char)<IT.potion.lv[i]){toast(`캐릭터 Lv ${IT.potion.lv[i]}부터 살 수 있어요`);return false;}if(!spendAdamas(p)){toast(`아다마스가 모자랍니다 · 필요 ${fmtN(p)}`);return false;}r.potion[col][i]++;saveEco();Sound.buy();toast(`${col==='red'?'빨간':'파란'} 포션(${IT.potion.sizes[i]}) +1`);return true;}
+function rpgBuyPotion(col,i){const r=rpg(),p=IT.potion.price[i];if(chLv(save.char)<IT.potion.lv[i]){toast(`캐릭터 Lv ${IT.potion.lv[i]}부터 살 수 있어요`);return false;}if(!spendGold(p)){toast(`금화가 모자랍니다 · 필요 ${fmtN(p)}`);return false;}r.potion[col][i]++;saveEco();Sound.buy();toast(`${col==='red'?'빨간':'파란'} 포션(${IT.potion.sizes[i]}) +1`);return true;}
 function rpgUsePotion(col,i){const r={potion:dPot()};if(!DF.on||DF.done||(r.potion[col][i]||0)<=0)return false; /* 디펜스 전용 포션(2026-11-22) */
   if(col==='red'){DF.heal={i};toast(`회복할 병사를 누르세요 (${IT.potion.sizes[i]} 포션 · 한 명 완전 회복)`,2000);return true;} /* 빨간 포션은 병사 한 명(누른 병사)을 회복(사용자 2026-11-17) */
   r.potion[col][i]--;saveEco();{const M=SD.mana||{max:40};DF.mana=Math.min(M.max||40,(DF.mana||0)+IT.potion.blue[i]);toast(`마나 +${IT.potion.blue[i]}`,1200);}
@@ -5780,15 +5783,15 @@ function openQuests(back){if(!IT.quest.list.length){msg('NPC 퀘스트','스토�
 function renderItemsTab(tab){const el=$('shItems'),r=rpg(),ch=save.char||'lion',lv=chLv(ch);let h='';
   const own=id=>r.owned.includes(id),eqd=id=>{const it=itemInfo(id);return r.eq[it.ch]&&r.eq[it.ch][it.slot]===id;};
   const card=(it,extra)=>{const o=own(it.id),e=o&&eqd(it.id),lock=lv<it.lv,en=enhOf(it.id),wi=it.slot==='weapon'&&WEAPON_IMG[it.ch];return`<div class="gc rc${lock?' lock':''}${wi?' hasimg':''}">${wi?`<img class="wimg" src="${wi}" alt="">`:''}<b>${it.name}${en?` <i class="enh">+${en}</i>`:''}</b><p>${it.stat==='atk'?'힘':'방어'} +${Math.round(itemBonus(it.id)*100)}% · ${CHARS[it.ch].name} Lv ${it.lv}${lock?' 필요':''}</p><div class="row">${extra||(o?`<button class="cta small${e?' ghost':''}" data-eq="${it.id}">${e?'해제':'장착'}</button>`:`<button class="cta small" data-buy="${it.id}"${lock||eco.adamas<it.price?' disabled':''}><span class="adai"></span>${fmtN(it.price)}</button>`)}</div></div>`;};
-  if(tab==='potion'){h+=`<h4>포션 · 스토리 모드 효과(캐릭터 레벨 1·5·9·13·15에 열림)</h4>`;
-    for(const col of ['red','blue'])h+=`<div class="potrow">${IT.potion.sizes.map((sz,i)=>{const lock=lv<IT.potion.lv[i];return`<div class="gc pc${col}${lock?' lock':''}"><b>${col==='red'?'빨간':'파란'} 포션 · ${sz}</b><p>${col==='red'?`깃발 체력 ${Math.round(IT.potion.red[i]*100)}% 회복`:`Gem +${IT.potion.blue[i]}`} · 보유 ${r.potion[col][i]||0}</p><button class="cta small" data-pot="${col}:${i}"${lock||eco.adamas<IT.potion.price[i]?' disabled':''}><span class="adai"></span>${IT.potion.price[i]}${lock?` · Lv ${IT.potion.lv[i]}`:''}</button></div>`;}).join('')}</div>`;
-    h+=`<h4>보석 원석 · 세공소에서 가공석으로</h4><div class="gc"><b>보석 원석</b><p>보유 ${r.rough} · 가공석 ${r.cut}</p><div class="row"><button class="cta small" data-rough="1"${eco.adamas<IT.rough.price?' disabled':''}><span class="adai"></span>${IT.rough.price} · 1개</button><button class="cta small ghost" data-rough="5"${eco.adamas<IT.rough.price*5?' disabled':''}>5개 · ${fmtN(IT.rough.price*5)}</button></div></div>`;}
+  if(tab==='potion'){h+=`<h4>포션 · 금화로 사요 · 보유 금화 <b>${fmtN(eco.gold||0)}</b> · 캐릭터 레벨 1·5·9·13·15에 열림</h4>`;
+    for(const col of ['red','blue'])h+=`<div class="potrow">${IT.potion.sizes.map((sz,i)=>{const lock=lv<IT.potion.lv[i];return`<div class="gc pc${col}${lock?' lock':''}"><b>${col==='red'?'빨간':'파란'} 포션 · ${sz}</b><p>${col==='red'?`캐릭터 한 명 체력 ${Math.round(IT.potion.red[i]*100)}% 회복`:`마나 +${IT.potion.blue[i]}`} · 보유 ${r.potion[col][i]||0}</p><button class="cta small" data-pot="${col}:${i}"${lock||(eco.gold||0)<IT.potion.price[i]?' disabled':''}><span class="goldi"></span>${IT.potion.price[i]}${lock?` · Lv ${IT.potion.lv[i]}`:''}</button></div>`;}).join('')}</div>`;
+    h+=`<h4>보석 원석 · 세공소에서 가공석으로</h4><div class="gc"><b>보석 원석</b><p>보유 ${r.rough} · 가공석 ${r.cut}</p><div class="row"><button class="cta small" data-rough="1"${(eco.gold||0)<IT.rough.price?' disabled':''}><span class="goldi"></span>${IT.rough.price} · 1개</button><button class="cta small ghost" data-rough="5"${(eco.gold||0)<IT.rough.price*5?' disabled':''}><span class="goldi"></span>${fmtN(IT.rough.price*5)} · 5개</button></div></div>`;}
   else if(tab==='weapon'){h+=`<h4>${CHARS[ch].name}의 무기 · 레벨 1·5·9·13·15</h4><div class="rlist">${IT.weapon.lv.map((_,i)=>card(itemInfo(itemId('w',ch,i)))).join('')}</div>`;
     const stars=r.star.filter(k=>IT.star.items.find(x=>x[0]===k&&x[4]===ch));if(stars.length)h+=`<h4>전설(별빛 결정)</h4><div class="rlist">${stars.map(k=>card(itemInfo(itemId('s',ch,k)))).join('')}</div>`;}
   else if(tab==='armor'){h+=`<h4>${CHARS[ch].name}의 방어구 · 장비 칸은 캐릭터 레벨에 열립니다</h4><div class="rlist">${ARMOR_SLOTS.map(([k])=>card(itemInfo(itemId('a',ch,k)))).join('')}</div>`;}
   else if(tab==='enh'){const mine=r.owned.filter(id=>itemInfo(id)&&itemInfo(id).ch===ch);h+=`<h4>장비 강화 · 가공석 ${IT.enh.cut}개 + 아다마스 · 보유 가공석 <b>${r.cut}</b></h4>`;
     h+=mine.length?`<div class="rlist">${mine.map(id=>{const it=itemInfo(id),en=enhOf(id),mx=en>=IT.enh.max;return card(it,mx?'<span class="ok">최고 강화</span>':`<button class="cta small" data-enh="${id}"${r.cut<IT.enh.cut||eco.adamas<IT.enh.adamas[en]?' disabled':''}>+${en+1} · 가공석 ${IT.enh.cut} + <span class="adai"></span>${IT.enh.adamas[en]}</button>`);}).join('')}</div>`:'<p class="note">강화할 장비가 없어요. 무기·방어구를 먼저 사세요.</p>';}
-  else if(tab==='cut'){h+=`<h4>세공소 · 원석을 깎아 가공석으로</h4><div class="gc"><b>보석 원석 ${r.rough} · 가공석 ${r.cut}</b><p>성공 ${Math.round(IT.cut.chance*100)}% · 실패가 ${IT.cut.pity}번 쌓이면 다음은 반드시 성공 · 지금 실패 ${r.fails}번</p><div class="row"><button class="cta" id="shCutBtn"${r.rough<=0?' disabled':''}>원석 1개 깎기</button></div><p class="note" id="shCutMsg"></p></div>`;}
+  else if(tab==='cut'){h+=`<h4>세공소 · 원석을 깎아 가공석으로</h4><div class="gc"><b>보석 원석 ${r.rough} · 가공석 ${r.cut}</b><p>성공 ${Math.round(IT.cut.chance*100)}% · 실패가 ${IT.cut.pity}번 쌓이면 다음은 반드시 성공 · 지금 실패 ${r.fails}번</p><div class="row"><button class="cta" id="shCutBtn"${r.rough<=0||(eco.gold||0)<(IT.cut.gold||0)?' disabled':''}>원석 1개 깎기 · <span class="goldi"></span>${IT.cut.gold||0}</button></div><p class="note" id="shCutMsg"></p></div>`;}
   else if(tab==='ship'){const paid=shipPaidToday();h+=`<h4>하늘을 나는 배 재퍼 · 금화 <b>${fmtN(eco.gold||0)}</b> · 귀한 하늘 물품만</h4><div class="rlist">${IT.ship.items.map(([k,nm,ds,g])=>`<div class="gc"><b>${nm}</b><p>${ds}</p><button class="cta small" data-ship="${k}"${(eco.gold||0)<g?' disabled':''}>금화 ${fmtN(g)}</button></div>`).join('')}</div>`;
     if(paid){const s=IT.star.items[shipDay()%IT.star.items.length];h+=`<h4>오늘만 · 하늘에서 내려온 유료 물품</h4><div class="gc star"><b>${s[1]}</b><p>${s[2]}</p><button class="cta small" data-star="${s[0]}"><span class="crysi"></span>별빛 결정 ${s[3]}</button></div>`;}
     else h+=`<p class="note">유료 물품은 ${IT.ship.paidEvery}일에 하루만 배에 실려 옵니다.</p>`;
@@ -5806,7 +5809,7 @@ function renderItemsTab(tab){const el=$('shItems'),r=rpg(),ch=save.char||'lion',
   const qb=$('shQuest');if(qb)qb.onclick=()=>openQuests(()=>openAdaShop('ship'));const pb=$('shPay');if(pb)pb.onclick=()=>openStarPay(()=>openAdaShop('star'));}
 
 let pvShop=null,pvEq=null,shopTab='potion',shopSlot='outfit',shopSel=null,eqSel=null;
-function openAdaShop(tab){if(!EC)return;if(!ACC.user){openLogin('gate','아다마스 상점',()=>openAdaShop(tab));return;}if(tab)shopTab=tab;setLobby(true);showOverlay('ovShop');if(!pvShop)pvShop=new GearPreview($('shPv'));renderAdaShop();}
+function openAdaShop(tab){if(!EC)return;if(tab==='gear'||tab==='ship')tab='weapon'; /* 2026-11-26 꾸미기·재퍼 탭 뺌 */if(!ACC.user){openLogin('gate','아다마스 상점',()=>openAdaShop(tab));return;}if(tab)shopTab=tab;setLobby(true);showOverlay('ovShop');if(!pvShop)pvShop=new GearPreview($('shPv'));renderAdaShop();}
 function renderAdaShop(){
   $('shAda').textContent=fmtN(eco.adamas);
   $('shTabs').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.t===shopTab);b.onclick=()=>{shopTab=b.dataset.t;renderAdaShop();};});
