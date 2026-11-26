@@ -277,6 +277,7 @@
 - 2026-10-28 기획은 impeccable로, 서버는 Firebase로 통일, 구글 애널리틱스 사용, 웹 캐주얼 게임. 작업이 끝나면 이 파일을 최신화.
 
 ## 13. 작업 기록 (최신이 위, 하루에 한 줄)
+- 2026-11-26 **아델 새 녹음**(사용자가 키 줌 · '규칙과 사용 설명 부분만' · '새 폴더에'): 고른 `adel-this-is.mp3`는 11-23 Claude가 만든 아델 규칙 녹음(받아 적으니 '유저끼리 먼저 궁전을 완공하면 승리…')과 같은 파일 → 같은 설정(Bella `hpp4J3VqNfWAUOO0d1Us` · eleven_v3 · stability .5 · similarity .9 + ffmpeg 밝게)으로 규칙과 조작 14줄 + 모드 소개 5줄 = 19개 → `gcc-asset/Story/Story_voice/adel/adel new voice/adel-t-{hash}.mp3` + lines.json. 코드 `VOICE_NEW`(새 폴더를 먼저 찾음). 생성 스크립트 scratchpad `adel_new.py`(키는 환경 변수, 파일에 저장 안 함). 배포 스크립트에 새 폴더. 일레븐랩스 무료 사용량 약 2,600 → 이번에 약 700자 더.
 - 2026-11-26 **스킬 조각 그림 = 사용자 그림**: 리온 원석 · 아델 빛을 잃은 보석(흰 바탕 flood로 지움) · 세나 반짝이는 별(색→투명, 밝기 1.4) · 브란 에테르 에너지(원래 투명) → `gcc-asset/junk/{lion,adel,bran,sena}.webp`(128px) + -original.png. `drawJunk`가 그림을 그림(브란·세나는 숨 쉬듯 크기·빛번짐), 그림이 오기 전엔 옛 도형 `drawJunkShape`. 배포 스크립트에 junk 폴더. 검사 sk 19(휴대폰·PC 대전 보드).
 - 2026-11-26 **보석 대리석 아이콘 = 사용자 그림 8색 큐브**: 시트(투명 바탕)를 잘라 `gcc-asset/marble/{blue,red,yellow,green,purple,pink,lime,ice}.webp`(128px, 합 48KB) + `*-original.png`. `smbSvg(c,col)`이 그림을 씀 — 기본(머리 알약·지갑·카드·상점 문장) 파랑, 젬 상점 묶음은 1·2·3·4개 큐브가 여러 색으로 쌓임(`SMB_COLORS`). 배포 스크립트에 marble 폴더. 검사 shop 17.
 - 2026-11-26 **젬 아이콘 = 사용자 그림**: 흰 바탕을 빼(색→투명) `gcc-asset/sgem.webp`(160px, 밝기 1.45배) · 원본 `sgem-original.png`. `sgemSvg()`가 이 그림을 `<img class="sgi sgimg">`로(초록 빛번짐). 머리 알약·젬 상점·가격·결과 창 모두. 배포 스크립트에 추가. 검사 shop 17.

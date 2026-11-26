@@ -6591,14 +6591,15 @@ function ttsPick(gender){const v=ttsVoices();if(!v.length)return null;const male
   const re=gender==='male'?male:female,other=gender==='male'?female:male;return v.find(x=>re.test(x.name))||v.find(x=>!other.test(x.name))||v[gender==='male'?Math.min(1,v.length-1):0];}
 /* 목소리는 일레븐랩스로 한 번 만들어 둔 mp3(gcc-asset/Story/Story_voice/{캐릭터}-{줄}.mp3, Hosting 정적 파일 · 서버 비용 없음)를 먼저 틀고, 파일이 없거나 못 틀면 기기 음성으로 떨어진다 */
 const VOICE_DIR='gcc-asset/Story/Story_voice/';let narrAudio=null;
-const VOICE_FILE={},VOICE_SUB={adel:'adel/'}; // VOICE_SUB: 캐릭터별 게임용 하위 폴더(사용자 2026-11-23: 아델 = Story_voice/adel/) // 목소리 파일 이름 바꿀 때(옛 아델 녹음은 dela-N.mp3, 옛 세나는 Bella-N.mp3로 보관)
+const VOICE_FILE={},VOICE_SUB={adel:'adel/'};
+const VOICE_NEW={adel:{dir:'adel/'+encodeURIComponent('adel new voice')+'/',h:["03aff032", "0ab2ec22", "11cfd0b2", "14ea8281", "23dc1ba3", "23e7f8ec", "30c21bd8", "34e6c08c", "42282a70", "56af9bc8", "77ceba78", "92d31dec", "a5b3518e", "d37bf31d", "d4f26db6", "e9390c05", "ef60c315", "ef7e76c9", "f16cb32d"]}}; /* 아델 새 녹음(사용자 2026-11-26): 규칙과 조작 4모드 + 모드 소개 19줄 · Bella · eleven_v3 · 밝게(사용자가 고른 adel-this-is와 같은 설정) */ // VOICE_SUB: 캐릭터별 게임용 하위 폴더(사용자 2026-11-23: 아델 = Story_voice/adel/) // 목소리 파일 이름 바꿀 때(옛 아델 녹음은 dela-N.mp3, 옛 세나는 Bella-N.mp3로 보관)
 /* 아델 새 목소리(사용자 2026-11-23: 후보 sena2-1 = 일레븐랩스 Bella · eleven_v3 · 밝게 다듬기): 모드 소개 adel-1~5 + 규칙·랭크 안내 줄은 글자로 찾는다 → adel-t-{fnv(글)}.mp3. 글이 바뀌면 기기 음성으로 떨어진다 */
 const voiceHash=t=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(t)){h^=b;h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
 const VOICE_TXT={adel:["02651eb1", "03a2ebc8", "1edac118", "27f18d5c", "3505e0bd", "3c5683da", "4eab79bc", "55ed95fc", "701a89ce", "8be66597", "8e47df64", "a00b271e", "b1c4c90a", "b834adb0", "c0412224", "cc6bc7f4", "eef48718"]};
 const NARR_SYNTH={bran:[2,3,4],sena:[0,1,2,3,4]}; // 세나: 2026-11-23 사용자 — 옛 녹음은 Bella-1~5.mp3로 이름을 바꿈(일레븐랩스 Bella 목소리). 새 세나(맑고 청순한 공주 목소리)를 녹음하면 sena를 지운다 /* 2026-11-22 스토리/디펜스 분리로 대사를 바꾼 줄 — 녹음(mp3)은 옛 대사라 기기 음성으로 읽는다. 새로 녹음하면 지운다 */
 function ttsSpeak(id,text,onEnd,idx){ttsStop();
   if(!save.settings.tts){if(onEnd)setTimeout(onEnd,Math.max(1800,text.length*110));return false;}
-  const th=idx==null&&VOICE_TXT[id]?voiceHash(text):null,tFile=th&&VOICE_TXT[id].includes(th)?VOICE_DIR+(VOICE_SUB[id]||'')+id+'-t-'+th+'.mp3':null;
+  const th=idx==null&&(VOICE_TXT[id]||VOICE_NEW[id])?voiceHash(text):null,tFile=th&&VOICE_NEW[id]&&VOICE_NEW[id].h.includes(th)?VOICE_DIR+VOICE_NEW[id].dir+id+'-t-'+th+'.mp3':th&&VOICE_TXT[id]&&VOICE_TXT[id].includes(th)?VOICE_DIR+(VOICE_SUB[id]||'')+id+'-t-'+th+'.mp3':null; /* 새 녹음 폴더 먼저(2026-11-26) */
   if(tFile||(idx!=null&&!(NARR_SYNTH[id]||[]).includes(idx))){const a=new Audio(tFile||VOICE_DIR+(VOICE_SUB[id]||'')+(VOICE_FILE[id]||id)+'-'+(idx+1)+'.mp3');a.volume=Math.min(1,(save.settings.sfx||100)/100);narrAudio=a;let done=false;
     const fin=()=>{if(done)return;done=true;if(narrAudio===a)narrAudio=null;if(onEnd)onEnd();};const fb=()=>{if(done)return;done=true;if(narrAudio===a){narrAudio=null;ttsSpeakSynth(id,text,onEnd);}};
     a.onended=fin;a.onerror=fb;a.play().catch(fb);return true;}
