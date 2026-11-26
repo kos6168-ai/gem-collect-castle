@@ -6021,7 +6021,7 @@ const RULES_MODE={ai:'<li><b>AI</b>보다 먼저 궁전을 완공하면 승리 �
 const rulesFor=()=>{const k=G.kind;if(k==='single'||k==='practice'||!k||(G.state!=='play'&&G.state!=='paused'))return RULES_SINGLE;const m=k==='vs'?(G.vs&&G.vs.ranked?'rank':'vs'):'ai';return RULES_LIST.replace('</ol>',RULES_MODE[m]+'</ol>');};
 /* 규칙과 조작(사용자 2026-11-22): 번호 글 목록은 없애고 별지기 세나가 나와서 규칙을 말로(TTS) 설명 · 말하는 줄만 말풍선에 · 오른쪽 위 둥근 목소리 끄기·켜기 · 조작 그림 아래 '모든 조작은…' 글은 뺌 */
 const rulesLines=()=>{const d=document.createElement('div');d.innerHTML=rulesFor();return [...d.querySelectorAll('li')].map(li=>li.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);};
-/* 규칙과 조작 v2(사용자 2026-11-26): 모드 탭 4개(싱글 · 스토리 · 디펜스 · 대결) · 세나 목소리 하나 · 줄마다 그림(gcc-asset/rules/*.webp)이 목소리에 맞춰 바뀜.
+/* 규칙과 조작 v2(사용자 2026-11-26): 모드 탭 4개(싱글 · 스토리 · 디펜스 · 대결) · 아델 목소리 하나(처음 세나 → 같은 날 '모든 규칙과 설명은 아델') · 줄마다 그림(gcc-asset/rules/*.webp)이 목소리에 맞춰 바뀜.
    규칙이 많이 바뀌어서 다 설명하지 않고 '게임을 어떻게 하는지'만 짧게(사용자) */
 const RULES2={
   single:{n:'싱글',lines:[['single-1','블록을 옮기고 돌려서 쌓아요. 같은 보석 4개를 이으면 깨져요.'],['single-2','가로줄을 꽉 채우면 색이 달라도 그 줄이 깨져요.'],['single-3','목표 점수를 채우면 클리어, 보석이 천장에 닿으면 실패예요.'],['single-4','11단계부터 원석 같은 방해 조각이 섞여요. 조각이 낀 줄은 안 깨지니, 같은 조각 4개를 이어서 깨세요.']],ctl:'board'},
@@ -6036,7 +6036,7 @@ const ctl2HTML=k=>{const C=RULES2[k].ctl;if(C==='board')return coarse.matches?`<
   if(coarse.matches||!T.keys)return `<h4 class="tgh">조작</h4>${touch}`;
   return `<h4 class="tgh">조작</h4><div class="tguide kguide">${T.keys.map(([ks,b])=>`<div class="tg"><span class="kcs" aria-hidden="true">${ks.map(k=>k==='~'?'<i>~</i>':`<kbd class="kc">${k}</kbd>`).join('')}</span><b>${b}</b></div>`).join('')}</div>`;};
 const rulesHTML=(k='single')=>`<div class="rtabs" role="tablist">${RULES2_KEYS.map(x=>`<button type="button" role="tab" class="rtab${x===k?' on':''}" data-m="${x}" aria-selected="${x===k}">${RULES2[x].n}<span class="rtm"> 모드</span></button>`).join('')}</div>
-  <figure class="rfig"><img id="rsImg" alt="" decoding="async"></figure><div class="narr rsena"><div class="narrav">${avwHTML('sena',{cls:'big'})}</div><div class="bubble" id="rsLine"></div><div class="narrdots" id="rsDots"></div></div><div id="rsCtl">${ctl2HTML(k)}</div>`;
+  <figure class="rfig"><img id="rsImg" alt="" decoding="async"></figure><div class="narr rsena"><div class="narrav">${avwHTML('adel',{cls:'big'})}</div><div class="bubble" id="rsLine"></div><div class="narrdots" id="rsDots"></div></div><div id="rsCtl">${ctl2HTML(k)}</div>`;
 const rulesMode=()=>{if((typeof DR!=='undefined'&&DR.on)||(typeof DF!=='undefined'&&DF.on))return 'defense';if(document.querySelector('#ovAdv.show')||document.body.classList.contains('hubon'))return 'story';const k=G.kind;if((G.state==='play'||G.state==='paused')&&(k==='duel'||k==='team'||k==='vs'))return 'battle';return 'single';};
 const RULES_TITLE=()=>'규칙과 조작'; // 사용자 2026-11-10 밤: 글자가 길어 '규칙과 조작'으로(전부)
 const TTS_SVG=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd" d="M4 9h3.5L12 5v14l-4.5-4H4z"/>${on?'<path d="M15.5 9a4 4 0 0 1 0 6M18.2 6.5a7.5 7.5 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
@@ -6044,7 +6044,7 @@ var rulesSt=null; // var: msg()가 먼저 불려도 안전
 function showRules(then,mode,back){ttsStop();const stop=f=>()=>{rulesSt=null;ttsStop();f&&f();};const k=mode||rulesMode();
   msg(RULES_TITLE(),'',rulesHTML(k),then?[{label:'연습 시작',main:true,fn:stop(then)},{label:'나가기',fn:stop(openMenu)}]:[{label:'닫기',main:true,fn:stop(back||backFromRules)}]);
   const md=$('mBtns').parentElement;md.classList.add('rulesm');const b=document.createElement('button');b.type='button';b.id='rulesTts';b.className='ttsbtn';md.appendChild(b);
-  const paint=()=>{const on=!!save.settings.tts;b.classList.toggle('off',!on);b.innerHTML=TTS_SVG(on);b.setAttribute('aria-label',on?'세나 목소리 끄기':'세나 목소리 켜기');b.setAttribute('aria-pressed',String(on));};paint();
+  const paint=()=>{const on=!!save.settings.tts;b.classList.toggle('off',!on);b.innerHTML=TTS_SVG(on);b.setAttribute('aria-label',on?'아델 목소리 끄기':'아델 목소리 켜기');b.setAttribute('aria-pressed',String(on));};paint();
   b.onclick=()=>{setSet('tts',!save.settings.tts);paint();if(rulesSt){ttsStop();rulesSay(rulesSt.i);}};
   const go=m=>{ttsStop();rulesSt={mode:m,lines:RULES2[m].lines,i:0};$('mBody').querySelectorAll('.rtab').forEach(t=>{const on=t.dataset.m===m;t.classList.toggle('on',on);t.setAttribute('aria-selected',String(on));});
     $('rsCtl').innerHTML=ctl2HTML(m);$('rsDots').innerHTML=rulesSt.lines.map((_,j)=>`<button type="button" aria-label="${j+1}번째"></button>`).join('');
@@ -6052,7 +6052,7 @@ function showRules(then,mode,back){ttsStop();const stop=f=>()=>{rulesSt=null;tts
   $('mBody').querySelectorAll('.rtab').forEach(t=>t.onclick=()=>go(t.dataset.m));go(k);}
 function rulesSay(i){const S=rulesSt,el=$('rsLine');if(!S||!el||!el.isConnected){rulesSt=null;return;}S.i=i;const [im,line]=S.lines[i];
   [...$('rsDots').children].forEach((d,j)=>d.className=j<i?'d':j===i?'c':'');const g=$('rsImg');if(g){g.classList.remove('in');void g.offsetWidth;g.src=`gcc-asset/rules/${im}.webp`;g.alt=line;g.classList.add('in');}narrType(line,'rsLine');
-  ttsSpeak('sena',line,()=>{if(rulesSt!==S||S.i!==i)return;if(i<S.lines.length-1)setTimeout(()=>{if(rulesSt===S&&S.i===i)rulesSay(i+1);},700);});} /* 목소리는 세나 하나로(사용자 2026-11-26) */
+  ttsSpeak('adel',line,()=>{if(rulesSt!==S||S.i!==i)return;if(i<S.lines.length-1)setTimeout(()=>{if(rulesSt===S&&S.i===i)rulesSay(i+1);},700);});} /* 모든 규칙과 설명은 아델(사용자 2026-11-26, 세나 → 아델) */
 function backFromRules(){if(G.state==='paused')pauseMenu();else openMenu();}
 function renderMeCard(){const c=CHARS[save.char];
   $('meCard').innerHTML=`${avwHTML(save.char)}<div class="tx"><b>${c.name}</b><i class="lvb">Lv ${myLevel()}</i></div><button class="cta ghost small" id="meChange">바꾸기</button>`;
@@ -6611,18 +6611,18 @@ function ttsSpeakSynth(id,text,onEnd){if(!('speechSynthesis'in window)){if(onEnd
   return true;}
 function ttsStop(){if(narrAudio){const a=narrAudio;narrAudio=null;try{a.onended=a.onerror=null;a.pause();}catch(e){}}if('speechSynthesis'in window){try{speechSynthesis.cancel();}catch(e){}}TTS.cur=null;}
 let narrSt=null;
-function openModeIntro(){ttsStop();narrSt=null;
-  msg('모드 소개','안내할 캐릭터를 고르세요 · 고른 캐릭터가 나와서 말로 알려줍니다',`<div class="narrpick">${['lion','adel','bran','sena'].map(id=>`<button class="narrc" type="button" data-c="${id}">${avwHTML(id)}<b>${CHARS[id].short}</b><span>${{lion:'싱글 모드',adel:'AI 모드',bran:'스토리 모드',sena:'대결 · 랭크 모드'}[id]}</span></button>`).join('')}</div><p class="note">캐릭터가 목소리로 읽어 줍니다 · 설정 › 소리에서 끌 수 있어요</p>`,[{label:'모드 한눈에 보기',fn:()=>msg('모드 소개','',modesHTML(),[{label:'닫기',main:true,fn:openMenu}])},{label:'닫기',main:true,fn:openMenu}]);
-  $('mBody').querySelectorAll('.narrc').forEach(b=>b.onclick=()=>narrStart(b.dataset.c));}
+/* 모드 소개(사용자 2026-11-26 '모든 규칙과 설명은 아델'): 캐릭터 고르기 없이 아델이 네 모드를 짧게 */
+const NARR_MODES=['세공사 아델이에요. 보석 조각가의 모드를 소개할게요.','싱글 모드는 혼자서 백이십 단계를 올라요. 목표 점수를 채우면 클리어예요.','스토리 모드는 리온, 아델, 브란, 세나가 에르미온을 모험해요. 몬스터를 물리치고 마을을 키워요.','디펜스 모드는 마족의 침공을 막는 한 판 승부예요. 탑을 짓고 영웅과 함께 열 번의 웨이브를 버텨요.','대결 모드는 AI나 다른 유저와 궁전을 먼저 짓는 승부예요. 레벨 오가 되면 랭크 모드도 열려요.'];
+function openModeIntro(){ttsStop();narrSt=null;NARR.intro=Object.assign({},NARR.adel,{lines:NARR_MODES});narrStart('intro');}
 function narrStart(id){narrSt={id,i:0};narrRender();}
-function narrRender(){const s=narrSt;if(!s)return;const n=NARR[s.id],c=CHARS[s.id],last=s.i>=n.lines.length-1,line=n.lines[s.i];
-  msg(c.name,n.style,`<div class="narr"><div class="narrav">${avwHTML(s.id,{cls:'big'})}</div><div class="bubble" id="narrLine"></div><div class="narrdots">${n.lines.map((_,j)=>`<i class="${j<s.i?'d':j===s.i?'c':''}"></i>`).join('')}</div></div>`,
-    [{label:last?'다른 캐릭터':'다음',main:true,fn:last?openModeIntro:()=>{narrNext();}},{label:'다시 듣기',fn:()=>{narrSpeak();}},{label:save.settings.tts?'목소리 끄기':'목소리 켜기',fn:()=>{setSet('tts',!save.settings.tts);narrRender();}},{label:'닫기',fn:()=>{ttsStop();openMenu();}}]);
+function narrRender(){const s=narrSt;if(!s)return;const n=NARR[s.id],who=s.id==='intro'?'adel':s.id,c=CHARS[who],last=s.i>=n.lines.length-1,line=n.lines[s.i];
+  msg(c.name,n.style,`<div class="narr"><div class="narrav">${avwHTML(who,{cls:'big'})}</div><div class="bubble" id="narrLine"></div><div class="narrdots">${n.lines.map((_,j)=>`<i class="${j<s.i?'d':j===s.i?'c':''}"></i>`).join('')}</div></div>`,
+    [{label:last?(s.id==='intro'?'모드 한눈에 보기':'다른 캐릭터'):'다음',main:true,fn:last?(s.id==='intro'?()=>msg('모드 소개','',modesHTML(),[{label:'닫기',main:true,fn:openMenu}]):openModeIntro):()=>{narrNext();}},{label:'다시 듣기',fn:()=>{narrSpeak();}},{label:save.settings.tts?'목소리 끄기':'목소리 켜기',fn:()=>{setSet('tts',!save.settings.tts);narrRender();}},{label:'닫기',fn:()=>{ttsStop();openMenu();}}]);
   // 창의 버튼은 눌리면 창을 닫으므로, 다시 열어 두는 식으로 이어 간다
   [...$('mBtns').children].forEach((b,k)=>{if(k<3){const f=b.onclick;b.onclick=()=>{ttsStop();f();};}});
   narrType(line);narrSpeak();}
 function narrType(line,id){const el=$(id||'narrLine');if(!el)return;el.textContent='';let k=0;const iv=setInterval(()=>{if(!el.isConnected||el.dataset.line!==line){clearInterval(iv);return;}k++;el.textContent=line.slice(0,k);if(k>=line.length)clearInterval(iv);},REDUCE_MOTION.matches?0:28);el.dataset.line=line;if(REDUCE_MOTION.matches)el.textContent=line;}
-function narrSpeak(){const s=narrSt;if(!s)return;const n=NARR[s.id],idx=s.i;ttsSpeak(s.id,n.lines[idx],()=>{if(narrSt&&narrSt.i===idx&&idx<n.lines.length-1&&$('ovMsg').classList.contains('show')&&$('narrLine'))setTimeout(()=>{if(narrSt&&narrSt.i===idx)narrNext();},600);},idx);}
+function narrSpeak(){const s=narrSt;if(!s)return;const n=NARR[s.id],idx=s.i;ttsSpeak(s.id==='intro'?'adel':s.id,n.lines[idx],()=>{if(narrSt&&narrSt.i===idx&&idx<n.lines.length-1&&$('ovMsg').classList.contains('show')&&$('narrLine'))setTimeout(()=>{if(narrSt&&narrSt.i===idx)narrNext();},600);},s.id==='intro'?undefined:idx);} /* 모드 소개(아델) 새 대사는 옛 녹음 파일 번호를 쓰지 않음 */
 function narrNext(){if(!narrSt)return;const n=NARR[narrSt.id];if(narrSt.i<n.lines.length-1){narrSt.i++;narrRender();}}
 
 $('lModes').onclick=openModeIntro; // 모드 소개 = 안내 캐릭터 나레이션(사용자 2026-11-13)
