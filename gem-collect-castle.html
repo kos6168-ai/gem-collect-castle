@@ -685,7 +685,65 @@ body.single60 #gShop,body.single60 #gStore,body.single60 #gStoreBox,body.single6
 @media (max-width:640px){#ovStages{padding:62px 8px 10px;align-items:flex-start}.sgBook{height:calc(100dvh - 76px)}.sgbHead{margin-bottom:8px}.sgbFoot{margin-top:18px}.sgbCover{padding:10px 10px 18px}.sgbTab{width:42px;height:22px;padding:4px 0 0;font-size:.58rem}
   .sgbArr{width:44px;height:44px;margin-top:-22px}.sgbArr.prev{left:-6px}.sgbArr.next{right:-6px}
   .sgmN{width:56px;height:56px;margin:-28px 0 0 -28px}.sgmN.big{width:74px;height:74px;margin:-37px 0 0 -37px}.sgmCard{grid-template-columns:96px 1fr}.sgmCard .im{width:96px;height:96px}.sgmCard .cr{width:96px}}
-@media (prefers-reduced-motion:reduce){.sgmN.now::before,.sgmPin{animation:none}.sgmCard{animation:none}}
+/* 싱글 젬·상점(2026-11-26) — 젬 = 깎은 초록 보석, 보석 대리석 = 금빛 결의 흰 대리석 큐브, 상점 = 보랏빛 벨벳 판 + 금 장식 */
+.sgi{width:18px;height:18px;flex:none;overflow:visible}
+.sgbBag{display:flex;align-items:center;gap:8px}
+.sgmStars{margin-left:auto}
+.sgbCur{display:inline-flex;align-items:center;gap:5px;padding:4px 11px 4px 7px;border-radius:999px;background:linear-gradient(180deg,rgba(10,4,30,.62),rgba(30,16,62,.62));border:1px solid rgba(246,217,135,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);font-family:"Cinzel",Georgia,serif;font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums;color:#fbe9b4}
+.sgbCur .sgi{width:20px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.sgbCur.big{font-size:1.05rem;padding:6px 14px 6px 9px}.sgbCur.big .sgi{width:26px;height:26px}
+.sgbShopBtn{font:inherit;font-weight:700;font-size:.88rem;padding:7px 15px;border-radius:999px;cursor:pointer;color:#2a1606;border:1px solid #8a5a10;background:linear-gradient(180deg,#fff3c4,#e8bf5c 55%,#c48e2a);box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .15s cubic-bezier(.2,.8,.2,1)}
+.sgbShopBtn:hover{transform:translateY(-1px)}
+.sgbShopBtn:focus-visible{outline:3px solid #fff7d6;outline-offset:2px}
+.sgmCard .smb{grid-column:1/-1;display:flex;align-items:center;gap:6px;margin-top:8px;padding:8px 10px;border-radius:12px;background:rgba(10,4,30,.4);border:1px solid rgba(246,217,135,.25);flex-wrap:wrap}
+.sgmCard .smb .lb{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;color:#f4e7c4;margin-right:4px}
+.sgmCard .smb .lb .sgi{width:22px;height:22px}
+.sgmCard .smb .st,.sgmCard .smb .mx{font:inherit;min-width:40px;height:40px;border-radius:10px;border:1px solid rgba(246,217,135,.55);background:#2c1a55;color:#f6d987;font-size:1.15rem;cursor:pointer}
+.sgmCard .smb .mx{font-size:.8rem;padding:0 12px}
+.sgmCard .smb button:disabled{opacity:.35;cursor:default}
+.sgmCard .smb b{min-width:34px;text-align:center;font-family:"Cinzel",Georgia,serif;font-size:1.1rem;color:#fff6dc;font-variant-numeric:tabular-nums}
+.sgmCard .smb .res{flex-basis:100%;font-size:.8rem;color:#cdbb92}
+.sgmCard .smb .lk{font:inherit;font-size:.82rem;padding:0;border:0;background:none;color:#f6d987;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.xpline.sgline{display:flex;align-items:center;gap:6px}
+.xpline.sgline .sgi{width:20px;height:20px}
+.sgmShop{position:absolute;left:50%;top:50%;width:min(430px,calc(100% - 20px));max-height:calc(100% - 16px);overflow:auto;transform:translate(-50%,-50%);z-index:9;color:#f4e7c4;border-radius:20px;padding:16px 16px 14px;
+  background:radial-gradient(120% 70% at 50% 0%,#4a2a86 0%,#2a1656 46%,#190d36 100%);border:1.5px solid #d9ae55;box-shadow:0 0 0 4px #2a1650,0 0 0 5px rgba(246,217,135,.45),0 28px 70px rgba(6,2,20,.75);animation:sgmPop .28s cubic-bezier(.16,1,.3,1)}
+.sgmShop[hidden]{display:none}
+@keyframes sgmPop{from{transform:translate(-50%,-46%) scale(.97);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
+.sgmShop .hd{display:flex;align-items:center;gap:12px}
+.sgmShop .crest{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 32%,#fff6dc,#e8bf5c 55%,#9c6a1c);box-shadow:0 0 0 2px #7a4c0a,0 4px 10px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.7)}
+.sgmShop .crestI{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(60,30,0,.4))}
+.sgmShop .tt{flex:1;min-width:0}
+.sgmShop h3{margin:0;font-size:1.2rem;color:#f6d987;letter-spacing:.02em}
+.sgmShop .tt p{margin:2px 0 0;font-size:.8rem;color:#cdbb92}
+.sgmShop .x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,217,135,.5);background:rgba(10,4,30,.4);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sgmShop .x svg{width:18px;height:18px;stroke:#f6d987;stroke-width:2.4;stroke-linecap:round;fill:none}
+.sgmShop .x:focus-visible{outline:3px solid #fff7d6;outline-offset:2px}
+.sgmShop .wal{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 12px;padding:10px;border-radius:14px;background:rgba(6,2,20,.35);border:1px solid rgba(246,217,135,.18)}
+.sgmShop .wal .arrow svg{width:20px;height:20px;stroke:#e2b65a;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sgmShop .packs{display:flex;flex-direction:column;gap:9px}
+.sgmPack{position:relative;font:inherit;display:grid;grid-template-columns:70px 1fr auto;grid-template-rows:auto auto;gap:1px 12px;align-items:center;text-align:left;padding:11px 12px;border-radius:15px;cursor:pointer;color:#f4e7c4;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#2d1a5c;border:1px solid rgba(246,217,135,.38);box-shadow:0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s,box-shadow .16s}
+.sgmPack.hot{border-color:rgba(246,217,135,.7);background:linear-gradient(180deg,rgba(255,226,140,.12),rgba(255,226,140,.02)),#331d66}
+.sgmPack:hover:not([disabled]),.sgmPack:focus-visible{transform:translateY(-2px);border-color:#f6d987;box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 0 1px rgba(246,217,135,.35)}
+.sgmPack:focus-visible{outline:3px solid #fff7d6;outline-offset:2px}
+.sgmPack:active:not([disabled]){transform:translateY(0) scale(.99)}
+.sgmPack[disabled]{opacity:.42;cursor:default}
+.sgmPack .tg{position:absolute;right:12px;top:-9px;padding:2px 9px 3px;border-radius:999px;font-size:.7rem;font-weight:700;color:#fff;background:linear-gradient(180deg,#ff5f86,#c81e46);border:1px solid #7a0a24;box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.sgmPack .pi{grid-row:1/span 2;position:relative;height:56px;border-radius:13px;background:radial-gradient(circle at 50% 35%,#5a3a96,#22113f);box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 0 0 1px rgba(246,217,135,.3)}
+.sgmPack .pi i{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + (var(--q) - .5) * 13px),calc(-50% - var(--q) * 5px));z-index:calc(3 - var(--q))}
+.sgmPack .pi .sgi.big{width:36px;height:36px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.sgmPack .pn{font-size:.95rem;color:#fff6dc}
+.sgmPack .pn b{font-family:"Cinzel",Georgia,serif;font-size:1.08rem;font-variant-numeric:tabular-nums}
+.sgmPack .pd{grid-column:2;font-size:.78rem;color:#cdbb92;font-variant-numeric:tabular-nums}
+.sgmPack .pc{grid-column:3;grid-row:1/span 2;display:inline-flex;align-items:center;gap:5px;padding:7px 13px 7px 9px;border-radius:999px;background:linear-gradient(180deg,#fff3c4,#e8bf5c 55%,#c48e2a);color:#2a1606;border:1px solid #8a5a10;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.sgmPack .pc .sgi{width:18px;height:18px}
+.sgmPack .pc b{font-family:"Cinzel",Georgia,serif;font-size:1rem;font-variant-numeric:tabular-nums}
+.sgmShop .ds{margin:12px 2px 0;font-size:.74rem;line-height:1.6;color:#a99d80}
+.sgmShop .bt{display:flex;gap:10px;margin-top:12px}
+.sgmShop .bt .cta{flex:1;margin:0}
+@media (max-width:640px){.sgbHead{flex-wrap:wrap;row-gap:6px}.sgbHead h2{font-size:1.1rem}.sgbBag{flex-basis:100%;justify-content:flex-end}.sgmStars{font-size:.85rem}.sgbCur{font-size:.82rem}.sgmPack{grid-template-columns:62px 1fr auto}}
+@media (prefers-reduced-motion:reduce){.sgmN.now::before,.sgmPin{animation:none}.sgmCard,.sgmShop{animation:none}}
 @media (max-width:520px){.stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stg{padding:9px;min-height:0}.stg .r{font-size:.7rem}.stg .t{font-size:.86rem}} /* 휴대폰: 두 줄 카드(2026-11-23) */
 .stg .r{font-size:.75rem;color:var(--muted);line-height:1.45}
 .stg .s{font-size:1rem;letter-spacing:2px;color:var(--gold);margin-top:auto}
@@ -2314,10 +2372,11 @@ body.rush .hero .avw .cape,.avw.victory .cape,.avw.flap .cape{animation:capeFlap
 
 <!-- G-1. 스테이지 선택 -->
 <div class="overlay" id="ovStages"><div class="sgBook" role="dialog" aria-labelledby="sgmTitle">
-  <div class="sgbHead"><h2 id="sgmTitle">싱글 모드</h2><span class="sgmStars" id="sgmStars"></span></div>
+  <div class="sgbHead"><h2 id="sgmTitle">싱글 모드</h2><span class="sgmStars" id="sgmStars"></span><span class="sgbBag"><span class="sgbCur" id="sgbGem" title="젬"></span><span class="sgbCur" id="sgbMb" title="보석 대리석"></span><button class="sgbShopBtn" id="sgbShopBtn" type="button">상점</button></span></div>
   <div class="sgbCover"><div class="sgbPages" id="stages" tabindex="-1"></div><button class="sgbArr prev" id="sgbPrev" type="button" aria-label="앞 장"></button><button class="sgbArr next" id="sgbNext" type="button" aria-label="다음 장"></button><div class="sgbTabs" id="sgbTabs"></div></div>
   <div class="sgbFoot"><button class="cta ghost" id="stagesBack">나가기</button><span class="sgbNo" id="sgbNo"></span></div>
   <div class="sgmCard" id="sgmCard" hidden></div>
+  <div class="sgmShop" id="sgmShop" role="dialog" aria-labelledby="sgmShopT" hidden></div>
 </div></div>
 
 <div class="overlay" id="ovCodex"><div class="modal wide"><h2 id="cxTitle">도감</h2><p class="sub" id="cxSub">성에 쓰이는 스물한 가지 보석</p>
@@ -2605,11 +2664,12 @@ const WK_NAMES={miner:'보석을 캐는 일꾼',carrier:'보석을 나르는 일
 const ITEM_IDS=['swap','chisel','rowPurge'],ITEM_NAMES={swap:'블록 바꾸기',chisel:'3옥(깨기)',rowPurge:'가로줄 정화'}; // 숫자키 1·2·3 (사용자 2026-11-04)
 const ITEM_DESC={swap:'지금 내려오는 블록을 다른 블록으로',chisel:'보석 3개를 눌러 깨기',rowPurge:'고른 가로줄 하나를 지웁니다'};
 // 저장(기기 안에만). 잼과 일꾼 고용은 판마다 새로 시작하므로 저장하지 않는다
-const eco={version:ECON_VER,adamas:0,xp:0,rescued:0,gold:0,marble:0,life:5,lifeAt:0,ether:0,charXp:{},village:{},owned:[],equip:{},unlock:{},upg:{startGem:0,gemRate:0},daily:{date:'',plays:0,done:false}}; // xp: 경험치(2026-11-10, 기기에 저장 — 레벨은 모든 모드에서 쌓인다)
+const eco={version:ECON_VER,sgem:0,smarble:0,adamas:0,xp:0,rescued:0,gold:0,marble:0,life:5,lifeAt:0,ether:0,charXp:{},village:{},owned:[],equip:{},unlock:{},upg:{startGem:0,gemRate:0},daily:{date:'',plays:0,done:false}}; // xp: 경험치(2026-11-10, 기기에 저장 — 레벨은 모든 모드에서 쌓인다)
 const LIFE=Object.assign({max:5,refillMs:3600000},EC&&EC.life||{}),GOLD=Object.assign({daily:{defense:70,other:30}},EC&&EC.gold||{}); /* 2026-11-22: 기록 불러오기보다 먼저(전에는 아래에 있어 불러오기가 생명에서 멈추고 장비·잠금·강화·일일 미션·대리석·영지가 매번 처음 값이었음) */
 try{const o=JSON.parse(localStorage.getItem(ECON_KEY)||'null');
   if(o&&typeof o==='object'){ // version 1. 버전이 올라가면 여기서 옮긴다
-    eco.adamas=Math.max(0,Math.floor(+o.adamas||0));eco.xp=Math.max(0,Math.floor(+o.xp||0));eco.rescued=Math.max(0,Math.floor(+o.rescued||0));eco.gold=Math.max(0,Math.floor(+o.gold||0));eco.ether=Math.max(0,Math.floor(+o.ether||0));eco.village=(o.village&&typeof o.village==='object')?o.village:{};eco.rpg=(o.rpg&&typeof o.rpg==='object')?o.rpg:{};eco.charXp=(o.charXp&&typeof o.charXp==='object')?Object.fromEntries(Object.entries(o.charXp).map(([k,v])=>[k,Math.max(0,Math.floor(+v||0))])):{};eco.life=o.life==null?LIFE.max:Math.max(0,Math.min(LIFE.max,Math.floor(+o.life)));eco.lifeAt=Math.max(0,+o.lifeAt||0);eco.marble=Math.max(0,Math.floor(+o.marble||0));{const d=o.defense||o.story;if(d&&typeof d==='object')eco.defense=d;} /* 2026-11-22: 보석 대리석·디펜스 영지는 저장만 되고 다시 불러오지 않던 버그 고침, 옛 이름 story → defense */ // rescued: 디펜스 모드에서 구출한 일꾼(2026-11-11, 용도는 나중에) // 경험치(2026-11-10)
+    eco.sgem=Math.max(0,Math.floor(+o.sgem||0));eco.smarble=Math.max(0,Math.floor(+o.smarble||0)); /* 싱글 전용 젬·보석 대리석(2026-11-26) */
+    eco.adamas=Math.max(0,Math.floor(+o.adamas||0));eco.xp=Math.max(0,Math.floor(+o.xp||0));eco.rescued=Math.max(0,Math.floor(+o.rescued||0));eco.gold=Math.max(0,Math.floor(+o.gold||0));eco.ether=Math.max(0,Math.floor(+o.ether||0));eco.village=(o.village&&typeof o.village==='object')?o.village:{};eco.rpg=(o.rpg&&typeof o.rpg==='object')?o.rpg:{};eco.charXp=(o.charXp&&typeof o.charXp==='object')?Object.fromEntries(Object.entries(o.charXp).map(([k,v])=>[k,Math.max(0,Math.floor(+v||0))])):{};eco.life=o.life==null?LIFE.max:Math.max(0,Math.min(LIFE.max,Math.floor(+o.life)));eco.lifeAt=Math.max(0,+o.lifeAt||0);/* 옛 보석 대리석(벽돌로 모으던 것)은 없앰(사용자 2026-11-26) — 불러오지 않는다 */{const d=o.defense||o.story;if(d&&typeof d==='object')eco.defense=d;} /* 2026-11-22: 보석 대리석·디펜스 영지는 저장만 되고 다시 불러오지 않던 버그 고침, 옛 이름 story → defense */ // rescued: 디펜스 모드에서 구출한 일꾼(2026-11-11, 용도는 나중에) // 경험치(2026-11-10)
     if(Array.isArray(o.owned))eco.owned=o.owned.filter(id=>GEAR[id]&&GEAR[id].tier!=='legend');
     if(o.equip&&typeof o.equip==='object')GEAR_SLOTS.forEach(s=>{const id=o.equip[s];if(id&&GEAR[id]&&GEAR[id].slot===s&&eco.owned.includes(id))eco.equip[s]=id;});
     if(o.unlock&&typeof o.unlock==='object')WK_IDS.forEach(k=>{if(o.unlock[k]===true)eco.unlock[k]=true;});
@@ -4197,6 +4257,7 @@ function startGame(kind,opt={}){
   }else if(kind==='single'){
     const st=STAGES[opt.stage];G.stage=opt.stage;const pal=makePal3D(st.cfg,st.palName||st.name);G.pals=[pal];G.limit=st.limit*1000;G.target=st.target;G.riseWarn=false; // 싱글 60(2026-11-10): 궁전은 안 짓는다, 목표 점수·5분
     G.me=mk({name:'나',char:myChar,team:0,palace:pal,cfg:{gems:st.gems,specials:specialsFor(opt.stage),distinct:st.distinct}});G.boards=[G.me];prefillRows(G.me,st.rows,st.gems);
+    G.smb=Math.max(0,Math.floor(opt.marble||0));if(G.smb)G.me.score=G.smb*SSHOP.score; /* 싱글 보석 대리석: 1개 = 시작 점수 +100 */
   }else if(kind==='vs'){vsBuild(opt.vs,mk);
   }else{
     const team=kind==='team',lv=opt.level||3,ac=aiChars(seed,3);
@@ -4211,7 +4272,8 @@ function startGame(kind,opt={}){
   if(!(G.eco&&G.eco.rules&&G.eco.rules.auto))G.ais.forEach(a=>{a.b.crew=newCrew();}); // AI 석공도 깬 보석으로 잼을 모아 일꾼을 고용한다(이 화면이 돌리는 AI만)
   G.boards.forEach(b=>{if(!b.remote)b.spawn();});
   hideOverlays();setLobby(false);setupScene(G.pals[0]);setupGameUI();layout();syncWorkers3D();
-  if(kind==='single'){const st=STAGES[G.stage];banner(`STAGE ${G.stage+1} · ${st.band}`,`${st.palName}(${st.nation}) · 목표 ${st.target.toLocaleString('ko-KR')}점 · ${Math.round(st.rise)}초마다 바닥에서 보석이 올라옵니다`,2600);}
+  if(kind==='single'&&G.smb){singlePalSync(G.me,STAGES[G.stage].gems);(G.pals[0].queue||[]).forEach(q=>q.paid=1);} /* 대리석만큼 궁전이 먼저 올라간다(디펜스 대리석으로는 안 셈) */
+  if(kind==='single'){const st=STAGES[G.stage];banner(`STAGE ${G.stage+1} · ${st.band}`,`${st.palName}(${st.nation}) · 목표 ${st.target.toLocaleString('ko-KR')}점${G.smb?` · 보석 대리석 ${G.smb}개로 ${(G.smb*SSHOP.score).toLocaleString('ko-KR')}점에서 시작`:''} · ${Math.round(st.rise)}초마다 바닥에서 보석이 올라옵니다`,2600);}
   else if(kind==='practice'){} // 따라 하기: 보드 위 카드가 안내한다
   else if(kind==='vs')banner(`대결 모드 · ${VS_MODES[opt.vs.mode].name}`,'같은 블록 순서 · 궁전을 먼저 완공하세요',2600);
   else banner(kind==='team'?'2 : 2 팀전':'1 : 1 듀얼',`AI ${lvLabel(opt.level)} · 궁전을 먼저 완공하세요`,2400);
@@ -4233,6 +4295,13 @@ function placeBricks(p,t){
 const MB=Object.assign({perBrick:1,defenseStart:30,defenseWin:[10,20,30]},EC&&EC.marble||{});
 /* 보석 궁전 스킨(사용자 2026-11-22): 싱글 구간 마지막 단계(stages)를 깨면 Lv1~5 스킨 → 옥공 창고에서 디펜스 에테르 성 모습으로 고름. 얻은 것 = 싱글 기록(그 단계 별 1개 이상) + 나중에 살 것(eco.palSkinsBought).
    base = 스킨을 안 고를 때 모습: 'level'(성 레벨에 맞는 궁전 그림) · 'castle'(작은 옛 성 그림 castle1~4) */
+/* 싱글 젬·상점(사용자 2026-11-26): 젬은 싱글에서만 받고 싱글에서만 쓴다. 상점에서 젬으로 싱글 보석 대리석을 사고, 단계 시작 전에 써서 시작 점수를 얻는다(디펜스 대리석과 따로) */
+const SSHOP=Object.assign({gemClear:10,gemPerStar:5,gemFail:2,score:100,maxRatio:.5,packs:[{n:10,cost:10},{n:50,cost:45,tag:'10% 할인'},{n:100,cost:80,tag:'20% 할인'}]},EC&&EC.singleShop||{});
+let SGI_N=0;
+const sgemSvg=(c='sgi')=>{const k='sg'+(++SGI_N);return `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${k}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8dffc0"/><stop offset="1" stop-color="#11a356"/></linearGradient><linearGradient id="${k}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2be08a"/><stop offset="1" stop-color="#065c30"/></linearGradient></defs><path d="M6.4 3.2h11.2L22 9 12 21.4 2 9z" fill="url(#${k}b)" stroke="#043d20" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.4 3.2L9 9h6l2.6-5.8z" fill="url(#${k}a)"/><path d="M2 9h7l3 12.4z" fill="#0b7a40"/><path d="M22 9h-7l-3 12.4z" fill="#19c46c"/><path d="M9 9h6l-3 12.4z" fill="#22d97a"/><path d="M6.4 3.2L2 9h7zM17.6 3.2L22 9h-7z" fill="#3cf09a"/><path d="M7.6 4.4l1.6 3.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9"/><circle cx="18.4" cy="5" r="1" fill="#fff"/></svg>`;};
+const smbSvg=(c='sgi')=>{const k='sm'+(++SGI_N);return `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${k}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ddf6"/></linearGradient><linearGradient id="${k}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd2f0"/><stop offset="1" stop-color="#a99bcc"/></linearGradient><linearGradient id="${k}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6b8e6"/><stop offset="1" stop-color="#8676b4"/></linearGradient></defs><path d="M12 2.6l8.6 4.3L12 11.2 3.4 6.9z" fill="url(#${k}t)" stroke="#5c4c8c" stroke-width=".9" stroke-linejoin="round"/><path d="M3.4 6.9L12 11.2v10.2l-8.6-4.3z" fill="url(#${k}l)" stroke="#5c4c8c" stroke-width=".9" stroke-linejoin="round"/><path d="M20.6 6.9L12 11.2v10.2l8.6-4.3z" fill="url(#${k}r)" stroke="#5c4c8c" stroke-width=".9" stroke-linejoin="round"/><path d="M6 6.4c2 .4 3.4 1.6 5.6 1.4M5 11.6c1.4.9 2.2 2.6 4.4 3.4M14.4 16.4c1.6-1 2.6-2.6 4.6-3" fill="none" stroke="#d9a73a" stroke-width=".9" stroke-linecap="round"/><path d="M12 5.2l1.8.9-1.8.9-1.8-.9z" fill="#9b5de5" stroke="#4a1f86" stroke-width=".5"/></svg>`;};
+const SGEM_SVG=sgemSvg(),SMB_SVG=smbSvg();
+const smbMax=i=>Math.max(0,Math.floor(STAGES[i].target*SSHOP.maxRatio/SSHOP.score));
 const PSK=Object.assign({stages:[20,50,80,100,120],base:'level',lm:['cheomseong','dabotap','geunjeongjeon','hwaseong','hwangnyongsa']},EC&&EC.palaceSkin||{});
 /* 스킨 Lv1~5 = 세계 건물(사용자 2026-11-23: 첨성대 · 다보탑 · 경복궁 · 수원 화성 장안문 · 황룡사 9층 목탑) · 그림은 우리 3D 건물을 배경 없이 뽑은 Defense/parts/skin/skin-{k}.webp */
 /* 스킨 전송 연출(사용자 2026-11-23: '그냥 보내는 건 멋이 없다' → 결정): 싱글에서 얻으면 봉인된 보석이 차임과 함께 위로 날아가 디펜스로 '전송'(건물은 안 보임),
@@ -4253,7 +4322,7 @@ const pskName=k=>{const D=LANDMARKS.find(x=>x.id===PSK.lm[k-1]);return D?D.name:
 if(!save.sg120){save.sg120=1;const OLD=[10,25,40,50,60];try{OLD.forEach((no,j)=>{if((save.stars[no-1]||0)>0){eco.palSkinsBought=eco.palSkinsBought||[];if(!eco.palSkinsBought.includes(j+1))eco.palSkinsBought.push(j+1);}});saveEco();persist();}catch(e){}} /* 2026-11-26 120단계: 옛 스킨 단계에서 얻은 스킨은 그대로 */
 const pskOwned=k=>((save.stars||[])[PSK.stages[k-1]-1]||0)>0||(eco.palSkinsBought||[]).includes(k);
 const pskBand=k=>{const no=PSK.stages[k-1],b=(typeof SG!=='undefined'&&SG.bands||[]).find(x=>no>=x[0]&&no<=x[1]);return b?b[2]:'';};
-function marbleEarn(from){const E=G.eco;if(!E||!E.on||E.rules.practice||E.maxed||from!==G.me||!G.me||(G.kind==='single'&&G.state!=='play'))return; /* 싱글은 판이 끝난 뒤 마저 쌓이는 벽돌은 대리석에 안 넣는다(결과 창 숫자와 맞게) */E.marble=(E.marble||0)+MB.perBrick;eco.marble=(eco.marble||0)+MB.perBrick;if(E.marble%5===0)saveEco();renderMarble();}
+function marbleEarn(from){} /* 옛 보석 대리석(내 벽돌 1개 = 1, 2026-11-17)은 없앰(사용자 2026-11-26). 싱글 보석 대리석은 젬 상점의 eco.smarble */
 function renderMarble(){} // 판 중엔 대리석을 어디에도 안 보인다(사용자 2026-11-17). 결과 창과 스토리 모드 옥공 창고에서만
 /* ───────── 재화: 판 하나의 잼·일꾼·상점 상태와 정산 ───────── */
 function newRun(kind){
@@ -4359,7 +4428,8 @@ function settleRun(o={}){
   let eth=0;if(!E.rules||!E.rules.practice){const EM=Object.assign({single:{clear:0,perStar:0,fail:0},ai:{win:0,lose:0},vs:{win:0,lose:0},rank:{win:0,lose:0}},EC&&EC.etherMode||{});
     if(kind==='single')eth=o.clear?EM.single.clear+EM.single.perStar*(o.stars||0):EM.single.fail;else if(kind==='duel'||kind==='team')eth=won?EM.ai.win:EM.ai.lose;else if(kind==='vs'){const rk=!!(G.vs&&G.vs.ranked),M=rk?EM.rank:EM.vs;eth=(won&&!draw)?M.win:M.lose;}
     if(eth>0){eco.ether=(eco.ether||0)+eth;saveEco();}} /* 에테르 포인트는 스토리 모드에서만(사용자 2026-11-26) — 보드 모드(싱글·AI·대결·랭크)는 etherMode 0 */
-  return{list,total,xp,lv0,lv1,marble:E.rules&&E.rules.practice?null:(E.marble||0),maxed:!!E.maxed,ether:eth};
+  let sg=0;if(kind==='single'&&!(E.rules&&E.rules.practice)){sg=o.clear?SSHOP.gemClear+SSHOP.gemPerStar*(o.stars||0):SSHOP.gemFail;eco.sgem=(eco.sgem||0)+sg;saveEco();} /* 젬: 별 3개 단계를 다시 깨도 받는다 */
+  return{list,total,xp,lv0,lv1,marble:null,maxed:!!E.maxed,ether:eth,sgem:sg};
 }
 // 판을 끝까지 하지 않고 그만두면(다시 시작·모드 고르기) 남은 잼은 사라진다(판이 끝나도 사라진다)
 function abandonRun(){const E=G.eco;if(!E||!E.on||E.settled)return;E.settled=true;if(E.gem>0&&!E.rules.practice&&EC.gem.refundAdamas>0)toast(`판을 그만둬서 남은 잼 ${E.gem}개는 아다마스로 바뀌지 않았습니다`,2600);E.gem=0;openShop(false);}
@@ -4367,7 +4437,7 @@ function adaHTML(r){
   if(!r)return '';
   // 아다마스 상자 아래에 보석 대리석 상자(사용자 2026-11-17): 이번 판에 쌓은 벽돌 수 · 보유(스토리 모드 옥공 창고에서 확인)
   const mb=r.maxed?`<p class="note maxed">이 단계는 이미 <b>별 3개</b>를 받아 아다마스를 더 얻지 않습니다</p>`:''; // 보석 대리석 칸은 뺌(사용자 2026-11-23 "일단 없애줘" — 값은 기기에 계속 쌓여 디펜스가 쓴다)
-  const xp=(r.xp?`<div class="xpline">경험치 +${r.xp} · Lv ${r.lv1} · ${fmtN(eco.xp||0)} / ${fmtN(xpNeed(r.lv1+1))}${r.lv1>r.lv0?' · <b>레벨 업!</b>':''}</div>`:'')+(r.ether?`<div class="xpline">에테르 포인트 +${r.ether} · 보유 ${fmtN(eco.ether||0)} <small>(캐릭터 레벨 · 마을 발판)</small></div>`:'');
+  const xp=(r.xp?`<div class="xpline">경험치 +${r.xp} · Lv ${r.lv1} · ${fmtN(eco.xp||0)} / ${fmtN(xpNeed(r.lv1+1))}${r.lv1>r.lv0?' · <b>레벨 업!</b>':''}</div>`:'')+(r.sgem?`<div class="xpline sgline">${sgemSvg()}젬 +${r.sgem} · 보유 ${fmtN(eco.sgem||0)} <small>(스테이지 창 상점에서 보석 대리석)</small></div>`:'')+(r.ether?`<div class="xpline">에테르 포인트 +${r.ether} · 보유 ${fmtN(eco.ether||0)} <small>(캐릭터 레벨 · 마을 발판)</small></div>`:'');
   if(!r.list.length)return `<div class="adalist slim"><div class="tot"><span><span class="adai"></span>아다마스 · 보유 ${fmtN(eco.adamas)}</span><b>+0</b></div></div>`+mb+xp; // 얻은 게 없으면 한 줄(사용자 2026-11-04 "글자가 너무 많다")
   const rows=r.list.map(([k,v])=>`<div><span>${k}</span><b>+${fmtN(v)}</b></div>`).join('');
   return `<div class="adalist"><h4><span class="adai"></span>아다마스</h4>${rows}<div class="tot"><span>합계 · 보유 ${fmtN(eco.adamas)}</span><b>+${fmtN(r.total)}</b></div></div>`+mb+xp;
@@ -7819,27 +7889,48 @@ function openStages(){const N=STAGES.length;closeSgmCard();
   const tot=(save.stars||[]).slice(0,N).reduce((a,b)=>a+(b||0),0);$('sgmStars').innerHTML=`${SGM_STAR(true)}<span>${tot} / ${N*3}</span>`;
   $('sgbTabs').innerHTML=SG.bands.map(([a,,nm])=>`<button class="sgbTab" type="button" data-b="${nm}" data-p="${Math.floor((a-1)/SGB.per)}" style="background:${SGB.tab[nm]||'#7a5a20'}" aria-label="${nm} ${a}단계부터">${a}</button>`).join('');
   $('sgbTabs').querySelectorAll('.sgbTab').forEach(t=>t.onclick=()=>{const np=+t.dataset.p;if(np===sgbPg||(sgbWide&&np-np%2===sgbPg))return;const d=np>sgbPg?1:-1;closeSgmCard();sgbPg=np;sgbRender(d);});
+  sgbBag();$('sgbShopBtn').onclick=e=>{e.stopPropagation();openSgmShop(null);};
   $('sgbPrev').innerHTML=SGB_ARR(0);$('sgbNext').innerHTML=SGB_ARR(1);$('sgbPrev').onclick=()=>sgbTurn(-1);$('sgbNext').onclick=()=>sgbTurn(1);
   const cur=Math.max(0,Math.min(N-1,(save.unlocked||1)-1));sgbPg=Math.floor(cur/SGB.per);sgbRender(0);sgmW=$('stages').clientWidth;$('stages').onclick=closeSgmCard;
 }
 {const el=()=>$('stages');let sx=null,sy=0;
   addEventListener('pointerdown',e=>{if(!$('ovStages').classList.contains('show')||!el().contains(e.target))return;sx=e.clientX;sy=e.clientY;},true);
   addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.4)sgbTurn(dx<0?1:-1);},true);
-  addEventListener('keydown',e=>{if(!$('ovStages').classList.contains('show')||!$('sgmCard').hidden)return;if(e.key==='ArrowRight'){sgbTurn(1);e.preventDefault();}else if(e.key==='ArrowLeft'){sgbTurn(-1);e.preventDefault();}});}
+  addEventListener('keydown',e=>{if(!$('ovStages').classList.contains('show')||!$('sgmCard').hidden||!$('sgmShop').hidden)return;if(e.key==='ArrowRight'){sgbTurn(1);e.preventDefault();}else if(e.key==='ArrowLeft'){sgbTurn(-1);e.preventDefault();}});}
 function openSgmCard(i){const s=STAGES[i],c=$('sgmCard'),open=sgmOpen(i),gl=open&&!ACC.user&&i>=GUEST.singleStages,st=(save.stars||[])[i]||0;
   c.innerHTML=`<div class="sgmPh"><img class="im" alt=""><small class="cr"></small></div><div class="k">STAGE ${i+1} · ${s.band}</div><div class="t"></div><div class="r"></div><div class="gl">목표 ${s.target.toLocaleString('ko-KR')}점 · 보석 ${s.gems.length}종</div>${open?`<div class="rs">${[0,1,2].map(k=>SGM_STAR(k<st,k<st?'':'dk')).join('')}</div>`:''}
    ${!open?'<div class="msg">앞 단계를 깨면 열려요</div>':gl?'<div class="msg">가입하면 이어서 할 수 있어요</div>':''}
+   ${open&&!gl?`<div class="smb"><span class="lb">${smbSvg()}보석 대리석</span><button type="button" class="st" id="smbM" aria-label="하나 덜">−</button><b id="smbN">0</b><button type="button" class="st" id="smbP" aria-label="하나 더">+</button><button type="button" class="mx" id="smbX">최대</button><span class="res" id="smbR"></span></div>`:''}
    <div class="bt"><button class="cta" type="button" id="sgmGo"${open?'':' disabled'}>${gl?'가입하고 시작':'시작'}</button><button class="cta ghost" type="button" id="sgmX">닫기</button></div>`;
   c.querySelector('.t').textContent=s.palName;c.querySelector('.r').textContent=s.nation||'';
   /* 카드 그림 = 실제 건물 사진(사용자 2026-11-26, 위키미디어 공용 자유 이용 사진 · 작가·이용 허락 표시). 사진이 없으면 3D 그림 */
   const im=c.querySelector('.im'),cr=c.querySelector('.cr'),id=s.cfg&&s.cfg.id,thumb=()=>{im.classList.add('d3');cr.textContent='';if(LM_THUMB[i])im.src=LM_THUMB[i];else if(typeof THREE!=='undefined'){try{LM_THUMB[i]=lmThumb(i);im.src=LM_THUMB[i];}catch(e){}}};
   im.alt=s.palName;im.onerror=thumb;im.src=`gcc-asset/landmark/${id}.webp`;
   sgmCredits().then(C=>{const k=C&&C[id];if(k&&!im.classList.contains('d3'))cr.textContent=`사진 ${k.artist} · ${k.license}`;});
-  c.querySelector('#sgmGo').onclick=()=>{closeSgmCard();startGame('single',{stage:i});};c.querySelector('#sgmX').onclick=closeSgmCard;
+  let use=0;const cap=()=>Math.min(eco.smarble||0,smbMax(i)),draw=()=>{const n=c.querySelector('#smbN');if(!n)return;use=Math.max(0,Math.min(use,cap()));n.textContent=use;
+    c.querySelector('#smbR').innerHTML=(eco.smarble||0)<=0?'<button type="button" class="lk" id="smbShop">상점에서 사기</button>':use?`${(use*SSHOP.score).toLocaleString('ko-KR')}점에서 시작 · 남음 ${eco.smarble-use}`:`보유 ${eco.smarble} · 최대 ${smbMax(i)}개`;
+    c.querySelector('#smbM').disabled=use<=0;c.querySelector('#smbP').disabled=use>=cap();c.querySelector('#smbX').disabled=use>=cap();const sh=c.querySelector('#smbShop');if(sh)sh.onclick=e=>{e.stopPropagation();openSgmShop(i);};};
+  if(c.querySelector('#smbN')){c.querySelector('#smbM').onclick=()=>{use--;draw();};c.querySelector('#smbP').onclick=()=>{use++;draw();};c.querySelector('#smbX').onclick=()=>{use=cap();draw();};draw();}
+  c.querySelector('#sgmGo').onclick=()=>{const m=Math.max(0,Math.min(use,cap()));if(m){eco.smarble-=m;saveEco();}closeSgmCard();startGame('single',{stage:i,marble:m});};c.querySelector('#sgmX').onclick=closeSgmCard;
   c.hidden=false;c.querySelector('#sgmGo').focus({preventScroll:true});}
+function sgbBag(){const g=$('sgbGem'),m=$('sgbMb');if(!g)return;g.innerHTML=`${sgemSvg()}<span>${fmtN(eco.sgem||0)}</span>`;m.innerHTML=`${smbSvg()}<span>${fmtN(eco.smarble||0)}</span>`;}
+function openSgmShop(back){const c=$('sgmShop');closeSgmCard();const G0=eco.sgem||0;
+  const row=pk=>{const ok=G0>=pk.cost,stack=Math.min(3,1+Math.floor(pk.n/40));return `<button type="button" class="sgmPack${pk.tag?' hot':''}" data-n="${pk.n}" data-c="${pk.cost}"${ok?'':' disabled'}>
+     ${pk.tag?`<span class="tg">${pk.tag}</span>`:''}<span class="pi">${Array.from({length:stack},(_,q)=>`<i style="--q:${q}">${smbSvg('sgi big')}</i>`).join('')}</span>
+     <span class="pn">보석 대리석 <b>${pk.n}</b>개</span><span class="pd">시작 점수 +${(pk.n*SSHOP.score).toLocaleString('ko-KR')}</span>
+     <span class="pc">${sgemSvg()}<b>${fmtN(pk.cost)}</b></span></button>`;};
+  c.innerHTML=`<div class="hd"><span class="crest">${smbSvg('sgi crestI')}</span><div class="tt"><h3 id="sgmShopT">보석 상점</h3><p>보석 대리석으로 높은 점수에서 시작해요</p></div><button type="button" class="x" id="sgmShopX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+   <div class="wal"><span class="sgbCur big">${sgemSvg()}<span>${fmtN(G0)}</span></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="sgbCur big">${smbSvg()}<span>${fmtN(eco.smarble||0)}</span></span></div>
+   <div class="packs">${SSHOP.packs.map(row).join('')}</div>
+   <p class="ds">대리석 1개 = 시작 점수 +${SSHOP.score} · 단계 카드에서 쓸 개수를 골라요(목표 점수의 절반까지)<br>젬은 싱글 판을 깨면 받아요 · 클리어 ${SSHOP.gemClear} + 별 1개당 ${SSHOP.gemPerStar}</p>
+   ${back!=null?'<div class="bt"><button class="cta" type="button" id="sgmShopBack">단계로 돌아가기</button></div>':''}`;
+  c.querySelectorAll('.sgmPack').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=+b.dataset.n,cost=+b.dataset.c;if((eco.sgem||0)<cost)return;eco.sgem-=cost;eco.smarble=(eco.smarble||0)+n;saveEco();sgbBag();try{Sound.chime&&Sound.chime();}catch(_){}toast(`보석 대리석 +${n}`,1400);openSgmShop(back);});
+  c.querySelector('#sgmShopX').onclick=closeSgmShop;const bb=c.querySelector('#sgmShopBack');if(bb)bb.onclick=()=>{closeSgmShop();openSgmCard(back);};
+  c.onclick=e=>e.stopPropagation();c.hidden=false;(c.querySelector('.sgmPack:not([disabled])')||c.querySelector('#sgmShopX')).focus({preventScroll:true});}
+function closeSgmShop(){const c=$('sgmShop');if(c)c.hidden=true;}
 let SGM_CR=null;function sgmCredits(){return SGM_CR||(SGM_CR=fetch('gcc-asset/landmark/credits.json').then(r=>r.ok?r.json():{}).catch(()=>({}))); }
-function closeSgmCard(){const c=$('sgmCard');if(c)c.hidden=true;}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sgmCard')&&!$('sgmCard').hidden){closeSgmCard();e.stopPropagation();}},true);
+function closeSgmCard(){const c=$('sgmCard');if(c)c.hidden=true;closeSgmShop();sgbBag();}
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('sgmShop')&&!$('sgmShop').hidden){closeSgmShop();e.stopPropagation();}else if($('sgmCard')&&!$('sgmCard').hidden){closeSgmCard();e.stopPropagation();}},true);
 {let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const el=$('stages');if($('ovStages').classList.contains('show')&&el&&Math.abs(el.clientWidth-sgmW)>8){sgmW=el.clientWidth;closeSgmCard();sgbRender(0);}},200);});}
 $('stagesBack').onclick=openMenu;
 
@@ -8025,7 +8116,7 @@ function vgCurrent(){const pads=vgPads();for(let k=0;k<pads.length;k++)if(vgOpen
 function vgFeed(ri,pi,amt){const pads=vgPads(),k=pads.findIndex(q=>q.ri===ri&&q.pi===pi);if(k<0||!vgOpen(k))return 0;const n=vgNeed(),st=vgSt(),was=vgP(k);amt=Math.min(amt,eco.ether||0,n*2-was);if(amt<=0)return 0;
   eco.ether-=amt;st.pts[k]=was+amt;const now=st.pts[k],r=pads[k].r;let msgT='';
   if(was<=n&&now>n){if(k+1<pads.length&&!st.pts[k+1])st.pts[k+1]=1;msgT=`발판이 파랑으로 바뀌었습니다`+(k+1<pads.length?' · 다음 발판이 갈색 1로 열렸습니다':'');} // 갈색 20 → 파랑, 다음 발판 갈색 1
-  if(now>=n*2){const g=VG.padGold||0,mbp=VG.padMarble||0;if(g)addGold(g);if(mbp)eco.marble=(eco.marble||0)+mbp;msgT=`발판을 파랑 20까지 채웠습니다 · 에테르의 마정석이 떠올랐습니다`+(g?` · 금화 +${g}`:'')+(mbp?` · 보석 대리석 +${mbp}`:'');
+  if(now>=n*2){const g=VG.padGold||0,mbp=VG.padMarble||0;if(g)addGold(g);msgT=`발판을 파랑 20까지 채웠습니다 · 에테르의 마정석이 떠올랐습니다`+(g?` · 금화 +${g}`:'')+(mbp?` · 보석 대리석 +${mbp}`:'');
     if(r.milestone&&vgRouteDone(r)&&!st['m_'+r.id]){st['m_'+r.id]=true;msgT+=r.id==='blue'?` · ${r.milestone.name}이 세워졌습니다`:` · ${r.milestone.name}이 깨어났습니다`;}}
   saveEco();if(msgT)toast(msgT,2400);return amt;}
 function vgRender(){const box=$('mapPads');if(!box)return;const k0=$('mapImg').dataset.k;if(k0!=='village'||!VG.routes.length){box.hidden=true;$('vgPop').hidden=true;return;}
@@ -8192,7 +8283,7 @@ function vlUse(){const k=vlSel,n=vlN();if(k<0||vlFull(k)||(eco.ether||0)<=0||!vl
   eco.ether-=1;st.p[k]=now;let keep=true;
   if(was<VLC.openAt&&now>=VLC.openAt&&VL_PADS[k].hid==null&&k+1<17&&vlP(k+1)===0){vlToast(`발판 ${k+2} 열림 · 에테르의 빛이 이어졌어요`);vlSel=k+1;keep=false;setTimeout(()=>vlGlide(k+1),60);}
   if(was<=n&&now>n){vlToast('파란 발판 해금! 에테르의 길',true);vlBurst(k);}
-  if(now>=n*2){const g=VLC.padGold||0,m=VLC.padMarble||0;if(g)addGold(g);if(m)eco.marble=(eco.marble||0)+m;const mg=vlMg();
+  if(now>=n*2){const g=VLC.padGold||0,m=VLC.padMarble||0;if(g)addGold(g);const mg=vlMg(); /* 발판 보상의 옛 보석 대리석은 없앰(2026-11-26) */
     vlToast(`에테르의 마공석 · 별 ${mg} / 19${g?` · 금화 +${g}`:''}${m?` · 대리석 +${m}`:''}`,true);
     const b=$('vlPads').querySelector(`.vlPad[data-k="${k}"]`);if(b){b.classList.add('rise');setTimeout(()=>b.classList.remove('rise'),1800);}
     setTimeout(()=>{const s=$('vlStars').children[mg-1];if(s){s.classList.add('new');setTimeout(()=>s.classList.remove('new'),2600);}},900);

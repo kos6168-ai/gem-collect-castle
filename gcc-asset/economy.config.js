@@ -214,6 +214,8 @@ window.GTC_ECON = {
   // 옥공 창고에서 디펜스 모드 에테르 성 모습으로 고른다(모습만, 능력 그대로). base = 스킨을 안 고를 때: 'level' 성 레벨에 맞는 궁전 그림 · 'castle' 작은 옛 성 그림
   palaceSkin: { stages: [20, 50, 80, 100, 120], base: 'level', lm: ['cheomseong', 'dabotap', 'geunjeongjeon', 'hwaseong', 'hwangnyongsa'] /* 2026-11-23 사용자: 스킨 Lv1~5 = 첨성대·다보탑·경복궁·수원 화성 장안문·황룡사 9층 목탑 */ },
   // 에테르 포인트(사용자 2026-11-17): 어느 모드든 판이 끝나면 받는다(따라 하기 제외). 캐릭터 레벨(리온·아델·브란·세나)과 마을 발판 숫자를 올리는 데 쓴다. 스토리 성공은 story.reward.ether
+  // 싱글 젬·상점(사용자 2026-11-26): 젬은 싱글에서만 받고 싱글에서만 쓴다. gemClear + 별 × gemPerStar(별 3개 단계를 다시 깨도), 실패 gemFail. 상점에서 묶음(packs)으로 사고, 쓰면 시작 점수 +score(목표 × maxRatio까지). packs = 상점 묶음
+  singleShop: { gemClear: 10, gemPerStar: 5, gemFail: 2, score: 100, maxRatio: 0.5, packs: [{ n: 10, cost: 10 }, { n: 50, cost: 45, tag: '10% 할인' }, { n: 100, cost: 80, tag: '20% 할인' }] },   // packs: n개를 젬 cost에(대량 할인)
   etherMode: { single: { clear: 0, perStar: 0, fail: 0 }, ai: { win: 0, lose: 0 }, vs: { win: 0, lose: 0 }, rank: { win: 0, lose: 0 } },   // 2026-11-26 사용자: 에테르 포인트는 스토리 모드에서만 — 보드 모드는 모두 0(옛 값 싱글 5+별×2 · AI/대결 8/3 · 랭크 10/4)
   // 캐릭터 레벨(2026-11-13): 에테르 포인트를 경험치로 넣는다. 레벨 n에 필요한 누적 = curve×n×(n−1). 능력치는 레벨마다 더해지는 비율, 장비 칸은 레벨에 열린다
   character: { curve: 10, max: 30, stat: { atk: 0.04, spd: 0.02, dodge: 0.01, def: 0.03 },
@@ -224,7 +226,7 @@ window.GTC_ECON = {
   // 마을 지도 · 보석의 성채(2026-11-26 사용자): 발판 19개(보이는 17 + 숨은 2). 발판 하나 = 갈색 1~perPad → 파랑 1~perPad, 에테르 1 = +1.
   // openAt = 발판이 이 숫자가 되면 다음 번호 발판이 열림. 파랑 perPad를 채우면 에테르의 마공석 + 보석 별자리 별 하나, padGold 금화 · padMarble 보석 대리석.
   // shield = 스토리 스테이지를 깼을 때 마을 지도 방패로 오는 에테르(별 1개 · 2개 · 3개). 스테이지마다 최대(마지막 값)까지 한 번만. hintStage = 처음 깨면 숨은 발판(18 · 19번)이 나타나는 스테이지
-  village: { perPad: 20, openAt: 5, padGold: 20, padMarble: 5, shield: [3, 5, 7], hintStage: [10, 18] },   // 2026-11-26 사용자: 스테이지 10(중간 보스 레드 오우거)을 깨면 숨은 발판 힌트
+  village: { perPad: 20, openAt: 5, padGold: 20, padMarble: 0,   /* 옛 보석 대리석 없앰(2026-11-26) */ shield: [3, 5, 7], hintStage: [10, 18] },   // 2026-11-26 사용자: 스테이지 10(중간 보스 레드 오우거)을 깨면 숨은 발판 힌트
   // 생명(2026-11-11 · 2026-11-22 사용자: 스토리 모드에서 질 때 깎임, 디펜스는 따로 defense 생명). 실패마다 −1, refillMs마다 +1(최대 max). 0이면 스토리 모드엔 들어가도 스테이지는 못 시작
   life: { max: 5, refillMs: 3600000 },
   // 금화 일일 미션(2026-11-11): 하루 한 번 디펜스 스테이지 플레이 70 · 다른 모드 한 판 30
