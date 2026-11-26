@@ -802,6 +802,11 @@ body.single60 #gShop,body.single60 #gStore,body.single60 #gStoreBox,body.single6
 .ttsbtn.off{color:var(--muted)}
 .ttsbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .rsena{margin:6px 0 14px}
+.rtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}.rtab{font:inherit;font-size:.86rem;font-weight:700;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);cursor:pointer;min-height:40px}@media (max-width:480px){.rtm{display:none}}
+.rtab.on{color:#2a1606;border-color:#8a5a10;background:linear-gradient(180deg,#fff3c4,#e8bf5c 55%,#c48e2a)}.rtab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rfig{width:min(100%,calc(44vh*16/9));margin:0 auto 10px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#1a1038;box-shadow:0 0 0 1px rgba(246,217,135,.45),0 6px 16px rgba(0,0,0,.25)}.rfig img{width:100%;height:100%;object-fit:cover;display:block}.rfig img.in{animation:rfigIn .45s cubic-bezier(.16,1,.3,1)}@keyframes rfigIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+#rsDots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;margin:0 3px;background:var(--lock);cursor:pointer}#rsDots button.c{background:var(--gold);transform:scale(1.25)}#rsDots button.d{background:var(--gold-soft,#c9a24a)}
+@media (prefers-reduced-motion:reduce){.rfig img.in{animation:none}}
 .rkm{position:relative}
 .rkm .ttsbtn{top:22px;right:22px}
 .rksena{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;margin:2px 0 12px}
@@ -6016,19 +6021,38 @@ const RULES_MODE={ai:'<li><b>AI</b>보다 먼저 궁전을 완공하면 승리 �
 const rulesFor=()=>{const k=G.kind;if(k==='single'||k==='practice'||!k||(G.state!=='play'&&G.state!=='paused'))return RULES_SINGLE;const m=k==='vs'?(G.vs&&G.vs.ranked?'rank':'vs'):'ai';return RULES_LIST.replace('</ol>',RULES_MODE[m]+'</ol>');};
 /* 규칙과 조작(사용자 2026-11-22): 번호 글 목록은 없애고 별지기 세나가 나와서 규칙을 말로(TTS) 설명 · 말하는 줄만 말풍선에 · 오른쪽 위 둥근 목소리 끄기·켜기 · 조작 그림 아래 '모든 조작은…' 글은 뺌 */
 const rulesLines=()=>{const d=document.createElement('div');d.innerHTML=rulesFor();return [...d.querySelectorAll('li')].map(li=>li.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);};
-const rulesHTML=()=>`<div class="narr rsena"><div class="narrav">${avwHTML('adel',{cls:'big'})}</div><div class="bubble" id="rsLine"></div><div class="narrdots" id="rsDots"></div></div>`+(coarse.matches?`<h4 class="tgh">조작</h4><p>휴대폰에는 아래 조작 버튼이 없습니다. 왼쪽 보드를 손가락으로 직접 만져서 조작합니다.</p>${TOUCH_CARDS}`:`<h4 class="tgh">조작</h4>`+KEY_CARDS); // 휴대폰: '조작키' 대신 '휴대폰 터치 조작'(모드 소개에서 옮김, 사용자 2026-11-10)
-const RULES_TITLE=()=>'규칙과 조작'; // 사용자 2026-11-10 밤: 글자가 길어 '규칙과 조작'으로(전부) · 아래 조작 칸은 모든 모드 공통
+/* 규칙과 조작 v2(사용자 2026-11-26): 모드 탭 4개(싱글 · 스토리 · 디펜스 · 대결) · 세나 목소리 하나 · 줄마다 그림(gcc-asset/rules/*.webp)이 목소리에 맞춰 바뀜.
+   규칙이 많이 바뀌어서 다 설명하지 않고 '게임을 어떻게 하는지'만 짧게(사용자) */
+const RULES2={
+  single:{n:'싱글',lines:[['single-1','블록을 옮기고 돌려서 쌓아요. 같은 보석 4개를 이으면 깨져요.'],['single-2','가로줄을 꽉 채우면 색이 달라도 그 줄이 깨져요.'],['single-3','목표 점수를 채우면 클리어, 보석이 천장에 닿으면 실패예요.'],['single-4','11단계부터 원석 같은 방해 조각이 섞여요. 조각이 낀 줄은 안 깨지니, 같은 조각 4개를 이어서 깨세요.']],ctl:'board'},
+  story:{n:'스토리',lines:[['story-1','리온, 아델, 브란, 세나 네 명이 함께 저절로 싸워요. 몬스터 웨이브를 모두 막으면 승리예요.'],['story-2','얼굴 버튼을 누르면 스킬, 위의 별이 차면 궁극기를 쓸 수 있어요.'],['story-3','체력이 모자라면 포션을 누르고 회복할 캐릭터를 눌러요. 지면 생명이 하나 줄어요.']],ctl:'story'},
+  defense:{n:'디펜스',lines:[['defense-1','마족이 길을 따라 에테르 성으로 와요. 열 번의 웨이브를 막으면 승리예요.'],['defense-2','건설 자리를 눌러 화살탑, 마법탑, 대포탑, 병영을 지어요. 마족을 쓰러뜨리면 금화가 생겨요.'],['defense-3','영웅은 지도를 누른 곳으로 가서 싸워요. 스킬과 궁극기 버튼도 써 보세요.'],['defense-4','준비가 되면 다음 웨이브를 불러요. 웨이브를 막을 때마다 카드 하나를 골라 강해져요.']],ctl:'defense'},
+  battle:{n:'대결',lines:[['battle-1','보석을 깨면 내 궁전이 올라가요. 상대보다 먼저 궁전을 완공하면 이겨요.'],['battle-2','보석을 연속 두 번 깨면 스킬이 나가서, 상대의 다음 블록에 조각이 섞여요.'],['battle-3','같은 보석을 다섯 번 깨면 궁극기가 차요. 별 버튼을 눌러 쓰세요.']],ctl:'board'}};
+const RULES2_KEYS=['single','story','defense','battle'];
+const CTL2={story:{touch:[['tap','얼굴 버튼 톡','그 캐릭터 스킬'],['tap','별 버튼 톡','궁극기(별이 차면)'],['two','포션 → 캐릭터','체력·마나 회복']],keys:[[['1','~','4'],'스킬'],[['Q','W','E','R'],'궁극기'],[['H'],'체력 포션'],[['M'],'마나 포션']]},
+  defense:{touch:[['tap','건설 자리 톡','짓기 · 강화'],['tap','지도 톡','영웅 이동'],['h','끌기 · 두 손가락','지도 둘러보기 · 확대'],['tap','다음 웨이브','오른쪽 아래 버튼']],keys:null}};
+const ctl2HTML=k=>{const C=RULES2[k].ctl;if(C==='board')return coarse.matches?`<h4 class="tgh">조작</h4>${TOUCH_CARDS}`:`<h4 class="tgh">조작</h4>`+KEY_CARDS;
+  const T=CTL2[C],touch=`<div class="tguide">${T.touch.map(([ic,b,t])=>`<div class="tg"><svg viewBox="0 0 48 48" aria-hidden="true">${TG_ICON[ic]}</svg><div><b>${b}</b><span>${t}</span></div></div>`).join('')}</div>`;
+  if(coarse.matches||!T.keys)return `<h4 class="tgh">조작</h4>${touch}`;
+  return `<h4 class="tgh">조작</h4><div class="tguide kguide">${T.keys.map(([ks,b])=>`<div class="tg"><span class="kcs" aria-hidden="true">${ks.map(k=>k==='~'?'<i>~</i>':`<kbd class="kc">${k}</kbd>`).join('')}</span><b>${b}</b></div>`).join('')}</div>`;};
+const rulesHTML=(k='single')=>`<div class="rtabs" role="tablist">${RULES2_KEYS.map(x=>`<button type="button" role="tab" class="rtab${x===k?' on':''}" data-m="${x}" aria-selected="${x===k}">${RULES2[x].n}<span class="rtm"> 모드</span></button>`).join('')}</div>
+  <figure class="rfig"><img id="rsImg" alt="" decoding="async"></figure><div class="narr rsena"><div class="narrav">${avwHTML('sena',{cls:'big'})}</div><div class="bubble" id="rsLine"></div><div class="narrdots" id="rsDots"></div></div><div id="rsCtl">${ctl2HTML(k)}</div>`;
+const rulesMode=()=>{if((typeof DR!=='undefined'&&DR.on)||(typeof DF!=='undefined'&&DF.on))return 'defense';if(document.querySelector('#ovAdv.show')||document.body.classList.contains('hubon'))return 'story';const k=G.kind;if((G.state==='play'||G.state==='paused')&&(k==='duel'||k==='team'||k==='vs'))return 'battle';return 'single';};
+const RULES_TITLE=()=>'규칙과 조작'; // 사용자 2026-11-10 밤: 글자가 길어 '규칙과 조작'으로(전부)
 const TTS_SVG=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="snd" d="M4 9h3.5L12 5v14l-4.5-4H4z"/>${on?'<path d="M15.5 9a4 4 0 0 1 0 6M18.2 6.5a7.5 7.5 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
 var rulesSt=null; // var: msg()가 먼저 불려도 안전
-function showRules(then){ttsStop();const stop=f=>()=>{rulesSt=null;ttsStop();f&&f();};
-  msg(RULES_TITLE(),'',rulesHTML(),then?[{label:'연습 시작',main:true,fn:stop(then)},{label:'나가기',fn:stop(openMenu)}]:[{label:'닫기',main:true,fn:stop(backFromRules)}]);
+function showRules(then,mode,back){ttsStop();const stop=f=>()=>{rulesSt=null;ttsStop();f&&f();};const k=mode||rulesMode();
+  msg(RULES_TITLE(),'',rulesHTML(k),then?[{label:'연습 시작',main:true,fn:stop(then)},{label:'나가기',fn:stop(openMenu)}]:[{label:'닫기',main:true,fn:stop(back||backFromRules)}]);
   const md=$('mBtns').parentElement;md.classList.add('rulesm');const b=document.createElement('button');b.type='button';b.id='rulesTts';b.className='ttsbtn';md.appendChild(b);
-  const paint=()=>{const on=!!save.settings.tts;b.classList.toggle('off',!on);b.innerHTML=TTS_SVG(on);b.setAttribute('aria-label',on?'아델 목소리 끄기':'아델 목소리 켜기');b.setAttribute('aria-pressed',String(on));};paint();
+  const paint=()=>{const on=!!save.settings.tts;b.classList.toggle('off',!on);b.innerHTML=TTS_SVG(on);b.setAttribute('aria-label',on?'세나 목소리 끄기':'세나 목소리 켜기');b.setAttribute('aria-pressed',String(on));};paint();
   b.onclick=()=>{setSet('tts',!save.settings.tts);paint();if(rulesSt){ttsStop();rulesSay(rulesSt.i);}};
-  rulesSt={lines:rulesLines(),i:0};$('rsDots').innerHTML=rulesSt.lines.map(()=>'<i></i>').join('');rulesSay(0);}
-function rulesSay(i){const S=rulesSt,el=$('rsLine');if(!S||!el||!el.isConnected){rulesSt=null;return;}S.i=i;const line=S.lines[i];
-  [...$('rsDots').children].forEach((d,j)=>d.className=j<i?'d':j===i?'c':'');narrType(line,'rsLine');
-  ttsSpeak(VOICE_TXT.adel.includes(voiceHash(line))?'adel':'sena',line,()=>{if(rulesSt!==S||S.i!==i)return; /* 아델 녹음이 없는 줄(새 규칙)은 세나 목소리(사용자 2026-11-26) */if(i<S.lines.length-1)setTimeout(()=>{if(rulesSt===S&&S.i===i)rulesSay(i+1);},500);});}
+  const go=m=>{ttsStop();rulesSt={mode:m,lines:RULES2[m].lines,i:0};$('mBody').querySelectorAll('.rtab').forEach(t=>{const on=t.dataset.m===m;t.classList.toggle('on',on);t.setAttribute('aria-selected',String(on));});
+    $('rsCtl').innerHTML=ctl2HTML(m);$('rsDots').innerHTML=rulesSt.lines.map((_,j)=>`<button type="button" aria-label="${j+1}번째"></button>`).join('');
+    [...$('rsDots').children].forEach((d,j)=>d.onclick=()=>{ttsStop();rulesSay(j);});rulesSt.lines.forEach(([im])=>{const x=new Image();x.src=`gcc-asset/rules/${im}.webp`;});rulesSay(0);};
+  $('mBody').querySelectorAll('.rtab').forEach(t=>t.onclick=()=>go(t.dataset.m));go(k);}
+function rulesSay(i){const S=rulesSt,el=$('rsLine');if(!S||!el||!el.isConnected){rulesSt=null;return;}S.i=i;const [im,line]=S.lines[i];
+  [...$('rsDots').children].forEach((d,j)=>d.className=j<i?'d':j===i?'c':'');const g=$('rsImg');if(g){g.classList.remove('in');void g.offsetWidth;g.src=`gcc-asset/rules/${im}.webp`;g.alt=line;g.classList.add('in');}narrType(line,'rsLine');
+  ttsSpeak('sena',line,()=>{if(rulesSt!==S||S.i!==i)return;if(i<S.lines.length-1)setTimeout(()=>{if(rulesSt===S&&S.i===i)rulesSay(i+1);},700);});} /* 목소리는 세나 하나로(사용자 2026-11-26) */
 function backFromRules(){if(G.state==='paused')pauseMenu();else openMenu();}
 function renderMeCard(){const c=CHARS[save.char];
   $('meCard').innerHTML=`${avwHTML(save.char)}<div class="tx"><b>${c.name}</b><i class="lvb">Lv ${myLevel()}</i></div><button class="cta ghost small" id="meChange">바꾸기</button>`;
@@ -6510,7 +6534,7 @@ function vsQuit(){ // 대결 중 나가기: 다른 화면에는 '연결 끊김'�
   const r=VS.fb,rid=VS.rid;abandonRun();if(r&&rid)r.set(P('games',rid,'p',VS.seat,'gone'),true).catch(()=>{});
   VS.ended=true;vsFinish(false);G.state='over';VS.ranked=false;openMenu();
 }
-function vsPauseMenu(){msg('대결 중','대결은 멈출 수 없습니다 · 다른 유저들은 계속 짓고 있습니다','',[{label:'계속하기',main:true},{label:RULES_TITLE(),fn:()=>msg(RULES_TITLE(),'',rulesHTML(),[{label:'닫기',main:true}])},{label:'대결 나가기',fn:vsQuit}]);}
+function vsPauseMenu(){msg('대결 중','대결은 멈출 수 없습니다 · 다른 유저들은 계속 짓고 있습니다','',[{label:'계속하기',main:true},{label:RULES_TITLE(),fn:()=>showRules(null,'battle',()=>{})},{label:'대결 나가기',fn:vsQuit}]);}
 // 화면
 function openVs(){if(!save.practiceDone){startWalk(openVs,'대결 모드로');return;}VS.ranked=false;/* 대결 모드는 친선: 게스트(익명)도 바로(사용자 2026-11-10) */if(VS.rid&&!VS.inGame){setLobby(true);showOverlay('ovVs');vsShow('room');return;}setLobby(true);showOverlay('ovVs');vsShow('lobby');}
 function vsMsg(t,err){if(VS.ranked&&!VS.rid&&$('ovRank').classList.contains('show')){rkMsg(t,err);return;}const e=$('vsMsg');e.textContent=t||'';e.classList.toggle('err',!!err);}
@@ -7716,7 +7740,7 @@ function openDefenseRun(){const S=drSave();hideOverlays();$('ovHub').classList.r
   const hardOK=S.runRegions>=DRC.regions.length,hard=hardOK&&!!S.hardOn,prog=hard?S.hardRegions:S.runRegions;
   const reg=DRC.regions.map((n,i)=>{const open=i<=prog,done=i<prog,bs=DRC.enemies[(DRC.regionDef[i]||{}).boss];return `<button type="button" class="drReg${done?' done':''}" data-r="${i}" ${open?'':'disabled'}><b>${i+1}. ${n}</b><small>${done?'되찾음':open?'도전':'앞 지역을 되찾으면'}</small>${open&&bs?`<small class="bs">보스 · ${bs.name}</small>`:''}</button>`;}).join('');
   msg('디펜스 모드','마족에게 빼앗긴 에르미온의 지역을 되찾는 단판 디펜스',`<p>정해진 길로 쳐들어오는 마족 군단을 <b>10웨이브</b> 막아 에테르 성을 지키세요. 마지막 웨이브에는 보스가 옵니다. 판이 끝나면 버틴 만큼 <b>룬보석</b>을 받습니다.</p>${hardOK?`<div class="drMode" role="group" aria-label="난이도"><button type="button" data-hard="0" class="${hard?'':'on'}">보통</button><button type="button" data-hard="1" class="${hard?'on':''}">어려움 · 룬보석 ×${DRC.hard.rune}</button></div>`:''}<div class="drRegs" id="drRegs">${reg}</div><p class="note">룬보석 ${fmtN(S.rune)} · 최고 기록 ${S.runBest}웨이브</p>`,
-    [{label:'룬보석 상점',fn:openRuneShop},{label:pskNewTag(),fn:()=>openWarehouse(openDefenseRun,true)},{label:'규칙과 조작',fn:()=>msg('규칙과 조작','디펜스 모드',RULES_DEFENSE_RUN(),[{label:'닫기',main:true,fn:openDefenseRun}])},{label:'나가기',fn:openMenu}]);
+    [{label:'룬보석 상점',fn:openRuneShop},{label:pskNewTag(),fn:()=>openWarehouse(openDefenseRun,true)},{label:'규칙과 조작',fn:()=>showRules(null,'defense',openDefenseRun)},{label:'나가기',fn:openMenu}]);
   $('mBody').querySelectorAll('[data-hard]').forEach(b=>b.onclick=()=>{S.hardOn=b.dataset.hard==='1';saveEco();openDefenseRun();});
   $('drRegs').querySelectorAll('.drReg').forEach(b=>b.onclick=()=>{DR.nextHard=hard;drPickHero(+b.dataset.r);});}
 function drPickHero(r){const ids=CHAR_IDS.filter(id=>DRC.heroes[id]);
@@ -7740,7 +7764,7 @@ const RULES_DEFENSE_RUN=()=>{const T=DRC.towers,U=DRC.units;return `<ol><li>마�
 $('drNext').onclick=drCallWave;$('drSpeed').onclick=()=>{DR.speed=DR.speed===2?1:2;drHud();};$('drPause').onclick=()=>{DR.paused=!DR.paused;DR.last=performance.now();drHud();};
 $('drSkill').onclick=()=>{if(DR.on&&!DR.paused&&drSkill(DR.hero)&&DR.tut)DR.tut.skill=true;};$('drUlt').onclick=()=>{if(DR.on&&!DR.paused)drUlt(DR.hero);};
 $('drGear').onclick=()=>{if(!DR.on||DR.done)return;DR.paused=true;const back=()=>{DR.paused=false;DR.last=performance.now();};
-  const open=()=>msg('설정',`${DRC.regions[DR.region]} · 웨이브 ${DR.wave}/${DRC.waves}`,'',[{label:'계속',main:true,fn:back},{label:'규칙과 조작',fn:()=>msg('규칙과 조작','디펜스 모드',RULES_DEFENSE_RUN(),[{label:'닫기',main:true,fn:open}])},{label:'나가기',fn:()=>{endDefenseRun();openDefenseRun();}}]);open();};
+  const open=()=>msg('설정',`${DRC.regions[DR.region]} · 웨이브 ${DR.wave}/${DRC.waves}`,'',[{label:'계속',main:true,fn:back},{label:'규칙과 조작',fn:()=>showRules(null,'defense',open)},{label:'나가기',fn:()=>{endDefenseRun();openDefenseRun();}}]);open();};
 
 /* ───────── 설정: 소리 · 화면 · 인터페이스 (사용자 2026-11-03) ───────── */
 // 해상도 배율: 그래픽 품질 높음 2(입장 화면 1.5) · 보통 1.5(1.25) · 낮음 1(1). 낮음은 그림자도 끈다
@@ -8707,7 +8731,7 @@ $('gPal').onclick=()=>{setSheet('');setPexp(true);};
 $('gShop').onclick=()=>{setSheet('');openShop(true);};
 $('gStore').onclick=()=>{const b=$('gStoreBox');b.hidden=!b.hidden;$('gStore').setAttribute('aria-expanded',String(!b.hidden));};
 $('gPause').onclick=()=>{setSheet('');togglePause();};
-$('gRules').onclick=()=>{setSheet('');if(G.kind==='vs'){stopAim();cancelAim(true);openShop(false);msg(RULES_TITLE(),'',rulesHTML(),[{label:'닫기',main:true}]);return;}if(G.state==='play'){G.state='paused';stopAim();cancelAim(true);openShop(false);}showRules();}; // 대결·랭크는 멈추지 않고 규칙만
+$('gRules').onclick=()=>{setSheet('');if(G.kind==='vs'){stopAim();cancelAim(true);openShop(false);showRules(null,'battle',()=>{});return;}if(G.state==='play'){G.state='paused';stopAim();cancelAim(true);openShop(false);}showRules();}; // 대결·랭크는 멈추지 않고 규칙만
 $('gExit').onclick=()=>{setSheet('');if(G.kind==='vs'){vsQuit();return;}abandonRun();G.state='over';openMenu();}; // 홈으로
 $('sFold').onclick=()=>{setUopen(false);document.body.classList.add('hudfold');layout();}; // 접으면 궁극기 창(같은 보석 5번)도 같이 접힌다(사용자 2026-11-11)
 $('sUnfold').onclick=()=>{document.body.classList.remove('hudfold');layout();};

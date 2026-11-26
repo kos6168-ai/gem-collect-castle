@@ -504,7 +504,7 @@ function loop(now){if(!S.on)return;S.raf=requestAnimationFrame(loop);const dt=Ma
   S.shake=(S.paused||S.done)?0:Math.max(0,S.shake-dt*28);if(!S.paused&&!S.done&&!port)step(dt);draw();if(!S.done&&((S.uiT=(S.uiT||0)+dt)>.1)){S.uiT=0;renderUi();}}
 
 /* ── 일시정지 · 끝 ── */
-function pause(){if(!S.on||S.done)return;S.paused=true;msg('일시정지',`1장 · 스테이지 ${S.stage+1}`,`<p class="note">${freeLoss(S.stage)?'첫 판이라 포기해도 생명은 그대로예요.':'포기하면 실패로 끝나고 생명이 1 줄어요.'}</p>`,[{label:'계속',main:true,fn:()=>{hideOverlays();S.paused=false;S.last=performance.now();}},{label:'포기',fn:()=>finish(false,true)}]);}
+function pause(){if(!S.on||S.done)return;S.paused=true;msg('일시정지',`1장 · 스테이지 ${S.stage+1}`,`<p class="note">${freeLoss(S.stage)?'첫 판이라 포기해도 생명은 그대로예요.':'포기하면 실패로 끝나고 생명이 1 줄어요.'}</p>`,[{label:'계속',main:true,fn:()=>{hideOverlays();S.paused=false;S.last=performance.now();}},{label:'규칙과 조작',fn:()=>{if(typeof showRules==='function')showRules(null,'story',()=>{S.paused=true;pause();});}},{label:'포기',fn:()=>finish(false,true)}]);} /* 규칙과 조작(2026-11-26) — 닫으면 일시정지 창으로 */
 function close(){S.on=false;cancelAnimationFrame(S.raf);const el=document.getElementById('ovAdv');if(el)el.classList.remove('show');}
 const freeLoss=i=>!!AC.firstStageFree&&i===0&&!(save.advClear>0); // 첫 판(1장 스테이지 1을 처음 깨기 전) 패배는 생명 면제
 function showResult(o){const el=document.getElementById('aRes');
