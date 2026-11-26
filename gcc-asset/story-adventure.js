@@ -137,7 +137,7 @@ function start(i){
   S.cv=el.querySelector('#aCv');S.ctx=S.cv.getContext('2d');resize();
   const P=AC.party;
   for(const id of ORDER){const b=P[id],cs=(typeof chStats==='function')?chStats(id):{atk:1,spd:1,dodge:0,def:1},m=(typeof rpgMul==='function')?rpgMul(id):{atk:1,def:1};
-    S.party.push({id,role:b.role,maxHp:Math.round(b.hp*cs.def),hp:Math.round(b.hp*cs.def),atk:b.atk*cs.atk*(m.atk||1),def:(m.def||1),rate:b.rate/Math.max(.2,cs.spd),range:b.range,splash:b.splash||0,dodge:(cs.dodge||0)/100,
+    S.party.push({id,role:b.role,maxHp:Math.round(b.hp*cs.def*(m.hp||1)),hp:Math.round(b.hp*cs.def*(m.hp||1)),atk:b.atk*cs.atk*(m.atk||1),def:(m.def||1),rate:b.rate/Math.max(.2,cs.spd*(m.spd||1)), /* m.hp·m.spd = 결속 보석 특성(2026-11-26) */range:b.range,splash:b.splash||0,dodge:(cs.dodge||0)/100,
       cd:0,swing:0,flash:0,shield:0,defUp:0,dead:false,x:0,y:0,h:0,hits:[],act:null,ult:0});}
   S.mp=AC.mp.max;
   layout();renderUi();hint('스킬은 얼굴 버튼 · 별이 가득 차면 궁극기 · 캐릭터는 저절로 싸웁니다',2800);
