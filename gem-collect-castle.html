@@ -713,7 +713,7 @@ body.single60 #gShop,body.single60 #gStore,body.single60 #gStoreBox,body.single6
 @keyframes sgmPop{from{transform:translate(-50%,-46%) scale(.97);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
 .sgmShop .hd{display:flex;align-items:center;gap:12px}
 .sgmShop .crest{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 32%,#fff6dc,#e8bf5c 55%,#9c6a1c);box-shadow:0 0 0 2px #7a4c0a,0 4px 10px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.7)}
-.sgmShop .crestI{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(60,30,0,.4))}
+.sgmShop .crestI{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(60,30,0,.45))}
 .sgmShop .tt{flex:1;min-width:0}
 .sgmShop h3{margin:0;font-size:1.2rem;color:#f6d987;letter-spacing:.02em}
 .sgmShop .tt p{margin:2px 0 0;font-size:.8rem;color:#cdbb92}
@@ -732,8 +732,9 @@ body.single60 #gShop,body.single60 #gStore,body.single60 #gStoreBox,body.single6
 .sgmPack[disabled]{opacity:.42;cursor:default}
 .sgmPack .tg{position:absolute;right:12px;top:-9px;padding:2px 9px 3px;border-radius:999px;font-size:.7rem;font-weight:700;color:#fff;background:linear-gradient(180deg,#ff5f86,#c81e46);border:1px solid #7a0a24;box-shadow:0 2px 5px rgba(0,0,0,.35)}
 .sgmPack .pi{grid-row:1/span 2;position:relative;height:56px;border-radius:13px;background:radial-gradient(circle at 50% 35%,#5a3a96,#22113f);box-shadow:inset 0 2px 6px rgba(0,0,0,.5),0 0 0 1px rgba(246,217,135,.3)}
-.sgmPack .pi i{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + (var(--q) - .5) * 13px),calc(-50% - var(--q) * 5px));z-index:calc(3 - var(--q))}
-.sgmPack .pi .sgi.big{width:36px;height:36px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.sgmPack .pi i{position:absolute;left:50%;top:50%;transform:translate(calc(-50% + (var(--q) - (var(--n) - 1) / 2) * 12px),calc(-50% + (var(--q) - (var(--n) - 1) / 2) * 3px));z-index:calc(var(--q) + 1)}
+.sgmPack .pi .sgi.big{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.sgi.smbimg{object-fit:contain;transform:scale(1.15);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 .sgmPack .pn{font-size:.95rem;color:#fff6dc}
 .sgmPack .pn b{font-family:"Cinzel",Georgia,serif;font-size:1.08rem;font-variant-numeric:tabular-nums}
 .sgmPack .pd{grid-column:2;font-size:.78rem;color:#cdbb92;font-variant-numeric:tabular-nums}
@@ -4301,7 +4302,8 @@ const MB=Object.assign({perBrick:1,defenseStart:30,defenseWin:[10,20,30]},EC&&EC
 const SSHOP=Object.assign({gemClear:10,gemPerStage:.25,gemPerStar:5,gemFail:2,gemFailPerStage:.05,score:100,maxRatio:[[30,.3],[60,.5],[90,.7],[120,.85]],packs:[{n:10,cost:10},{n:50,cost:40,tag:'20% 할인'},{n:100,cost:70,tag:'30% 할인'},{n:250,cost:150,tag:'40% 할인'}]},EC&&EC.singleShop||{});
 let SGI_N=0;
 const sgemSvg=(c='sgi')=>`<img class="${c} sgimg" src="gcc-asset/sgem.webp" alt="" aria-hidden="true" decoding="async" draggable="false">`; /* 젬 = 사용자 그림(2026-11-26, 바탕 지운 gcc-asset/sgem.webp · 원본 sgem-original.png) */
-const smbSvg=(c='sgi')=>{const k='sm'+(++SGI_N);return `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${k}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ddf6"/></linearGradient><linearGradient id="${k}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd2f0"/><stop offset="1" stop-color="#a99bcc"/></linearGradient><linearGradient id="${k}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6b8e6"/><stop offset="1" stop-color="#8676b4"/></linearGradient></defs><path d="M12 2.6l8.6 4.3L12 11.2 3.4 6.9z" fill="url(#${k}t)" stroke="#5c4c8c" stroke-width=".9" stroke-linejoin="round"/><path d="M3.4 6.9L12 11.2v10.2l-8.6-4.3z" fill="url(#${k}l)" stroke="#5c4c8c" stroke-width=".9" stroke-linejoin="round"/><path d="M20.6 6.9L12 11.2v10.2l8.6-4.3z" fill="url(#${k}r)" stroke="#5c4c8c" stroke-width=".9" stroke-linejoin="round"/><path d="M6 6.4c2 .4 3.4 1.6 5.6 1.4M5 11.6c1.4.9 2.2 2.6 4.4 3.4M14.4 16.4c1.6-1 2.6-2.6 4.6-3" fill="none" stroke="#d9a73a" stroke-width=".9" stroke-linecap="round"/><path d="M12 5.2l1.8.9-1.8.9-1.8-.9z" fill="#9b5de5" stroke="#4a1f86" stroke-width=".5"/></svg>`;};
+const SMB_COLORS=['blue','red','yellow','green','purple','pink','lime','ice'];
+const smbSvg=(c='sgi',col='blue')=>`<img class="${c} smbimg" src="gcc-asset/marble/${col}.webp" alt="" aria-hidden="true" decoding="async" draggable="false">`; /* 보석 대리석 = 사용자 그림 8색 큐브(2026-11-26, gcc-asset/marble/*.webp · 원본 *-original.png). 기본은 파랑 */
 const SGEM_SVG=sgemSvg(),SMB_SVG=smbSvg();
 const smbRatio=i=>{const R=SSHOP.maxRatio;if(typeof R==='number')return R;const h=R.find(([to])=>i+1<=to)||R[R.length-1];return h[1];}; /* 단계 구간마다 쓸 수 있는 몫(사용자 2026-11-26): 1~30 30% · 31~60 50% · 61~90 70% · 91~120 85% */
 const smbMax=i=>Math.max(0,Math.floor(STAGES[i].target*smbRatio(i)/SSHOP.score+1e-9));
@@ -7924,13 +7926,13 @@ function openSgmCard(i){const s=STAGES[i],c=$('sgmCard'),open=sgmOpen(i),gl=open
   c.hidden=false;c.querySelector('#sgmGo').focus({preventScroll:true});}
 function sgbBag(){const g=$('sgbGem'),m=$('sgbMb');if(!g)return;g.innerHTML=`${sgemSvg()}<span>${fmtN(eco.sgem||0)}</span>`;m.innerHTML=`${smbSvg()}<span>${fmtN(eco.smarble||0)}</span>`;}
 function openSgmShop(back){const c=$('sgmShop');closeSgmCard();const G0=eco.sgem||0;
-  const row=pk=>{const ok=G0>=pk.cost,stack=Math.min(3,1+Math.floor(pk.n/40));return `<button type="button" class="sgmPack${pk.tag?' hot':''}" data-n="${pk.n}" data-c="${pk.cost}"${ok?'':' disabled'}>
-     ${pk.tag?`<span class="tg">${pk.tag}</span>`:''}<span class="pi">${Array.from({length:stack},(_,q)=>`<i style="--q:${q}">${smbSvg('sgi big')}</i>`).join('')}</span>
+  const row=(pk,pi)=>{const ok=G0>=pk.cost,stack=Math.min(4,pi+1);return `<button type="button" class="sgmPack${pk.tag?' hot':''}" data-n="${pk.n}" data-c="${pk.cost}"${ok?'':' disabled'}>
+     ${pk.tag?`<span class="tg">${pk.tag}</span>`:''}<span class="pi">${Array.from({length:stack},(_,q)=>`<i style="--q:${q};--n:${stack}">${smbSvg('sgi big',SMB_COLORS[(pi*2+q)%SMB_COLORS.length])}</i>`).join('')}</span>
      <span class="pn">보석 대리석 <b>${pk.n}</b>개</span><span class="pd">시작 점수 +${(pk.n*SSHOP.score).toLocaleString('ko-KR')}</span>
      <span class="pc">${sgemSvg()}<b>${fmtN(pk.cost)}</b></span></button>`;};
   c.innerHTML=`<div class="hd"><span class="crest">${smbSvg('sgi crestI')}</span><div class="tt"><h3 id="sgmShopT">젬 상점</h3><p>싱글 모드 상점 · 젬으로 보석 대리석을 사요</p></div><button type="button" class="x" id="sgmShopX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    <div class="wal"><span class="sgbCur big">${sgemSvg()}<span>${fmtN(G0)}</span></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="sgbCur big">${smbSvg()}<span>${fmtN(eco.smarble||0)}</span></span></div>
-   <div class="packs">${SSHOP.packs.map(row).join('')}</div>
+   <div class="packs">${SSHOP.packs.map((pk,pi)=>row(pk,pi)).join('')}</div>
    <p class="ds">대리석 1개 = 시작 점수 +${SSHOP.score} · 단계 카드에서 쓸 개수를 골라요<br>목표 점수의 1~30단계 30% · 31~60단계 50% · 61~90단계 70% · 91~120단계 85%까지<br>젬은 싱글 판을 깨면 받아요 · 클리어 ${SSHOP.gemClear} + 단계 번호 ÷ ${Math.round(1/SSHOP.gemPerStage)} + 별 1개당 ${SSHOP.gemPerStar}</p>
    ${back!=null?'<div class="bt"><button class="cta" type="button" id="sgmShopBack">단계로 돌아가기</button></div>':''}`;
   c.querySelectorAll('.sgmPack').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=+b.dataset.n,cost=+b.dataset.c;if((eco.sgem||0)<cost)return;eco.sgem-=cost;eco.smarble=(eco.smarble||0)+n;saveEco();sgbBag();try{Sound.chime&&Sound.chime();}catch(_){}toast(`보석 대리석 +${n}`,1400);openSgmShop(back);});
