@@ -3953,7 +3953,20 @@ function gemIcon(id,size){const cv=document.createElement('canvas');const d=Math
 /* ───────── 궁전: 내(우리 팀) 궁전은 3D, 상대 궁전은 작은 2D 미니뷰 ───────── */
 function makePal3D(cfg,name){const B=buildPlan(cfg),seq=[];B.forEach(b=>{if(seq[seq.length-1]!==b.part)seq.push(b.part);}); // seq: 실제로 있는 부위의 순서(빈 부위는 빠진다)
   return{kind:'3d',name,cfg,bricks:B,parts:B.parts||PART_NAMES,seq,total:B.length,placed:0,queue:[],last:0,contrib:new Map()};}
-function makePal2D(total,name){ // 미니뷰용 성 모양(기초 → 벽 → 회랑 → 탑 → 돔). 칸 수는 진척 비율로 채운다
+/* 상대 궁전 미니뷰(사용자 2026-11-27 '실제 건물하고 모형이 똑같니?' → 똑같이): 상대도 같은 건물을 지으므로 그 건물(buildPlan)을 정면에서 본 실루엣을 칸으로 그린다.
+   칸마다 그 칸을 덮는 가장 먼저 쌓이는 벽돌 번호(k)를 두고, 그 벽돌이 놓이면 그 벽돌의 보석 색으로 채운다 → 실제로 올라가는 순서·색 그대로 */
+const palExt=b=>{const W=b.g==='box'?Math.max(b.s[0],b.s[2])/2:(b.r||.3),H=b.g==='box'?b.s[1]/2:b.h!=null?b.h/2:(b.r||.3); // 벽돌 정면 크기: 상자·기둥·뿔(위로 갈수록 좁게)·구슬
+  return {W,lo:b.p[1]-H,hi:b.p[1]+H,hw:y=>b.g==='cone'?W*Math.max(0,(b.p[1]+H-y)/(2*H)):b.g==='sph'||b.g==='gem'?Math.sqrt(Math.max(0,W*W-(y-b.p[1])**2)):W};};
+function makePalFront(cfg,name){const B=buildPlan(cfg),E=B.map(palExt);let x0=1e9,x1=-1e9,y1=0;
+  B.forEach((b,k)=>{const e=E[k];x0=Math.min(x0,b.p[0]-e.W);x1=Math.max(x1,b.p[0]+e.W);y1=Math.max(y1,e.hi);});
+  const u=Math.max(x1-x0,y1)/18,w=Math.max(4,Math.ceil((x1-x0)/u)),h=Math.max(4,Math.ceil(y1/u)),K=new Map(),put=(x,y,k)=>{if(x<0||y<0||x>=w||y>=h)return;const id=y*w+x;if(!K.has(id)||K.get(id)>k)K.set(id,k);};
+  B.forEach((b,k)=>{const e=E[k],m=b.p[0]-x0,a=m-e.W,c=m+e.W,lo=e.lo,hi=e.hi;
+    for(let x=Math.floor(a/u);x<=Math.floor(c/u);x++)for(let y=Math.floor(lo/u);y<=Math.floor(hi/u);y++){const cx=(x+.5)*u,cy=(y+.5)*u;if(cy>=lo&&cy<=hi&&Math.abs(cx-m)<=e.hw(cy))put(x,y,k);}
+    put(Math.min(w-1,Math.floor((b.p[0]-x0)/u)),Math.min(h-1,Math.floor(b.p[1]/u)),k);}); // 칸보다 작은 벽돌도 제자리 칸 하나는 차지
+  const cells=[...K].map(([id,k])=>({x:id%w,y:Math.floor(id/w),k})).sort((a,b)=>a.k-b.k||a.y-b.y||a.x-b.x);
+  return{kind:'2d',front:true,name,total:B.length,w,h,cells,placed:0,colors:[],at:[],queue:[],last:0,contrib:new Map()};}
+function makePal2D(total,name){if(total&&typeof total==='object')return makePalFront(total,name); // 건물 설정을 주면 실제 건물 실루엣, 숫자만 주면 옛 공용 성 모양
+  // 옛 미니뷰용 성 모양(기초 → 벽 → 회랑 → 탑 → 돔). 칸 수는 진척 비율로 채운다
   const w=total<=60?8:total<=140?10:14,c=w/2,all=[...Array(w).keys()];
   const top=[{xs:all},{xs:[0,1,c-2,c-1,c,c+1,w-2,w-1]},{xs:[0,1,c-2,c-1,c,c+1,w-2,w-1]},{xs:[c-2,c-1,c,c+1]},{xs:[c-1,c]}];
   const base=[{xs:all},{xs:all}],walls=[];
@@ -4364,7 +4377,7 @@ function startGame(kind,opt={}){
   }else if(kind==='vs'){vsBuild(opt.vs,mk);
   }else{
     const team=kind==='team',lv=opt.level||3,ac=aiChars(seed,3);
-    const pA=makePal3D(team?TEAM_CFG:DUEL_CFG,team?'우리 팀 궁전':'내 궁전'),pB=makePal2D(pA.total,team?'상대 팀 궁전':'AI의 궁전');
+    const pA=makePal3D(team?TEAM_CFG:DUEL_CFG,team?'우리 팀 궁전':'내 궁전'),pB=makePal2D(team?TEAM_CFG:DUEL_CFG,team?'상대 팀 궁전':'AI의 궁전');
     G.pals=[pA,pB];G.limit=(team?7:6)*60000;
     G.me=mk({name:'나',char:myChar,team:0,palace:pA,cfg:BATTLE_GEMS});G.boards=[G.me];
     const ai=(name,char,t,pal)=>{const b=mk({name,char,team:t,palace:pal,cfg:BATTLE_GEMS,isAI:true});G.boards.push(b);G.ais.push(new AI(b,lv,seed+G.boards.length*7919));};
@@ -5358,7 +5371,7 @@ function drawVs(p,t,id){ // 상대 궁전 미니뷰: 진척 비율만큼 아래�
   const N=p.cells.length,filled=Math.floor(p.placed/p.total*N);
   const s=Math.max(2,Math.min(Math.floor(w/p.w),Math.floor(h/p.h))),ox=Math.floor((w-s*p.w)/2),oy=h-s*p.h;
   p.cells.forEach((q,i)=>{const x=ox+q.x*s,y=oy+(p.h-1-q.y)*s;
-    if(i<filled){const j=Math.min(p.placed-1,Math.floor(i*p.total/N)),id=p.colors[j];c.fillStyle=id==='rough'?'#8f8ca5':GEMS[id].color;c.fillRect(x+.5,y+.5,s-1,s-1);
+    if(q.k!=null?q.k<p.placed:i<filled){const j=q.k!=null?q.k:Math.min(p.placed-1,Math.floor(i*p.total/N)),id=p.colors[j];c.fillStyle=id==='rough'?'#8f8ca5':GEMS[id].color;c.fillRect(x+.5,y+.5,s-1,s-1);
       const k=(t-p.at[j])/350;if(k<1){c.fillStyle=`rgba(255,255,255,${1-k})`;c.fillRect(x,y,s,s);}}
     else{c.strokeStyle='rgba(125,120,170,.35)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,s-1,s-1);}});
 }
@@ -6532,7 +6545,7 @@ function vsBuild(V,mk){
   const M=VS_MODES[V.mode],myTeam=M.teams[V.mySeat],teams=[...new Set(M.teams)],total=buildPlan(M.cfg).length,pals={};G.vs=V;G.limit=M.min*60000;
   teams.forEach(t=>{const who=V.list.find(s=>s.team===t);
     const nm=V.mode==='2v2'?(t===myTeam?'우리 팀 궁전':`${TEAM_ABC[t]}팀 궁전`):(t===myTeam?'내 궁전':`${who.name}의 궁전`);
-    pals[t]=t===myTeam?makePal3D(M.cfg,nm):makePal2D(total,nm);pals[t].team=t;});
+    pals[t]=t===myTeam?makePal3D(M.cfg,nm):makePal2D(M.cfg,nm);pals[t].team=t;});
   G.pals=[pals[myTeam],...teams.filter(t=>t!==myTeam).map(t=>pals[t])];G.boards=[];G.me=null;
   V.list.forEach(s=>{const mine=s.seat===V.mySeat,local=mine||(!s.human&&V.auth);
     const nm=mine?'나':V.mode==='2v2'?(s.team===myTeam?'팀원 · ':'상대 · ')+s.name:s.name;
@@ -8136,7 +8149,7 @@ const cxCard=(el,o)=>{const d=document.createElement('div');d.className='cx'+(o.
   add('cnt',o.where);el.appendChild(d);return d;};
 const cxCanvas=draw=>{const cv=document.createElement('canvas');cv.className='cxi';requestAnimationFrame(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);const x=cv.getContext('2d');x.setTransform(DPR,0,0,DPR,0,0);draw(x,w,h);});return cv;};
 // 궁전 도감: 스토리 설계도 열 개 + 2:2 돔 성채. 완성 모습은 2D 미니뷰
-function cxPalThumb(cfg,gems){const p=makePal2D(buildPlan(cfg).length,'');
+function cxPalThumb(cfg,gems){const p=makePal2D(cfg,'');
   return cxCanvas((x,w,h)=>{const s=Math.max(2,Math.min(Math.floor((w-8)/p.w),Math.floor((h-8)/p.h))),ox=Math.floor((w-s*p.w)/2),oy=h-4-s*p.h;
     p.cells.forEach((q,i)=>{const id=gems[i%gems.length];x.fillStyle=GEMS[id]?GEMS[id].color:'#8f8ca5';x.fillRect(ox+q.x*s+.5,oy+(p.h-1-q.y)*s+.5,s-1,s-1);});});}
 /* 궁전 도감: 싱글 세계 건물 60개(사용자 2026-11-22) — 작은 3D 그림은 도감을 열 때 한 장씩 만들어 기기 메모리에만 둔다(서버 없음) */
