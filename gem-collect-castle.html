@@ -743,6 +743,11 @@ body.single60 #gShop,body.single60 #gStore,body.single60 #gStoreBox,body.single6
 .sgmPack .pc .sgi{width:18px;height:18px}
 .sgmPack .pc b{font-family:"Cinzel",Georgia,serif;font-size:1rem;font-variant-numeric:tabular-nums}
 .sgmShop .ds{margin:12px 2px 0;font-size:.74rem;line-height:1.6;color:#a99d80}
+.sgmShop .sgcH{margin:18px 2px 2px;font-size:1rem;color:#f6d987;letter-spacing:.02em}
+.sgmShop .sgcS{margin:0 2px 10px;font-size:.76rem;line-height:1.5;color:#cdbb92}
+.sgmPack.cln .pi{display:flex;align-items:center;justify-content:center}
+.sgmPack.cln .jki{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.sgmPack.cln .pd b{color:#f6d987;font-variant-numeric:tabular-nums}
 .sgmShop .bt{display:flex;gap:10px;margin-top:12px}
 .sgmShop .bt .cta{flex:1;margin:0}
 @media (max-width:640px){.sgbHead{flex-wrap:wrap;row-gap:6px}.sgbHead h2{font-size:1.1rem}.sgbBag{flex-basis:100%;justify-content:flex-end}.sgmStars{font-size:.85rem}.sgbCur{font-size:.82rem}.sgmPack{grid-template-columns:62px 1fr auto}}
@@ -1034,6 +1039,27 @@ body.pfold.pexp .pchip{border-color:var(--gold);box-shadow:0 0 0 2px rgba(226,18
 .ustar,.uclose{display:none}
 .fchips{display:none}
 body.pfold:not(.lobby) .side>.fchips:not([hidden]){display:flex;gap:4px;padding:4px;align-items:center} /* 상대가 없으면(싱글) 칸 자체가 없다 */
+.sgocard[hidden]{display:none!important}
+.sgocard h3{margin:0 0 6px}
+.sgoL{display:flex;flex-direction:column;gap:6px}
+.sgoB{box-sizing:border-box;position:relative;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;width:100%;min-height:40px;padding:5px 8px;font:inherit;text-align:left;color:var(--text);background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,transform .12s}
+.sgoB img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.sgoB .nm{font-size:.82rem;font-weight:600;white-space:nowrap}
+.sgoB b{font-size:.82rem;font-weight:800;color:#8a5a10;font-variant-numeric:tabular-nums}
+.sgoB:hover:not([disabled]),.sgoB:focus-visible{border-color:var(--gold);background:#fff;outline:none}
+.sgoB:active:not([disabled]){transform:scale(.97)}
+.sgoB.used{opacity:.45;cursor:default}.sgoK{margin:6px 2px 0;font-size:.7rem;color:var(--muted)}
+.sgoB .ck{width:16px;height:16px;fill:none;stroke:#2e9d5b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+body.pfold .sgocard h3,body.pfold .sgoB .nm,body.pfold .sgoK{display:none}
+body.pfold .side>.sgocard:not([hidden]){padding:3px}
+body.pfold .sgoL{display:grid;grid-template-rows:repeat(2,1fr);grid-auto-flow:column;gap:3px;height:100%}
+body.pfold .sgoB{display:block;width:30px;min-height:0;height:100%;padding:0;border-radius:8px}
+body.pfold .sgocard.n1 .sgoB{grid-row:span 2;width:40px}
+body.pfold .sgoB img{position:absolute;left:50%;top:46%;width:22px;height:22px;transform:translate(-50%,-50%)}
+body.pfold .sgocard.n1 .sgoB img{width:30px;height:30px}
+body.pfold .sgoB b,body.pfold .sgoB .ck{position:absolute;right:2px;bottom:1px;font-size:.62rem;line-height:1}
+body.pfold .sgoB .ck{width:11px;height:11px}
+@media (prefers-reduced-motion:reduce){.sgoB{transition:none}}
 .fchip{position:relative;padding:0;margin:0;border:2px solid var(--line);border-radius:6px;background:#100d28;line-height:0;cursor:pointer;font:inherit}
 .fchip canvas{display:block;border-radius:3px}
 .fchip.ally{border-color:#3ddc84;box-shadow:0 0 6px rgba(61,220,132,.45)}.fchip.enemy{border-color:#ff4d6d;box-shadow:0 0 6px rgba(255,77,109,.45)}
@@ -2267,6 +2293,7 @@ body.rush .hero .avw .cape,.avw.victory .cape,.avw.flap .cape{animation:capeFlap
           <div class="wkline" id="sWork"></div>
         </div>
         <button class="card ustar" id="ustar" type="button" aria-label="궁극기 창 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 6.1 6.6.4-5.1 4.2 1.7 6.4L12 16l-5.6 3.6 1.7-6.4L3 9l6.6-.4z"/></svg><b id="ustarN"></b></button>
+        <div class="card sgocard" id="sgoItems" hidden></div> <!-- 싱글: 방해 조각 없애기 아이템(2026-11-27) -->
         <div class="card fchips" id="foeChips" hidden></div> <!-- 휴대폰: 상대·팀원 작은 보드(별 버튼 옆, 접기 묶음 안) -->
         <div id="foes"></div>
         <div class="card goalcard"><h3>별 조건</h3><div class="goals" id="goals"></div></div>
@@ -2683,7 +2710,7 @@ const eco={version:ECON_VER,sgem:0,smarble:0,crys:0,adamas:0,xp:0,rescued:0,gold
 const LIFE=Object.assign({max:5,refillMs:3600000},EC&&EC.life||{}),GOLD=Object.assign({daily:{defense:70,other:30}},EC&&EC.gold||{}); /* 2026-11-22: 기록 불러오기보다 먼저(전에는 아래에 있어 불러오기가 생명에서 멈추고 장비·잠금·강화·일일 미션·대리석·영지가 매번 처음 값이었음) */
 try{const o=JSON.parse(localStorage.getItem(ECON_KEY)||'null');
   if(o&&typeof o==='object'){ // version 1. 버전이 올라가면 여기서 옮긴다
-    eco.crys=Math.max(0,Math.floor(+o.crys||0));eco.sgem=Math.max(0,Math.floor(+o.sgem||0));eco.smarble=Math.max(0,Math.floor(+o.smarble||0)); /* 싱글 전용 젬·보석 대리석(2026-11-26) */
+    eco.crys=Math.max(0,Math.floor(+o.crys||0));eco.sgem=Math.max(0,Math.floor(+o.sgem||0));eco.smarble=Math.max(0,Math.floor(+o.smarble||0));eco.sclean={};if(o.sclean)for(const k in o.sclean)eco.sclean[k]=Math.max(0,Math.floor(+o.sclean[k]||0)); /* 방해 조각 없애기 아이템(2026-11-27) */ /* 싱글 전용 젬·보석 대리석(2026-11-26) */
     eco.adamas=Math.max(0,Math.floor(+o.adamas||0));eco.xp=Math.max(0,Math.floor(+o.xp||0));eco.rescued=Math.max(0,Math.floor(+o.rescued||0));eco.gold=Math.max(0,Math.floor(+o.gold||0));eco.ether=Math.max(0,Math.floor(+o.ether||0));eco.village=(o.village&&typeof o.village==='object')?o.village:{};eco.rpg=(o.rpg&&typeof o.rpg==='object')?o.rpg:{};eco.charXp=(o.charXp&&typeof o.charXp==='object')?Object.fromEntries(Object.entries(o.charXp).map(([k,v])=>[k,Math.max(0,Math.floor(+v||0))])):{};eco.life=o.life==null?LIFE.max:Math.max(0,Math.min(LIFE.max,Math.floor(+o.life)));eco.lifeAt=Math.max(0,+o.lifeAt||0);/* 옛 보석 대리석(벽돌로 모으던 것)은 없앰(사용자 2026-11-26) — 불러오지 않는다 */{const d=o.defense||o.story;if(d&&typeof d==='object')eco.defense=d;} /* 2026-11-22: 보석 대리석·디펜스 영지는 저장만 되고 다시 불러오지 않던 버그 고침, 옛 이름 story → defense */ // rescued: 디펜스 모드에서 구출한 일꾼(2026-11-11, 용도는 나중에) // 경험치(2026-11-10)
     if(Array.isArray(o.owned))eco.owned=o.owned.filter(id=>GEAR[id]&&GEAR[id].tier!=='legend');
     if(o.equip&&typeof o.equip==='object')GEAR_SLOTS.forEach(s=>{const id=o.equip[s];if(id&&GEAR[id]&&GEAR[id].slot===s&&eco.owned.includes(id))eco.equip[s]=id;});
@@ -3604,6 +3631,23 @@ const SGO=Object.assign({stoneFrom:11,stones:[[20,1],[50,1.5],[80,2],[100,2.5],[
 const SGO_KINDS=['lion','adel','bran','sena'],sgoKinds=i=>i+1<SGO.stoneFrom?[]:SGO_KINDS.slice(0,sgoPick(SGO.kinds,i+1,4)),sgoJunkId=k=>'jk_'+k+'0';
 const sgoStones=i=>i+1<SGO.stoneFrom?0:sgoPick(SGO.stones,i+1,0); /* 줄 하나에 평균 원석 수 */
 const sgoRowMul=i=>i+1<SGO.rowFrom?1:sgoPick(SGO.rowMul,i+1,1); /* 가로줄로만 깬 보석의 점수 배수 */
+/* 방해 조각 없애기(2026-11-27 사용자): 젬 상점에서 사고, 싱글 판 중 버튼·숫자키로 쓴다. 보드(+떨어지는 블록)의 그 종류 조각을 모두 지우고 중력·연쇄로 이어짐. 한 판에 종류마다 1번 */
+const SGO_JOSA={lion:'이',adel:'이',bran:'가',sena:'이'};
+function sgoFrom(k){const j=SGO_KINDS.indexOf(k);for(let i=0;i<STAGES.length;i++)if(sgoKinds(i).length>j)return i+1;return STAGES.length;}
+function sgoHudKinds(){if(G.kind!=='single')return[];const used=G.sgoUsed||{},own=eco.sclean||{};return sgoKinds(G.stage||0).filter(k=>(own[k]||0)>0||used[k]);}
+function sgoHud(){const el=$('sgoItems');if(!el)return;const K=sgoHudKinds();el.hidden=!K.length;if(!K.length){el.innerHTML='';return;}const used=G.sgoUsed||{},own=eco.sclean||{};
+  el.className='card sgocard n'+K.length;
+  el.innerHTML='<h3>방해 조각 없애기</h3><div class="sgoL">'+K.map((k,i)=>{const u=!!used[k],n=own[k]||0;return `<button type="button" class="sgoB${u?' used':''}" data-k="${k}"${u?' disabled':''} aria-label="${SSHOP.clean.names[k]} · 보드의 ${JUNK[k].ko} 모두 없애기 · ${u?'이번 판에 씀':'남은 '+n+'개'}"><img src="gcc-asset/junk/${k}.webp" alt=""><span class="nm">${SSHOP.clean.names[k]}</span>${u?'<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':`<b>${n}</b>`}</button>`;}).join('')+'</div><p class="sgoK">키보드 '+K.map((_,i)=>i+1).join(' · ')+'</p>';
+  el.querySelectorAll('.sgoB').forEach(b=>{b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();sgoUse(b.dataset.k);};});}
+function sgoKey(n){const k=sgoHudKinds()[n-1];if(k)sgoUse(k);}
+function sgoUse(k){if(G.kind!=='single'||G.state!=='play'||!G.me)return false;G.sgoUsed=G.sgoUsed||{};const nm=SSHOP.clean.names[k];
+  if(G.sgoUsed[k]){toast(`${nm}은 이번 판에 이미 썼어요`,1400);return false;}if(!((eco.sclean||{})[k]>0)){toast(`${nm}이 없어요 · 젬 상점에서 살 수 있어요`,1600);return false;}
+  const isK=v=>typeof v==='string'&&v.indexOf('jk_'+k)===0;
+  return G.me.queueEdit(b=>{const gems=(b.cfg&&b.cfg.gems)||['ruby'];let n=0;
+    for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(isK(b.grid[y][x])){b.grid[y][x]=null;gearPuff(b,y,x);n++;}
+    const fix=p=>{if(p)p.cells.forEach(c=>{if(isK(c.gem)){c.gem=gems[Math.floor(G.erng()*gems.length)];n++;}});};fix(b.piece);fix(b.held);(b.queue||[]).forEach(fix);
+    if(!n){toast(`보드에 ${JUNK[k].ko}${SGO_JOSA[k]} 없어요`,1500);return false;}
+    eco.sclean[k]--;saveEco();G.sgoUsed[k]=true;try{Sound.shatter(2);Sound.buy();}catch(_){}toast(`${nm} · ${JUNK[k].ko} ${n}개를 없앴어요`,1600);sgoHud();return true;});}
 function sgoStoneRow(b,row,avg){if(!(avg>0))return row;const g=b.grng;let k=Math.floor(avg)+(g()<avg%1?1:0);const idx=row.map((v,x)=>v?x:-1).filter(x=>x>=0);
   const K=sgoKinds(G.stage||0);if(!K.length)return row;while(k-->0&&idx.length>2){const j=Math.floor(g()*idx.length);row[idx[j]]=sgoJunkId(K[Math.floor(g()*K.length)]);idx.splice(j,1);}return row;}
 function prefillRows(b,rows,pool){const n=pool.length,g=b.grng;for(let k=0;k<rows;k++){const r=ROWS-1-k,off=Math.floor(g()*n),gaps=new Set();while(gaps.size<(k===0?1:2+Math.floor(g()*2)))gaps.add(Math.floor(g()*COLS));
@@ -4292,7 +4336,7 @@ function startGame(kind,opt={}){
   }else if(kind==='single'){
     const st=STAGES[opt.stage];G.stage=opt.stage;const pal=makePal3D(st.cfg,st.palName||st.name);G.pals=[pal];G.limit=st.limit*1000;G.target=st.target;G.riseWarn=false; // 싱글 60(2026-11-10): 궁전은 안 짓는다, 목표 점수·5분
     G.me=mk({name:'나',char:myChar,team:0,palace:pal,cfg:{gems:st.gems,specials:specialsFor(opt.stage),distinct:st.distinct,sgJunk:{kinds:sgoKinds(opt.stage),rate:opt.stage+1<SGO.stoneFrom?0:sgoPick(SGO.pieceRate,opt.stage+1,.2)}}});G.boards=[G.me];prefillRows(G.me,st.rows,st.gems);
-    G.smb=Math.max(0,Math.floor(opt.marble||0));if(G.smb)G.me.score=G.smb*SSHOP.score; /* 싱글 보석 대리석: 1개 = 시작 점수 +100 */
+    G.sgoUsed={};G.smb=Math.max(0,Math.floor(opt.marble||0));if(G.smb)G.me.score=G.smb*SSHOP.score; /* 싱글 보석 대리석: 1개 = 시작 점수 +100 */
   }else if(kind==='vs'){vsBuild(opt.vs,mk);
   }else{
     const team=kind==='team',lv=opt.level||3,ac=aiChars(seed,3);
@@ -4331,7 +4375,7 @@ const MB=Object.assign({perBrick:1,defenseStart:30,defenseWin:[10,20,30]},EC&&EC
 /* 보석 궁전 스킨(사용자 2026-11-22): 싱글 구간 마지막 단계(stages)를 깨면 Lv1~5 스킨 → 옥공 창고에서 디펜스 에테르 성 모습으로 고름. 얻은 것 = 싱글 기록(그 단계 별 1개 이상) + 나중에 살 것(eco.palSkinsBought).
    base = 스킨을 안 고를 때 모습: 'level'(성 레벨에 맞는 궁전 그림) · 'castle'(작은 옛 성 그림 castle1~4) */
 /* 싱글 젬·상점(사용자 2026-11-26): 젬은 싱글에서만 받고 싱글에서만 쓴다. 상점에서 젬으로 싱글 보석 대리석을 사고, 단계 시작 전에 써서 시작 점수를 얻는다(디펜스 대리석과 따로) */
-const SSHOP=Object.assign({gemClear:10,gemPerStage:.25,gemPerStar:5,gemFail:2,gemFailPerStage:.05,score:100,maxRatio:[[30,.3],[60,.5],[90,.7],[120,.85]],packs:[{n:10,cost:10},{n:50,cost:40,tag:'20% 할인'},{n:100,cost:70,tag:'30% 할인'},{n:250,cost:150,tag:'40% 할인'}]},EC&&EC.singleShop||{});
+const SSHOP=Object.assign({clean:{cost:15,names:{lion:'원석 망치',adel:'빛 되살리기',bran:'에테르 흡수',sena:'별 거두기'}},gemClear:10,gemPerStage:.25,gemPerStar:5,gemFail:2,gemFailPerStage:.05,score:100,maxRatio:[[30,.3],[60,.5],[90,.7],[120,.85]],packs:[{n:10,cost:10},{n:50,cost:40,tag:'20% 할인'},{n:100,cost:70,tag:'30% 할인'},{n:250,cost:150,tag:'40% 할인'}]},EC&&EC.singleShop||{});
 let SGI_N=0;
 const sgemSvg=(c='sgi')=>`<img class="${c} sgimg" src="gcc-asset/sgem.webp" alt="" aria-hidden="true" decoding="async" draggable="false">`; /* 젬 = 사용자 그림(2026-11-26, 바탕 지운 gcc-asset/sgem.webp · 원본 sgem-original.png) */
 const SMB_COLORS=['blue','red','yellow','green','purple','pink','lime','ice'];
@@ -8005,9 +8049,12 @@ function openSgmShop(back){const c=$('sgmShop');closeSgmCard();sgmBackI=back==nu
   c.innerHTML=`<div class="hd"><span class="crest">${smbSvg('sgi crestI')}</span><div class="tt"><h3 id="sgmShopT">젬 상점</h3><p>싱글 모드 상점 · 젬으로 보석 대리석을 사요</p></div><button type="button" class="x" id="sgmShopX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    <div class="wal"><span class="sgbCur big">${sgemSvg()}<span>${fmtN(G0)}</span></span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="sgbCur big">${smbSvg()}<span>${fmtN(eco.smarble||0)}</span></span></div>
    <div class="packs">${SSHOP.packs.map((pk,pi)=>row(pk,pi)).join('')}</div>
+   <h4 class="sgcH">방해 조각 없애기</h4><p class="sgcS">판 중에 누르면 보드의 그 조각이 모두 사라져요 · 한 판에 종류마다 1번</p>
+   <div class="packs">${SGO_KINDS.map(k=>{const ok=G0>=SSHOP.clean.cost,n=(eco.sclean||{})[k]||0;return `<button type="button" class="sgmPack cln" data-k="${k}"${ok?'':' disabled'}><span class="pi"><img class="jki" src="gcc-asset/junk/${k}.webp" alt=""></span><span class="pn">${SSHOP.clean.names[k]}</span><span class="pd">${JUNK[k].ko} 모두 없애기 · ${sgoFrom(k)}단계부터 · 보유 <b>${n}</b></span><span class="pc">${sgemSvg()}<b>${fmtN(SSHOP.clean.cost)}</b></span></button>`;}).join('')}</div>
    <p class="ds">대리석 1개 = 시작 점수 +${SSHOP.score} · 단계 카드에서 쓸 개수를 골라요<br>목표 점수의 1~30단계 30% · 31~60단계 50% · 61~90단계 70% · 91~120단계 85%까지<br>젬은 싱글 판을 깨면 받아요 · 클리어 ${SSHOP.gemClear} + 단계 번호 ÷ ${Math.round(1/SSHOP.gemPerStage)} + 별 1개당 ${SSHOP.gemPerStar}</p>
    ${back!=null?'<div class="bt"><button class="cta" type="button" id="sgmShopBack">단계로 돌아가기</button></div>':''}`;
-  c.querySelectorAll('.sgmPack').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=+b.dataset.n,cost=+b.dataset.c;if((eco.sgem||0)<cost)return;eco.sgem-=cost;eco.smarble=(eco.smarble||0)+n;saveEco();sgbBag();try{Sound.chime&&Sound.chime();}catch(_){}toast(`보석 대리석 +${n}`,1400);openSgmShop(back);});
+  c.querySelectorAll('.sgmPack.cln').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k,cost=SSHOP.clean.cost;if((eco.sgem||0)<cost)return;eco.sgem-=cost;eco.sclean=eco.sclean||{};eco.sclean[k]=(eco.sclean[k]||0)+1;saveEco();sgbBag();try{Sound.chime&&Sound.chime();}catch(_){}toast(`${SSHOP.clean.names[k]} +1`,1400);openSgmShop(back);});
+  c.querySelectorAll('.sgmPack:not(.cln)').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=+b.dataset.n,cost=+b.dataset.c;if((eco.sgem||0)<cost)return;eco.sgem-=cost;eco.smarble=(eco.smarble||0)+n;saveEco();sgbBag();try{Sound.chime&&Sound.chime();}catch(_){}toast(`보석 대리석 +${n}`,1400);openSgmShop(back);});
   c.querySelector('#sgmShopX').onclick=e=>{e.stopPropagation();sgmShopExit();};const bb=c.querySelector('#sgmShopBack');if(bb)bb.onclick=e=>{e.stopPropagation();sgmShopExit();};
   c.onclick=e=>e.stopPropagation();c.hidden=false;(c.querySelector('.sgmPack:not([disabled])')||c.querySelector('#sgmShopX')).focus({preventScroll:true});}
 function closeSgmShop(){const c=$('sgmShop');if(c)c.hidden=true;}
@@ -8418,7 +8465,7 @@ function setupGameUI(){{const h=$('hAcct');if(h)h.hidden=true;}
   applyModeSky();syncSeeThru();
   for(const k in hud)delete hud[k];
   const me=G.me,battle=isBattle(),[pA,pB]=G.pals;
-  document.body.classList.toggle('battle',battle);document.body.classList.toggle('practice',G.kind==='practice');document.body.classList.toggle('single60',G.kind==='single');if(battle)preloadFaces();
+  document.body.classList.toggle('battle',battle);document.body.classList.toggle('practice',G.kind==='practice');document.body.classList.toggle('single60',G.kind==='single');if(battle)preloadFaces();sgoHud();
   $('sNum').textContent=G.kind==='vs'?`VERSUS · ${VS_MODES[G.vs.mode].name} · ${VS_MODES[G.vs.mode].sub}`:G.kind==='practice'?'PRACTICE':G.kind==='single'?'STAGE '+(G.stage+1):G.kind==='duel'?`DUEL · 1 : 1 · AI ${lvLabel(G.opt.level)}`:`TEAM · 2 : 2 · AI ${lvLabel(G.opt.level)}`;
   $('stageName').textContent=pA.name;
   $('stageRule').textContent=G.kind==='practice'?'조작을 하나씩 따라 해 봅니다':G.kind==='single'?STAGES[G.stage].rule:'먼저 완공하면 승리';if(G.kind==='single'){$('stageName').textContent=`STAGE ${G.stage+1} · ${STAGES[G.stage].band}`;$('stageRule').textContent=`${STAGES[G.stage].palName}(${STAGES[G.stage].nation}) · `+STAGES[G.stage].rule;}
@@ -8583,6 +8630,7 @@ addEventListener('keydown',e=>{const k=e.key,code=e.code; // 한글 입력 상�
   const E=G.eco;
   if(k==='Escape'&&G.state==='play'&&E&&E.on&&(E.aim||E.shop)){e.preventDefault();if(E.aim)cancelAim();else openShop(false);return;} // Esc: 대상 고르기 취소 → 상점 닫기 → 일시정지
   const dn=/^(Digit|Numpad)([1-9])$/.exec(code)||(/^[1-9]$/.test(k)?[0,0,k]:null);
+  if(dn&&G.state==='play'&&G.kind==='single'){e.preventDefault();sgoKey(+dn[2]);return;} // 싱글 숫자키 1~4: 방해 조각 없애기(2026-11-27)
   if(dn&&G.state==='play'&&E&&E.on&&!E.rules.auto){e.preventDefault();shopUse(+dn[2]);return;} // 숫자키 1~9: 옥공 상점(보드 모드엔 없음 — 2026-11-17)
   if(code==='KeyP'||k==='p'||k==='P'||k==='Escape'){togglePause();return;}
   if(G.state!=='play')return;
