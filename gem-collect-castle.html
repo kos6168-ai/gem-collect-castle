@@ -6237,11 +6237,13 @@ function openLogin(mode,why,then){
   if(mode==='nudge'){save.nudgeDay=todayKey();persist();ACC.nudgePending=false;}
   $('lgAgree').querySelectorAll('input').forEach(c=>{c.checked=false;});syncAgree();lgErr('');$('lgLater').textContent=mode==='nudge'&&then?'나중에 · 게스트로 계속':'나중에';
   showOverlay('ovLogin');
-  accAuth().then(()=>{ACC.err='';}).catch(e=>{ACC.err='지금은 로그인할 수 없어요. 게스트로 놀아 주세요.';console.warn('[로그인] SDK',e);}); // 버튼을 누를 때 기다리지 않게 미리(파일만, 서버 호출 없음)
+  accAuth().then(()=>{ACC.err='';}).catch(e=>{ACC.err=lgDownMsg();console.warn('[로그인] SDK',e);}); // 버튼을 누를 때 기다리지 않게 미리(파일만, 서버 호출 없음)
 }
 function closeLogin(){const from=ACC.from,then=ACC.then,mode=ACC.mode;ACC.then=null;$('ovLogin').classList.remove('show');
   if(mode==='nudge'&&then)then();else if(from&&from!=='ovMsg')showOverlay(from);else openMenu();}
 const lgErr=t=>{$('lgErr').textContent=t;};
+// 파일을 직접 열면(file://) 브라우저가 로그인 모듈을 막는다 → 진짜 주소로 안내(사용자 2026-11-27 'pc에서 로그인 안된다')
+const lgDownMsg=()=>location.protocol==='file:'?'파일로 열면 로그인이 안 돼요. gem-collect-castle.web.app 에서 로그인해 주세요.':'지금은 로그인할 수 없어요. 게스트로 놀아 주세요.';
 function syncAgree(){const req=[...$('lgAgree').querySelectorAll('input[data-req]')],ok=req.every(c=>c.checked);$('lgAll').checked=ok;$('lgGoogle').setAttribute('aria-disabled',String(!ok));if(ok){$('lgAgree').classList.remove('nudge');if(/약관/.test($('lgErr').textContent))lgErr('');}}
 $('lgAll').addEventListener('change',()=>{$('lgAgree').querySelectorAll('input[data-req]').forEach(c=>{c.checked=$('lgAll').checked;});syncAgree();});
 $('lgAgree').querySelectorAll('input[data-req]').forEach(c=>c.addEventListener('change',syncAgree));
@@ -6291,7 +6293,7 @@ function accBoot(){let signup=null;try{signup=JSON.parse(sessionStorage.getItem(
   const run=async()=>{try{const fb=await accAuth();
       if(signup){ACC.signing=true;try{const res=await fb.getRedirectResult(fb.auth);if(res&&res.user){openLogin(signup.mode||'manual',signup.why||'',null);await accFinish(res.user);}else ACC.signing=false;}catch(e){ACC.signing=false;openLogin('manual','',null);lgErr(lgErrText(e));}}
       fb.onAuthStateChanged(fb.auth,accVerify);}
-    catch(e){console.warn('[로그인] Firebase를 불러오지 못해 게스트로만 동작해요.',e);ACC.err='지금은 로그인할 수 없어요. 게스트로 놀아 주세요.';setUser(null);}};
+    catch(e){console.warn('[로그인] Firebase를 불러오지 못해 게스트로만 동작해요.',e);ACC.err=lgDownMsg();setUser(null);}};
   if(signup)run();else if(window.requestIdleCallback)requestIdleCallback(run,{timeout:4000});else setTimeout(run,1500);}
 
 /* ───────── 대결 모드: 유저끼리 실시간 대전 (사용자 2026-11-03) ─────────
