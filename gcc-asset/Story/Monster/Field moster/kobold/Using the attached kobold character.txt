@@ -4,3 +4,8 @@ head (without hood), hood, torso, upper arm left, forearm+hand left, upper arm r
 thigh left, shin+foot left, thigh right, shin+foot right, tail (3 segments), spear (full length, not held).
 Draw hidden areas fully (no missing parts where they overlapped). Same low-poly painted style, same colors,
 front three-quarter view facing right, transparent background, no text, no labels, no stone platform, no shadow.
+
+애완 반려 동물 시대
+강아지 - 고양이 - 새
+동물들의 말을 번역하고 해석하는 앱app
+인디 게임, PC게임이고 2달 뒤 스팀에 출시 할 거다.
