@@ -487,6 +487,26 @@ body.seethru #banner .b1{color:#fff7e6;text-shadow:none;white-space:nowrap;font-
 .rkline{margin:10px 0 0;text-align:center;font-weight:700;color:var(--gold)}
 .rkline .rkrl1{display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.02rem;color:var(--text)}.rkline .rkrl2{display:block;margin-top:3px;font-size:.8rem;font-weight:600;color:var(--muted)}
 .rkline b.up{color:var(--win)}.rkline b.dn{color:var(--lose)}
+/* 랭크 결과 창(사용자 2026-11-27): 점수판 다음 → 내 랭크 · 이번 판 점수 · 계급표의 내 자리 · 순위가 정해지는 방식 */
+.rrHead{display:flex;align-items:center;gap:14px;padding:4px 2px 14px}
+.rrHead .rkg{width:64px;height:64px;flex:none}.rrHead .rkg i{width:56px;height:56px}.rrHead .rkg.t3 i{width:51px;height:58px}.rrHead .rkg.pend i{border-radius:50%;border:2px dashed var(--lock);background:var(--surface)}
+.rrTier{display:block;font-family:"Gowun Batang",Georgia,serif;font-size:1.45rem;line-height:1.2}
+.rrD{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:4px;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rrD b{font-size:1.05rem}.rrD b.up{color:var(--win)}.rrD b.dn{color:var(--lose)}.rrD .rrFail{color:var(--lose);font-weight:700}
+.rrLad{display:flex;flex-direction:column;gap:4px;margin:0 0 14px}
+.rrRow{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.rrRow>b{font-family:"Gowun Batang",Georgia,serif;font-size:.98rem}
+.rrRow .rkg.xs{width:18px;height:18px;margin:0}.rrRow .rkg.xs i{width:17px;height:17px}
+.rrRow.t4{border-color:rgba(255,160,70,.5)}
+.rrRow.me{outline:2px solid var(--gold);outline-offset:1px;background:linear-gradient(90deg,rgba(226,182,90,.2),transparent 75%),var(--surface)}
+.rrPips{display:flex;gap:4px}
+.rrPips i{display:grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:999px;font-style:normal;font-size:.72rem;font-weight:800;color:var(--muted);border:1px solid var(--line)}
+.rrPips i.past{color:var(--text);background:rgba(226,182,90,.14);border-color:rgba(226,182,90,.35)}
+.rrPips i.on{color:var(--you-fg,#1b1a33);background:var(--gold);border-color:var(--gold)}
+.rrPlace h4{margin:0 0 8px;font-size:.95rem}
+.rrZone{display:grid;grid-template-columns:1fr 2fr 1fr;border-radius:10px;overflow:hidden;font-size:.72rem;font-weight:800;text-align:center;margin-bottom:8px}
+.rrZone span{padding:7px 4px;line-height:1.25}.rrZone .up{background:rgba(42,98,210,.16);color:var(--win)}.rrZone .st{display:grid;place-items:center;background:var(--surface);color:var(--muted);border-block:1px solid var(--line)}.rrZone .dn{background:rgba(210,58,82,.14);color:var(--lose)}
+.rrPlace ul{margin:0;padding-left:18px;font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}.rrPlace ul b{color:var(--text);font-variant-numeric:tabular-nums}
 .rkg.xs{display:inline-grid;width:15px;height:15px;vertical-align:-3px;margin-right:4px;filter:none}.rkg.xs i{width:14px;height:14px}.rkg.xs.t3 i{width:12px;height:15px}.rkg.xs.t1 i::before,.rkg.xs.t2 i::before{inset:3px;border-width:1px;box-shadow:none}.rkg.xs.t4 i::before{inset:3px}.rkg.xs.t0 i::before{display:none}.rkg.xs i::after{display:none}
 .rkt.t0,.rkt.t1,.rkt.t2,.rkt.t3,.rkt.t4{display:inline-flex;align-items:center}.rkt .rkg.xs{margin-right:3px}
 .rkscope{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 8px}
@@ -4604,7 +4624,7 @@ function ultKey(){ // S키·궁극기 버튼·별 버튼·두 손가락 톡. 1:1
   ts.forEach(b=>ultEls(b).forEach(el=>el.classList.add(me.char==='sena'?'tgt-ally':'tgt')));
   all.filter(b=>!ts.includes(b)).forEach(b=>ultEls(b).forEach(el=>el.classList.add('tgt-no'))); // 같은 궁극기 효과 중인 보드는 흐리게(칩·카드 모두, 2026-11-17 고침)
   const who=me.char==='sena'?'나 또는 팀원':'맞힐 상대';
-  toast(CAN_HOVER?`${who}를 마우스 오른쪽 버튼으로 누르세요 · S를 다시 누르면 취소`:`${who}를 누르세요 · ${document.body.classList.contains('pfold')?'별 버튼을 다시 누르면':'두 손가락 톡을 다시 하면'} 취소`,3200);
+  toast(CAN_HOVER?`${who}를 마우스로 누르세요 · S를 다시 누르면 취소`:`${who}를 누르세요 · ${document.body.classList.contains('pfold')?'별 버튼을 다시 누르면':'두 손가락 톡을 다시 하면'} 취소`,3200);
 }
 function aimAt(b,e){if(!aiming)return;e.preventDefault();if(b.phase==='dead'||b.phase==='over')return;
   if(!aiming.includes(b)){if(ultLeft(b,G.me.char)>0&&ultSide(G.me).includes(b))toast(ultBusyMsg(b,G.me.char),2200);return;}
@@ -6568,11 +6588,15 @@ function vsClaim(team,why,n=0){if(!VS.fb||!G.vs||VS.ended)return;const rid=G.vs.
 function vsEnd(res){
   VS.ended=true;if(G.kind!=='vs'||G.state!=='play'){vsFinish(false);return;}
   G.state='over';stopAim();const V=G.vs,M=VS_MODES[V.mode],my=G.me.team,draw=res.team<0,won=res.team===my;if(won)heroVictory(true);
-  const ada=settleRun({won:won&&!draw,draw});VS.rkText=V.ranked?'랭크 점수 반영 중…':'';
+  const ada=settleRun({won:won&&!draw,draw});VS.rkText=V.ranked?'랭크 점수 반영 중…':'';VS.rkRes=V.ranked?{mode:V.mode,won:won&&!draw,st:draw?'draw':'wait'}:null;
   if(V.ranked)rkSubmit(V,res); // 랭크: 결과 창은 먼저, 기록은 뒤에서(서버를 기다리지 않는다)
   const myRank=(standings(res.team).find(g=>g.team===my)||{rank:0}).rank; // 참여한 모두의 순위 막대(사용자 2026-11-04)
   const wp=G.pals.find(p=>p.team===res.team),why=res.why==='time'?'시간이 다 됐습니다 · 궁전 진척도로 승부':won?'궁전을 먼저 완공했습니다':wp?`${wp.name}이 먼저 완공됐습니다`:'';
-  setTimeout(()=>msg(draw?'무승부':V.mode==='ffa'?(won?'1등 · 승리':`${myRank}등`):won?'승리':'패배',`${V.ranked?'랭크 모드':'유저 모드'} ${M.name} · ${why}`,standingsHTML(res.team)+adaHTML(ada)+(V.ranked?`<p class="rkline" id="rkLine">${VS.rkText}</p>`:''),[{label:'다시 대결',main:true,fn:V.ranked?openRank:openVs},GAZE_BTN,{label:'나가기',fn:()=>{VS.ranked=false;openMenu();}}]),800);
+  const board=standingsHTML(res.team)+adaHTML(ada); // 점수판(순위 막대)은 한 번만 그려 두고 '점수판'으로 돌아올 때 다시 쓴다
+  VS.rkOpen=false;VS.board=()=>msg(draw?'무승부':V.mode==='ffa'?(won?'1등 · 승리':`${myRank}등`):won?'승리':'패배',`${V.ranked?'랭크 모드':'유저 모드'} ${M.name} · ${why}`,board+(V.ranked?`<p class="rkline" id="rkLine">${VS.rkText}</p>`:''),
+    V.ranked?[{label:'다음 · 랭크 결과',main:true,fn:openRankResult},GAZE_BTN,{label:'나가기',fn:()=>{VS.ranked=false;openMenu();}}] // 랭크: 점수판 다음은 랭크 결과 창(사용자 2026-11-27)
+      :[{label:'다시 대결',main:true,fn:openVs},GAZE_BTN,{label:'나가기',fn:()=>{VS.ranked=false;openMenu();}}]);
+  setTimeout(VS.board,800);
   vsFinish(true);
 }
 function vsFinish(done){ // 판이 끝나면 리스너를 끊고 정리. 결과가 있을 때만 state:'done'(규칙) · AI를 계산하던 자리가 125초 뒤 방과 대전 기록을 지운다(랭크 기록이 방을 확인할 시간을 준다)
@@ -6736,7 +6760,8 @@ const rkResultLine=(me,before,won)=>{const b=before?before.rp||0:0,d=won?`+${me.
 function rkPut(t){VS.rkText=t;const e=$('rkLine');if(e)e.innerHTML=t;} // 우리 글만(닉네임 없음) → HTML
 async function rkSubmit(V,res){
   const mode=V.mode,won=res.team===G.me.team;
-  if(res.team<0){rkPut('무승부 · 변동 없음');return null;}
+  VS.rkRes={mode,won,st:'wait'};
+  if(res.team<0){VS.rkRes.st='draw';rkPut('무승부 · 변동 없음');rkResultRefresh();return null;}
   let r=null;try{r=await rkNet();const uid=ACC.user.uid,R=rkMine(),nick=await rkNickSure(r),week=rkWeek(rkNow());
     const D=rkTierD(V),gain=RK.win+RK.tierStep*D,loss=RK.lose-(RK.tierStep/2)*D; // 상대 티어 차이(규칙과 같은 식)
     const t=await r.runTransaction(r.ref(r.db,`rank/${mode}/${uid}`),cur=>{const o=cur||R.me[mode]||{},rp=o.rp||0,base=(o.sk||0)===week?(o.sp||0):0,g=won?gain:-loss,sk2=rkSeasonKey(rkNow()),mb=Math.max(0,((o.mk||0)===sk2?(o.mp||0):0)+g);
@@ -6744,8 +6769,8 @@ async function rkSubmit(V,res){
     if(!t.committed)throw new Error('nc');
     const before=R.me[mode],me=t.snapshot.val();R.me[mode]=me;rkSave();
     const top=R.top[mode];if(!top||!top.list||top.list.length<RK.top||(me.mp||0)>=(top.list[top.list.length-1].mp||0)||top.list.some(x=>x.uid===uid))rkBump(r,mode);
-    rkPut(rkResultLine(me,before,won));return me;}
-  catch(e){console.warn('[랭크] 기록 실패',e);rkPut('이번 판은 랭크에 올리지 못했어요');return null;}
+    VS.rkRes={mode,won,before,me,st:'ok'};rkPut(rkResultLine(me,before,won));rkResultRefresh();return me;}
+  catch(e){console.warn('[랭크] 기록 실패',e);VS.rkRes={mode,won,st:'fail'};rkPut('이번 판은 랭크에 올리지 못했어요');rkResultRefresh();return null;}
   finally{rkIdle(r);}
 }
 // 티어: 매주 월요일 아침 8시 뒤 처음 열면, 지난주 같은 티어 사람들 사이의 내 자리로 — 상위 25% 승급 · 하위 25% 강등(20명이면 5·10·5) · 스톤 강등 없음 · 선스톤 승급 없음(사용자 2026-11-10)
@@ -6775,6 +6800,20 @@ function rkSenaSay(S,i){if(rkSenaSt!==S||!$('ovRank').classList.contains('show')
 function rkSenaStop(){if(rkSenaSt){rkSenaSt=null;ttsStop();}}
 $('rkFriends').onclick=()=>toast('친구 순위는 준비 중이에요 · Coming Soon',2000);
 $('rkTts').onclick=()=>{setSet('tts',!save.settings.tts);rkSenaPaint();if(rkSenaSt){const S=rkSenaSt;ttsStop();rkSenaSay(S,S.i);}};
+// 랭크 결과 창(사용자 2026-11-27 '점수판 다음에 랭크는 랭크 계급표, 랭크 순위가 정해지는 창'): 서버를 더 읽지 않고 이번 판 기록(VS.rkRes)과 기기에 저장된 것만 쓴다
+function rkResultHTML(){const x=VS.rkRes||{st:'wait'},mode=x.mode||RK_TAB,R=rkMine(),me=x.me||R.me[mode],now=rkNow();
+  const placed=!!me&&(me.games||0)>=RK.placement,t=placed?(me.tier||0):-1,dv=placed?(me.dv||0):0,b=x.before?x.before.rp||0:0,d=x.me?(x.me.rp||0)-b:0;
+  const line=x.st==='wait'?'<span>랭크 점수 반영 중…</span>':x.st==='draw'?'<span>무승부 · 점수 변동 없음</span>':x.st==='fail'?'<span class="rrFail">이번 판은 랭크에 올리지 못했어요</span>'
+    :`<b class="${d>=0?'up':'dn'}">랭크 ${d>=0?'+':'−'}${rkFmt(Math.abs(d))}</b><span>${rkFmt(b)} → ${rkFmt(x.me.rp)}점 · ${x.me.w||0}승 ${x.me.l||0}패</span>`;
+  const head=`<div class="rrHead"><span class="rkg ${t>=0?'t'+t:'pend'}" aria-hidden="true"><i></i></span><div><b class="rrTier">${placed?rkTierName(t,dv):`배치 중 ${me?me.games||0:0}/${RK.placement}`}</b><div class="rrD">${line}</div></div></div>`;
+  const lad=[4,3,2,1,0].map(i=>`<div class="rrRow t${i}${i===t?' me':''}" role="listitem"${i===t?' aria-current="true"':''}><span class="rkg xs t${i}" aria-hidden="true"><i></i></span><b>${rkTier(i)}</b><span class="rrPips">${[0,1,2].map(k=>`<i class="${i===t&&k===dv?'on':(t>=0&&(i<t||(i===t&&k<dv)))?'past':''}">${RK_DIV[k]}</i>`).join('')}</span></div>`).join('');
+  const wk=rkWeek(now),wsp=me&&(me.sk||0)===wk?(me.sp||0):0,mp=me&&(me.mk||0)===rkSeasonKey(now)?(me.mp||0):0,up=Math.round(RK.upRate*100),dn=Math.round(RK.downRate*100);
+  const how=placed?`<li>이번 주 딴 점수 <b>+${rkFmt(wsp)}</b>로 같은 랭크 유저들과 순위를 겨뤄요</li><li>매주 월요일 아침 8시에 정해져요 · <b>${rkCd(rkWeekLeft(now))}</b> 남음</li><li>시즌 ${rkSeasonNo(now)} 점수 <b>${rkFmt(mp)}</b>점 · ${rkTierName(0,0)}은 강등 없음</li>`
+    :`<li>배치 <b>${me?me.games||0:0}/${RK.placement}</b>판 · 다 마치면 <b>${rkTierName(0,0)}</b>에서 시작해요</li><li>그다음부터 매주 월요일 아침 8시, 그 주에 딴 점수로 순위가 정해져요</li>`;
+  return `${head}<div class="rrLad" role="list" aria-label="랭크 계급표 · 내 자리">${lad}</div><div class="rrPlace"><h4>순위가 정해지는 방식</h4><div class="rrZone" aria-hidden="true"><span class="up">승급<br>상위 ${up}%</span><span class="st">잔류</span><span class="dn">강등<br>하위 ${dn}%</span></div><ul>${how}</ul></div>`;}
+function openRankResult(){const x=VS.rkRes||{};VS.rkOpen=true;
+  msg('랭크 결과',`랭크 ${VS_MODES[x.mode||RK_TAB].name} · ${x.st==='draw'?'무승부':x.won?'승리':'패배'}`,rkResultHTML(),[{label:'다시 대결',main:true,fn:()=>{VS.rkOpen=false;openRank();}},{label:'점수판',fn:()=>{VS.rkOpen=false;if(VS.board)VS.board();}},{label:'나가기',fn:()=>{VS.rkOpen=false;VS.ranked=false;openMenu();}}]);}
+const rkResultRefresh=()=>{if(VS.rkOpen&&$('ovMsg').classList.contains('show')&&$('mTitle').textContent==='랭크 결과')$('mBody').innerHTML=rkResultHTML();};
 function openRank(){if(!save.practiceDone){startWalk(openRank,'랭크 모드로');return;}if(!ACC.user){openLogin('gate','랭크 모드',openRank);return;}
   if(!rankLvOK()){const lv=myLevel();msg('랭크 모드',`Lv ${RK.minLevel}부터 열려요`,`<p>지금 <b>Lv ${lv}</b> · 경험치 ${fmtN(eco.xp||0)} / ${fmtN(xpNeed(lv+1))}. 싱글·AI·유저 모드에서 경험치를 모으면 열립니다.</p>`,[{label:'확인',main:true,fn:openMenu}]);return;} // 레벨 잠금(사용자 2026-11-10)
   VS.ranked=true;rkMine();setLobby(true);
@@ -8716,7 +8755,7 @@ function winFit(){for(const k of Object.keys(winPos)){const el=winEl(k);if(!el||
 let winDrag=null,winLast=null;
 document.addEventListener('pointerdown',e=>{
   const right=e.button===2&&e.pointerType==='mouse';if(!right&&e.pointerType==='mouse'&&e.button!==0)return;
-  const el=e.target.closest&&e.target.closest(WIN_SEL);if(!el)return;if(!right&&!winGrab(el,e))return;
+  const el=e.target.closest&&e.target.closest(WIN_SEL);if(!el)return;if(aiming&&e.target.closest('.tm,.foe,.fchip,#boardBox'))return; /* 궁극기 대상 고르는 중: 팀원·상대 보드를 누르면 창 옮기기 대신 고르기(사용자 2026-11-27 'PC 랭크에서 궁극기가 안 써져' — 창 옮기기가 클릭을 가로챘음) */if(!right&&!winGrab(el,e))return;
   if(right){e.preventDefault();e.stopPropagation();}const k=winKey(el),now=performance.now();
   if(winLast&&winLast.k===k&&!winLast.moved&&now-winLast.t<400){winLast=null;delete winPos[k];winSave();el.style.translate='';toast('창을 제자리로 돌려놓았습니다',1200);return;} // 두 번 누르면 제자리
   const p=winPos[k]||[0,0];winDrag={el,k,id:e.pointerId,x:e.clientX,y:e.clientY,dx:p[0],dy:p[1],ax:p[0],ay:p[1],moved:false,t:now,th:right?3:6};
